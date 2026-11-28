@@ -1,1 +1,1 @@
-Website: Improved grammer, button smoothness, and replaces conventional bullet points with the corresponding logo of the programming language in the technology stack.
+Website: Improved previous implementation of the loading index.html page of Website, added projects/geometricaldomination/index.html, which is the website for the GeometricalDomination project.

@@ -30,19 +30,16 @@ function CreateABCMarkdown(): string {
 
     for (const letter of ts_uf.asciiUpperCase) {
         total_markdown += `
-#### ${letter}
 
-##### Preview: ${letter}
-
-![letter ${letter} showcase](./images/letter_${letter}_showcase.png)
-
-[letter ${letter} showcase](./images/letter_${letter}_showcase.png)
-
-##### Source code: ${letter}
-
-[Click here to inspect the source code of EngLetters.${letter}()](https://github.com/Mangosaber2026/GeometricalDomination/blob/main/gd/visuals/eng_alphabets/english_letters.py)
-
-Comment Linking: [[#EngLetters-${letter}-anchor|EngLetters_${letter}()]] 
+                    <figure>
+                        <img 
+                            src="./showcase_images/english_alphabets/letter_${letter}_showcase.png" 
+                            alt="letter ${letter} showcase"
+                        >
+                        <figcaption>
+                            Drawing: letter ${letter}
+                        </figcaption>
+                    </figure> 
 `;
     };
 
@@ -54,21 +51,9 @@ import {
 } from "./gd_drawing_auto_src/index.js";
 
 async function main(): Promise<void> {
+    const result = CreateABCMarkdown()
 
-    await generateDocumentationImages({
-        toolkitRoot: "." /* your discovered GD_Toolkit root */,
-        pythonWorkingDirectory:  /* Python import working directory */,
-        pythonImportRoot:  /* directory containing the importable GD package */,
-        functions: [
-            "EngAlphabets.A",
-            "EngAlphabets.B",
-            "EngAlphabets.C"
-        ],
-        height: 200,
-        color: "blue",
-        outputDirectory: /* absolute images directory */
-    });
-
+    console.log(result)
 }
 
 main().catch(error => {
