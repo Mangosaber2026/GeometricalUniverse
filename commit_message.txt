@@ -1,5 +1,1 @@
-.github\worlflows\deploy-website.yml: New file created in nested directory to publish the website in Website with GitHub Actions.
-
-GeometricalUniverseWebsiteKt: Made great improvements to initial website.
-
-Website: New directory containing source code for the website to be launched from GitHub.
+Website: Improved grammer, button smoothness, and replaces conventional bullet points with the corresponding logo of the programming language in the technology stack.

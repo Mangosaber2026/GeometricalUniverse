@@ -14,6 +14,7 @@ nav[aria-label="Project categories"] {
 nav[aria-label="Project categories"] button {
     background-color: aqua;
     border-color: aqua;
+    border-radius: 10px;
 
     font-size: 15px;
     padding: 4px 5px;
@@ -158,3 +159,132 @@ footer {
     border-radius: 10px;
 }
 
+.technology-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.technology-list > li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.python-li::before {
+    content: "";
+    display: block;
+
+    width: 25px;
+    height: 25px;
+
+    flex-shrink: 0;
+
+    background-image: url("assets/language_images/python_logo.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    margin-top: 20px;
+}
+
+.powershell-li::before {
+    content: "";
+    display: block;
+
+    width: 25px;
+    height: 25px;
+
+    flex-shrink: 0;
+
+    background-image: url("assets/language_images/powershell_logo.webp");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    margin-top: 20px;
+}
+
+.typescript-li::before {
+    content: "";
+    display: block;
+
+    width: 25px;
+    height: 25px;
+
+    flex-shrink: 0;
+
+    background-image: url("assets/language_images/typescript_logo.jpg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    margin-top: 20px;
+}
+
+.kotlin-li::before {
+    content: "";
+    display: block;
+
+    width: 25px;
+    height: 25px;
+
+    flex-shrink: 0;
+
+    background-image: url("assets/language_images/kotlin_logo.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    margin-top: 20px;
+}
+
+.html-li::before {
+    content: "";
+    display: block;
+
+    width: 25px;
+    height: 25px;
+
+    flex-shrink: 0;
+
+    background-image: url("assets/language_images/html_logo.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    margin-top: 20px;
+}
+
+.css-li::before {
+    content: "";
+    display: block;
+
+    width: 25px;
+    height: 25px;
+
+    flex-shrink: 0;
+
+    background-image: url("assets/language_images/css_logo.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    margin-top: 20px;
+}
+
+.javascript-li::before {
+    content: "";
+    display: block;
+
+    width: 25px;
+    height: 25px;
+
+    flex-shrink: 0;
+
+    background-image: url("assets/language_images/javascript_logo.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    margin-top: 20px;
+}
