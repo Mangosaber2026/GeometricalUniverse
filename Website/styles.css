@@ -152,13 +152,6 @@ nav[aria-label="Project categories"] button:active {
     text-decoration: underline;
 }
 
-footer {
-    border-top: 2px solid blue;
-    padding: 20px;
-    margin-top: 30px;
-    border-radius: 10px;
-}
-
 .technology-list {
     list-style: none;
     padding-left: 0;

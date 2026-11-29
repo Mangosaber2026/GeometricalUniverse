@@ -1,7 +1,3 @@
-GD_Toolkit:
-    1. Added all current implemented punctuations as a list of strings as a const.
-    2. Configured index.ts to generate part of the documentation HTML for Website.
-
 Website: 
-    1. Added sidebar with full website structure and collapsible properties.
-    2. Full Functions and Command class documentation finished with collapsible properties.
+    1. Added reusable footer HTML template, footer CSS template and inject-footer.js to execute the operation.
+    2. Improved spellling in index.html and projects/geometricaldomination/index.html.
