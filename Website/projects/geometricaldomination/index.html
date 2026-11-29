@@ -7,6 +7,14 @@
 
     <style>
 
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         p {
             font-family: Arial, Helvetica, sans-serif;
         }
@@ -14,6 +22,53 @@
         h2 {
             text-decoration: underline;
             color: rgb(0, 183, 255);
+        }
+
+        :root {
+            --heading-three-color: rgb(14, 95, 216);
+        }
+
+        h3 {
+            text-decoration: dashed;
+            color: var(--heading-three-color);
+        }
+
+        code {
+            font-size: larger;
+        }
+
+        h6 {
+            font-size: small;
+        }
+
+        .page-layout {
+            display: grid;
+            grid-template-columns: 275px minmax(0, 1fr);
+            gap: 25px;
+        }
+
+        .sidebar {
+            padding: 20px;
+            border-right: 1px solid #ccc;
+            position: sticky;
+            top: 20px;
+            align-self: self-start;
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+            overflow-x: auto;
+            width: 100%;
+            min-width: 0;
+        }
+
+        .sidebar summary,
+        .sidebar a {
+            white-space: nowrap;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .sidebar nav {
+            width: max-content;
+            min-width: 100%;
         }
 
         .showcase-grid {
@@ -56,30 +111,852 @@
             width: 100%;
             height: auto;
         }
+        
+        .sub-features summary {
+            color: var(--heading-three-color);
+        }
+
+        ol > li:has(> details > summary)::marker {
+            color: var(--heading-three-color);
+        }
+
+        #website-footer {
+            border-top: 2px solid blue;
+            padding: 20px;
+            margin-top: 60px;
+            border-radius: 10px;
+        }
 
     </style>
 
 </head>
 <body>
-    
-    <header>
+<div class="page-layout">
 
-        <h1 
-            style="text-decoration: green underline; color: green;"
-        >
-            GeometricalDomination
-        </h1>
+    <aside class="sidebar">
 
-        <p>
-            A Python turtle graphics library and DSL
-            for creating geometric drawings and patterns.
-        </p>
+        <nav aria-label="Website navigation">
 
-    </header>
+            <h2>
+                GeometricalDomination
+            </h2>
+
+            <ul>
+
+                <li>
+                    <details>
+                        
+                        <summary>
+                                Showcase of GeometricalDomination
+                        </summary>
+
+                        <ul>
+
+                            <li>
+                                <a href="#showcase-id">
+                                    Overview
+                                </a>
+                            </li>
+
+                            <li>
+                                <details>
+
+                                    <summary>
+                                            Premade Drawings
+                                    </summary>
+
+                                    <ul>
+
+                                        <li>
+                                            <a href="#drawings-section-id">
+                                                Overview
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#circles6-id">
+                                                circles6
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#diamond-pattern-id">
+                                                diamond pattern
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#duo-spiral-id">
+                                                duo spiral
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#flower-4petals-id">
+                                                flower 4 petals
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#gd-reference-id">
+                                                gd (Geometry Dash) reference
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#hexaflower-sd-id">
+                                                hexaflower sd (star of David)
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#hexaflower-id">
+                                                hexaflower
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#hidden-sds-id">
+                                                hidden sds (stars of David)
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#lotus-pattern-id">
+                                                lotus pattern
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#multi-square-grid-id">
+                                                multi square grid
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#quadrant-square-id">
+                                                quadrant square
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#sd-flower-id">
+                                                sd flower
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#sd-pattern-id">
+                                                sd pattern
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#sd-spiral-id">
+                                                sd spiral
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#sd-triflower-id">
+                                                sd triflower
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#square4-id">
+                                                square 4
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#squares10-id">
+                                                squares 10
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#squares8-id">
+                                                squares 8
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#star-of-david-id">
+                                                star of David
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#tri-hexaflower-id">
+                                                tri hexaflower
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#tri-wheel-id">
+                                                tri wheel
+                                            </a>
+                                        </li>
+
+                                    </ul>
+
+                                </details>
+                            </li>
+
+                            <li>
+                                <details>
+
+                                    <summary>
+                                        Premade Shapes
+                                    </summary>
+
+                                    <ul>
+
+                                        <li>
+                                            <a href="#premade-shapes-id">
+                                                Overview
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#circle-filler-id">
+                                                circle filler
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#circle-id">
+                                                circle
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#hexa-flower-fill-id">
+                                                hexa flower fill
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#hexa-flower-id">
+                                                hexa flower
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#hexaflower-tri-fill-id">
+                                                hexa flower tri fill
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#hexaflower-tri-id">
+                                                hexaflower tri
+                                            </a>
+                                        </li>
+                                        
+                                        <li>
+                                            <a href="#hexagon-fill-id">
+                                                hexagon fill
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#hexagon-id">
+                                                hexagon
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#lines-id">
+                                                lines
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#lotus-flower-fill-id">
+                                                lotus flower fill
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#lotus-flower-id">
+                                                lotus flower
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#polygon-fill-id">
+                                                polygon fill
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#polygon-id">
+                                                polygon
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#rectangle-fill-id">
+                                                rectangle fill
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#rectangle-id">
+                                                rectangle
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#sod-fill-id">
+                                                sod (star of David) fill
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#sod-id">
+                                                sod (star of David)
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#square-fill-id">
+                                                square fill
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#square-half-id">
+                                                square half
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#square-id">
+                                                square
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#triangle-fill-id">
+                                                triangle fill
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#triangle-half-id">
+                                                triangle half
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#triangle-id">
+                                                triangle
+                                            </a>
+                                        </li>
+
+                                    </ul>
+
+                                </details>
+                            </li>
+
+                            <li>
+                                <details>
+
+                                    <summary>
+                                        English Alphabets, Punctuations and some Shapes
+                                    </summary>
+
+                                    <ul>
+
+                                        <li>
+                                            <a href="english-alphabets-punctuations-shapes-id">
+                                                Overview
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#letter-a-id">
+                                                Letter A
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#letter-b-id">
+                                                Letter B
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#letter-c-id">
+                                                Letter C
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#letter-d-id">
+                                                Letter D
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#letter-e-id">
+                                                Letter E
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#letter-f-id">
+                                                Letter F
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#letter-g-id">
+                                                Letter G
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#letter-h-id">
+                                                Letter H
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#letter-i-id">
+                                                Letter I
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#letter-j-id">
+                                                Letter J
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#letter-k-id">
+                                                Letter K
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#letter-l-id">
+                                                Letter L
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#letter-m-id">
+                                                Letter M
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#letter-n-id">
+                                                Letter N
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#letter-o-id">
+                                                Letter O
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#letter-p-id">
+                                                Letter P
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#letter-q-id">
+                                                Letter Q
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#letter-r-id">
+                                                Letter R
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#letter-s-id">
+                                                Letter S
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#letter-t-id">
+                                                Letter T
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#letter-u-id">
+                                                Letter U
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#letter-v-id">
+                                                Letter V
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#letter-w-id">
+                                                Letter W
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#letter-x-id">
+                                                Letter X
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#letter-y-id">
+                                                Letter Y
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#letter-z-id">
+                                                Letter Z
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#apostrophe-id">
+                                                Apostrophe
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#colon-id">
+                                                Colon
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#comma-id">
+                                                Comma
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#dot-id">
+                                                Dot
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#equals-id">
+                                                Equals
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#exclamation-id">
+                                                Exclamation
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#minus-id">
+                                                Minus
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#plus-id">
+                                                Plus
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#question-id">
+                                                Question
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#times-id">
+                                                Times
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#underline-id">
+                                                Underline
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#heart-id">
+                                                Heart
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#star-id">
+                                                Star
+                                            </a>
+                                        </li>
+
+                                    </ul>
+
+                                </details>
+                            </li>
+
+                        </ul>
+
+                    </details>
+                </li>
+
+                <li>
+                    <details>
+
+                        <summary>
+                            Features
+                        </summary>
+
+                        <ul>
+
+                            <li>
+                                <a href="#features-id">
+                                    Overview
+                                </a>
+                            </li>
+
+                            <li>
+                                <details>
+
+                                    <summary>
+                                        Functions
+                                    </summary>
+
+                                    <ul>
+
+                                        <li>
+                                            <a href="#functions-id">
+                                                Overview
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#main-fct-id">
+                                                main()
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#user-drawing-ft-id">
+                                                user_drawing_ft()
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#get-patterns-dict-id">
+                                                get_Patterns_dict()
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#eng-alphabets-dict-id">
+                                                eng_alphabets_dict()
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#turtles-id">
+                                                @turtles()
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#shapes-length-dict-id">
+                                                shapes_length_dict()
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#shapes-length-sides-dict-id">
+                                                shapes_length_sides_dict()
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="#shapes-radius-dict-id">
+                                                shapes_radius_dict()
+                                            </a>
+                                        </li>
+
+                                    </ul>
+
+                                </details>
+                            </li>
+
+                            <li>
+                                <details>
+
+                                    <summary>
+                                        Classes
+                                    </summary>
+
+                                    <ul>
+
+                                        <li>
+                                            <a href="#classes-id">
+                                                Overview
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <details>
+
+                                                <summary>
+                                                    Command
+                                                </summary>
+
+                                                <ul>
+
+                                                    <li>
+                                                        <a href="#fd-ft-id">
+                                                            fd_ft()
+                                                        </a>
+                                                    </li>
+
+                                                    <li>
+                                                        <a href="#bk-ft-id">
+                                                            bk_ft()
+                                                        </a>
+                                                    </li>
+
+                                                    <li>
+                                                        <a href="#rt-ft-id">
+                                                            rt_ft()
+                                                        </a>
+                                                    </li>
+
+                                                    <li>
+                                                        <a href="#lt-ft-id">
+                                                            lt_ft()
+                                                        </a>
+                                                    </li>
+
+                                                    <li>
+                                                        <a href="#create-tls-id">
+                                                            create_tls()
+                                                        </a>
+                                                    </li>
+
+                                                    <li>
+                                                        <a href="#clear-ft-id">
+                                                            clear_ft()
+                                                        </a>
+                                                    </li>
+
+                                                    <li>
+                                                        <a href="#clear-tls-id">
+                                                            clear_tls()
+                                                        </a>
+                                                    </li>
+
+                                                    <li>
+                                                        <a href="#home-ft-id">
+                                                            home_ft()
+                                                        </a>
+                                                    </li>
+
+                                                    <li>
+                                                        <a href="#setpos-ft-id">
+                                                            setpos_ft()
+                                                        </a>
+                                                    </li>
+
+                                                    <li>
+                                                        <a href="#move-to-ft-id">
+                                                            move_to_ft()
+                                                        </a>
+                                                    </li>
+
+                                                    <li>
+                                                        <a href="#set-timer-id">
+                                                            set_timer()
+                                                        </a>
+                                                    </li>
+
+                                                    <li>
+                                                        <a href="#del-timer-id">
+                                                            del_timer()
+                                                        </a>
+                                                    </li>
+
+                                                    <li>
+                                                        <a href="#writer-id">
+                                                            writer()
+                                                        </a>
+                                                    </li>
+
+                                                    <li>
+                                                        <a href="#change-shape-id">
+                                                            change_shape()
+                                                        </a>
+                                                    </li>
+
+                                                    <li>
+                                                        <a href="#list-commands-id">
+                                                            list_commands()
+                                                        </a>
+                                                    </li>
+
+                                                </ul>
+
+                                            </details>
+                                        </li>
+
+                                    </ul>
+
+                                </details>
+                            </li>
+
+                        </ul>
+
+                    </details>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </aside>
 
     <main>
 
-        <section class="showcase">
+        <header>
+
+            <h1 
+                style="text-decoration: green underline; color: green;"
+            >
+                GeometricalDomination
+            </h1>
+
+            <p>
+                A Python turtle graphics library and DSL
+                for creating geometric drawings and patterns.
+            </p>
+
+        </header>
+
+        <section id="showcase-id" class="showcase">
 
             <h2>
                 Showcase of GeometricalDomination
@@ -90,7 +967,7 @@
                 and even text created and written with GeometricalDomination
             </p>
 
-            <section class="drawings-section">
+            <section id="drawings-section-id" class="pictures-section">
 
                 <h3>
                     Premade Drawings
@@ -98,7 +975,7 @@
 
                 <div class="showcase-grid">
 
-                    <figure>
+                    <figure id="circles6-id">
                         <img 
                             src="./showcase_images/premade_designs/circles6_showcase.png" 
                             alt="circles 6 showcase"
@@ -108,7 +985,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="diamond-pattern-id">
                         <img 
                             src="./showcase_images/premade_designs/diamond_pattern_showcase.png" 
                             alt="diamond pattern showcase"
@@ -118,7 +995,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="duo-spiral-id">
                         <img 
                             src="./showcase_images/premade_designs/duo_spiral_showcase.png" 
                             alt="duo spiral showcase"
@@ -128,7 +1005,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="flower-4petals-id">
                         <img 
                             src="./showcase_images/premade_designs/flower_4petals_showcase.png" 
                             alt="flower 4 petals showcase"
@@ -138,7 +1015,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="gd-reference-id">
                         <img
                             src="./showcase_images/premade_designs/gd_reference_showcase.png" 
                             alt="gd reference showcase"
@@ -148,7 +1025,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="hexaflower-sd-id">
                         <img 
                             src="./showcase_images/premade_designs/hexaflower_sd_showcase.png" 
                             alt="hexaflower sd showcase"
@@ -158,7 +1035,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="hexaflower-id">
                         <img 
                             src="./showcase_images/premade_designs/hexaflower_showcase.png" 
                             alt="hexaflower showcase"
@@ -168,7 +1045,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="hidden-sds-id">
                         <img 
                             src="./showcase_images/premade_designs/hidden_sds_showcase.png" 
                             alt="hidden sds showcase"
@@ -178,7 +1055,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="lotus-pattern-id">
                         <img 
                             src="./showcase_images/premade_designs/lotus_pattern_showcase.png" 
                             alt="lotus pattern showcase"
@@ -188,7 +1065,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="multi-square-grid-id">
                         <img 
                             src="./showcase_images/premade_designs/multi_square_grid_showcase.png" 
                             alt="multi square grid showcase"
@@ -198,7 +1075,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="quadrant-square-id">
                         <img 
                             src="./showcase_images/premade_designs/quadrant_square_showcase.png" 
                             alt="quadrant square showcase"
@@ -208,7 +1085,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="sd-flower-id">
                         <img 
                             src="./showcase_images/premade_designs/sd_flower_showcase.png" 
                             alt="sd flower showcase"
@@ -218,7 +1095,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="sd-pattern-id">
                         <img 
                             src="./showcase_images/premade_designs/sd_pattern_showcase.png" 
                             alt="sd pattern showcase"
@@ -228,7 +1105,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="sd-spiral-id">
                         <img 
                             src="./showcase_images/premade_designs/sd_spiral_showcase.png" 
                             alt="sd spiral showcase"
@@ -238,7 +1115,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="sd-triflower-id">
                         <img 
                             src="./showcase_images/premade_designs/sd_triflower_showcase.png" 
                             alt="sd triflower showcase"
@@ -248,7 +1125,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="square4-id">
                         <img 
                             src="./showcase_images/premade_designs/square4_showcase.png" 
                             alt="square 4 showcase"
@@ -258,7 +1135,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="squares10-id">
                         <img 
                             src="./showcase_images/premade_designs/squares10_showcase.png" 
                             alt="squares 10 showcase"
@@ -268,7 +1145,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="squares8-id">
                         <img 
                             src="./showcase_images/premade_designs/squares8_showcase.png" 
                             alt="squares 8 showcase"
@@ -278,7 +1155,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="star-of-david-id">
                         <img 
                             src="./showcase_images/premade_designs/star_of_david_showcase.png" 
                             alt="star of David showcase"
@@ -288,7 +1165,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="tri-hexaflower-id">
                         <img
                             src="./showcase_images/premade_designs/tri_hexaflower_showcase.png" 
                             alt="tri hexaflower showcase"
@@ -298,7 +1175,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="tri-wheel-id">
                         <img 
                             src="./showcase_images/premade_designs/tri_wheel_anchor.png" 
                             alt="tri wheel showcase"
@@ -312,7 +1189,7 @@
 
             </section>
 
-            <section class="shapes-section">
+            <section id="premade-shapes-id" class="pictures-section">
 
                 <h3>
                     Premade Shapes
@@ -320,7 +1197,7 @@
 
                 <div class="showcase-grid">
 
-                    <figure>
+                    <figure id="circle-filler-id">
                         <img 
                             src="./showcase_images/premade_shapes/circle_filler_showcase.png" 
                             alt="circle filler showcase"
@@ -330,7 +1207,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="circle-id">
                         <img 
                             src="./showcase_images/premade_shapes/circle_showcase.png" 
                             alt="circle showcase"
@@ -340,7 +1217,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="hexa-flower-fill-id">
                         <img 
                             src="./showcase_images/premade_shapes/hexa_flower_fill_showcase.png" 
                             alt="hexa flower fill showcase"
@@ -350,7 +1227,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="hexa-flower-id">
                         <img 
                             src="./showcase_images/premade_shapes/hexa_flower_showcase.png" 
                             alt="hexa flower showcase"
@@ -360,7 +1237,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="hexaflower-tri-fill-id">
                         <img 
                             src="./showcase_images/premade_shapes/hexaflower_tri_fill_showcase.png" 
                             alt="hexa flower tri fill"
@@ -370,7 +1247,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="hexaflower-tri-id">
                         <img 
                             src="./showcase_images/premade_shapes/hexaflower_tri_showcase.png" 
                             alt="hexa flower tri"
@@ -380,7 +1257,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="hexagon-fill-id">
                         <img 
                             src="./showcase_images/premade_shapes/hexagon_fill_showcase.png" 
                             alt="hexagon fill"
@@ -390,7 +1267,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="hexagon-id">
                         <img 
                             src="./showcase_images/premade_shapes/hexagon_showcase.png" 
                             alt="hexagon showcase"
@@ -400,7 +1277,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="lines-id">
                         <img 
                             src="./showcase_images/premade_shapes/lines_showcase.png" 
                             alt="lines showcase"
@@ -410,7 +1287,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="lotus-flower-fill-id">
                         <img 
                             src="./showcase_images/premade_shapes/lotus_flower_fill_showcase.png" 
                             alt="lotus flower fill showcase"
@@ -420,7 +1297,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="lotus-flower-id">
                         <img 
                             src="./showcase_images/premade_shapes/lotus_flower_showcase.png" 
                             alt="lotus flower showcase"
@@ -430,7 +1307,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="polygon-fill-id">
                         <img 
                             src="./showcase_images/premade_shapes/polygon_fill_showcase.png" 
                             alt="polygon fill showcase"
@@ -440,7 +1317,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="polygon-id">
                         <img 
                             src="./showcase_images/premade_shapes/polygon_showcase.png" 
                             alt="polygon showcase"
@@ -450,7 +1327,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="rectangle-fill-id">
                         <img 
                             src="./showcase_images/premade_shapes/rectangle_fill_showcase.png" 
                             alt="rectangle fill showcase"
@@ -460,7 +1337,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="rectangle-id">
                         <img 
                             src="./showcase_images/premade_shapes/rectangle_showcase.png" 
                             alt="rectangle showcase"
@@ -470,7 +1347,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="sod-fill-id">
                         <img 
                             src="./showcase_images/premade_shapes/sod_fill_showcase.png" 
                             alt="sod fill showcase"
@@ -480,17 +1357,17 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="sod-id">
                         <img 
                             src="./showcase_images/premade_shapes/sod_showcase.png" 
-                            alt="sd showcase"
+                            alt="sod showcase"
                         >
                         <figcaption>
-                            Drawing: sd (star of David)
+                            Drawing: sod (star of David)
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="square-fill-id">
                         <img 
                             src="./showcase_images/premade_shapes/square_fill_showcase.png" 
                             alt="square fill showcase"
@@ -500,7 +1377,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="square-half-id">
                         <img 
                             src="./showcase_images/premade_shapes/square_half_showcase.png" 
                             alt="square half showcase"
@@ -510,7 +1387,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="square-id">
                         <img 
                             src="./showcase_images/premade_shapes/square_showcase.png" 
                             alt="square showcase"
@@ -520,7 +1397,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="triangle-fill-id">
                         <img 
                             src="./showcase_images/premade_shapes/triangle_fill_showcase.png" 
                             alt="triangle fill showcase"
@@ -530,7 +1407,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="triangle-half-id">
                         <img 
                             src="./showcase_images/premade_shapes/triangle_half_showcase.png" 
                             alt="triangle half showcase"
@@ -540,7 +1417,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="triangle-id">
                         <img 
                             src="./showcase_images/premade_shapes/triangle_showcase.png" 
                             alt="triangle showcase"
@@ -554,7 +1431,7 @@
 
             </section>
 
-            <section class="alphabets-section">
+            <section id="english-alphabets-punctuations-shapes-id" class="pictures-section">
 
                 <h3>
                     English Alphabets, Punctuations and some Shapes
@@ -562,7 +1439,7 @@
 
                 <div class="showcase-grid">
 
-                    <figure>
+                    <figure id="letter-a-id">
                         <img 
                             src="./showcase_images/english_alphabets/letter_A_showcase.png" 
                             alt="letter A showcase"
@@ -573,7 +1450,7 @@
                     </figure> 
 
 
-                    <figure>
+                    <figure id="letter-b-id">
                         <img 
                             src="./showcase_images/english_alphabets/letter_B_showcase.png" 
                             alt="letter B showcase"
@@ -584,7 +1461,7 @@
                     </figure> 
 
 
-                    <figure>
+                    <figure id="letter-c-id">
                         <img 
                             src="./showcase_images/english_alphabets/letter_C_showcase.png" 
                             alt="letter C showcase"
@@ -595,7 +1472,7 @@
                     </figure> 
 
 
-                    <figure>
+                    <figure id="letter-d-id">
                         <img 
                             src="./showcase_images/english_alphabets/letter_D_showcase.png" 
                             alt="letter D showcase"
@@ -606,7 +1483,7 @@
                     </figure> 
 
 
-                    <figure>
+                    <figure id="letter-e-id">
                         <img 
                             src="./showcase_images/english_alphabets/letter_E_showcase.png" 
                             alt="letter E showcase"
@@ -617,7 +1494,7 @@
                     </figure> 
 
 
-                    <figure>
+                    <figure id="letter-f-id">
                         <img 
                             src="./showcase_images/english_alphabets/letter_F_showcase.png" 
                             alt="letter F showcase"
@@ -628,7 +1505,7 @@
                     </figure> 
 
 
-                    <figure>
+                    <figure id="letter-g-id">
                         <img 
                             src="./showcase_images/english_alphabets/letter_G_showcase.png" 
                             alt="letter G showcase"
@@ -639,7 +1516,7 @@
                     </figure> 
 
 
-                    <figure>
+                    <figure id="letter-h-id">
                         <img 
                             src="./showcase_images/english_alphabets/letter_H_showcase.png" 
                             alt="letter H showcase"
@@ -650,7 +1527,7 @@
                     </figure> 
 
 
-                    <figure>
+                    <figure id="letter-i-id">
                         <img 
                             src="./showcase_images/english_alphabets/letter_I_showcase.png" 
                             alt="letter I showcase"
@@ -661,7 +1538,7 @@
                     </figure> 
 
 
-                    <figure>
+                    <figure id="letter-j-id">
                         <img 
                             src="./showcase_images/english_alphabets/letter_J_showcase.png" 
                             alt="letter J showcase"
@@ -672,7 +1549,7 @@
                     </figure> 
 
 
-                    <figure>
+                    <figure id="letter-k-id">
                         <img 
                             src="./showcase_images/english_alphabets/letter_K_showcase.png" 
                             alt="letter K showcase"
@@ -683,7 +1560,7 @@
                     </figure> 
 
 
-                    <figure>
+                    <figure id="letter-l-id">
                         <img 
                             src="./showcase_images/english_alphabets/letter_L_showcase.png" 
                             alt="letter L showcase"
@@ -694,7 +1571,7 @@
                     </figure> 
 
 
-                    <figure>
+                    <figure id="letter-m-id">
                         <img 
                             src="./showcase_images/english_alphabets/letter_M_showcase.png" 
                             alt="letter M showcase"
@@ -705,7 +1582,7 @@
                     </figure> 
 
 
-                    <figure>
+                    <figure id="letter-n-id">
                         <img 
                             src="./showcase_images/english_alphabets/letter_N_showcase.png" 
                             alt="letter N showcase"
@@ -716,7 +1593,7 @@
                     </figure> 
 
 
-                    <figure>
+                    <figure id="letter-o-id">
                         <img 
                             src="./showcase_images/english_alphabets/letter_O_showcase.png" 
                             alt="letter O showcase"
@@ -727,7 +1604,7 @@
                     </figure> 
 
 
-                    <figure>
+                    <figure id="letter-p-id">
                         <img 
                             src="./showcase_images/english_alphabets/letter_P_showcase.png" 
                             alt="letter P showcase"
@@ -738,7 +1615,7 @@
                     </figure> 
 
 
-                    <figure>
+                    <figure id="letter-q-id">
                         <img 
                             src="./showcase_images/english_alphabets/letter_Q_showcase.png" 
                             alt="letter Q showcase"
@@ -749,7 +1626,7 @@
                     </figure> 
 
 
-                    <figure>
+                    <figure id="letter-r-id">
                         <img 
                             src="./showcase_images/english_alphabets/letter_R_showcase.png" 
                             alt="letter R showcase"
@@ -760,7 +1637,7 @@
                     </figure> 
 
 
-                    <figure>
+                    <figure  id="letter-s-id">
                         <img 
                             src="./showcase_images/english_alphabets/letter_S_showcase.png" 
                             alt="letter S showcase"
@@ -771,7 +1648,7 @@
                     </figure> 
 
 
-                    <figure>
+                    <figure id="letter-t-id">
                         <img 
                             src="./showcase_images/english_alphabets/letter_T_showcase.png" 
                             alt="letter T showcase"
@@ -782,7 +1659,7 @@
                     </figure> 
 
 
-                    <figure>
+                    <figure id="letter-u-id">
                         <img 
                             src="./showcase_images/english_alphabets/letter_U_showcase.png" 
                             alt="letter U showcase"
@@ -793,7 +1670,7 @@
                     </figure> 
 
 
-                    <figure>
+                    <figure id="letter-v-id">
                         <img 
                             src="./showcase_images/english_alphabets/letter_V_showcase.png" 
                             alt="letter V showcase"
@@ -804,7 +1681,7 @@
                     </figure> 
 
 
-                    <figure>
+                    <figure id="letter-w-id">
                         <img 
                             src="./showcase_images/english_alphabets/letter_W_showcase.png" 
                             alt="letter W showcase"
@@ -815,7 +1692,7 @@
                     </figure> 
 
 
-                    <figure>
+                    <figure id="letter-x-id">
                         <img 
                             src="./showcase_images/english_alphabets/letter_X_showcase.png" 
                             alt="letter X showcase"
@@ -826,7 +1703,7 @@
                     </figure> 
 
 
-                    <figure>
+                    <figure id="letter-y-id">
                         <img 
                             src="./showcase_images/english_alphabets/letter_Y_showcase.png" 
                             alt="letter Y showcase"
@@ -837,7 +1714,7 @@
                     </figure> 
 
 
-                    <figure>
+                    <figure id="letter-z-id">
                         <img 
                             src="./showcase_images/english_alphabets/letter_Z_showcase.png" 
                             alt="letter Z showcase"
@@ -847,7 +1724,7 @@
                         </figcaption>
                     </figure> 
 
-                    <figure>
+                    <figure id="apostrophe-id">
                         <img 
                             src="./showcase_images/english_alphabets/apostrophe_showcase.png" 
                             alt="apostrophe showcase"
@@ -857,7 +1734,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="colon-id">
                         <img 
                             src="./showcase_images/english_alphabets/colon_showcase.png" 
                             alt="colon showcase"
@@ -867,7 +1744,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="comma-id">
                         <img 
                             src="./showcase_images/english_alphabets/comma_showcase.png" 
                             alt="comma showcase"
@@ -877,7 +1754,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="dot-id">
                         <img 
                             src="./showcase_images/english_alphabets/dot_showcase.png" 
                             alt="dot showcase"
@@ -887,7 +1764,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="equals-id">
                         <img 
                             src="./showcase_images/english_alphabets/equals_showcase.png" 
                             alt="equals showcase"
@@ -897,7 +1774,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="exclamation-id">
                         <img 
                             src="./showcase_images/english_alphabets/exclamation_showcase.png" 
                             alt="exclamation showcase"
@@ -907,7 +1784,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="minus-id">
                         <img 
                             src="./showcase_images/english_alphabets/minus_showcase.png" 
                             alt="minus showcase"
@@ -917,7 +1794,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="plus-id">
                         <img 
                             src="./showcase_images/english_alphabets/plus_showcase.png" 
                             alt="plus showcase"
@@ -927,7 +1804,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="question-id">
                         <img 
                             src="./showcase_images/english_alphabets/question_showcase.png" 
                             alt="question showcase"
@@ -937,7 +1814,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="times-id">
                         <img 
                             src="./showcase_images/english_alphabets/times_showcase.png" 
                             alt="times showcase"
@@ -947,7 +1824,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="underline-id">
                         <img 
                             src="./showcase_images/english_alphabets/underline_showcase.png" 
                             alt="underline showcase"
@@ -957,7 +1834,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="heart-id">
                         <img 
                             src="./showcase_images/english_alphabets/heart_showcase.png" 
                             alt="heart showcase"
@@ -967,7 +1844,7 @@
                         </figcaption>
                     </figure>
 
-                    <figure>
+                    <figure id="star-id">
                         <img 
                             src="./showcase_images/english_alphabets/star_showcase.png" 
                             alt="star showcase"
@@ -983,7 +1860,660 @@
 
         </section>
 
+        <section id="features-id" class="features">
+
+            <header>
+
+                <h2>
+                    Features
+                </h2>
+
+                <p>
+                    These are all the publicly available features of GeometricalDomination.
+                    Functions and classes can also be directly accessed from their source files.
+                </p>
+
+            </header>
+
+            <ol>
+
+                <!-- FUNCTIONS DESCRIPTIONS -->
+                <li id="functions-id" class="sub-features">
+                    <details>
+
+                        <summary>
+                            Functions
+                        </summary>
+                        
+
+                        <ol type="i">
+
+                            <li>
+                                <article id="main-fct-id">
+
+                                    <h4>
+                                        <code>
+                                            main()
+                                        </code>
+                                    </h4>
+
+                                    <p>
+                                        This function is the main entry point to the entire GeometricalDomination software.
+                                        Almost every single geometric drawing, pattern, or design can be accessed through this function.
+                                    </p>
+
+                                    <p>
+                                        Access:
+                                        <code>
+                                            gd.main()
+                                        </code>
+                                    </p>
+
+                                </article>
+                            </li>
+
+                            <li>
+                                <article id="user_drawing_ft">
+
+                                    <h4>
+                                        <code>
+                                            user_drawing_ft()
+                                        </code>
+                                    </h4>
+
+                                    <p>
+                                        This function is the entry to the user focused drawing program, where the user 
+                                        can make their own drawings, designs, patterns etc. from the very building blocks
+                                        the developer used to make the premade-designs. Extra turtle functionality is also 
+                                        provided to improve user experience.
+                                    </p>
+
+                                    <p>
+                                        Access: 
+                                        <code>
+                                            gd.user_drawing_ft()
+                                        </code>
+                                    </p>
+
+                                </article>
+                            </li>
+
+                            <li>
+                                <article id="get-patterns-dict-id">
+
+                                    <h4>
+                                        <code>
+                                            get_Patterns_dict()
+                                        </code>
+                                    </h4>
+
+                                    <p>
+                                        This function creates and returns a dictionary containing the function names 
+                                        mapped with their corresponding functions.
+                                    </p>
+
+                                    <p>
+                                        Parent class of functions: <code>Designs</code>
+                                    </p>
+
+                                    <p>
+                                        Access:
+                                        <code>
+                                            gd.get_Patterns_dict()
+                                        </code>
+                                    </p>
+
+                                </article>
+                            </li>
+
+                            <li>
+                                <article id="eng-alphabets-dict-id">
+
+                                    <h4>
+                                        <code>
+                                            eng_alphabets_dict()
+                                        </code>
+                                    </h4>
+
+                                    <p>
+                                        This function creates and returns a dictionary containing the function names 
+                                        mapped with their corresponding functions.
+                                    </p>
+
+                                    <p>
+                                        Parent class of functions: <code>Alphabets</code>
+                                    </p>
+
+                                    <p>
+                                        Access:
+                                        <code>
+                                            gd.eng_alphabets_dict()
+                                        </code>
+                                    </p>
+
+                                </article>
+                            </li>
+
+                            <li>
+                                <article id="turtles-id">
+
+                                    <h4>
+                                        <code>
+                                            turtles(amount)
+                                        </code>
+                                    </h4>
+
+                                    <p>
+                                        This function is a decorator for decorating all functions which
+                                        take a list of a specific number of turtles and use them to draw.
+                                    </p>
+
+                                    <p>
+                                        Access:
+                                        <code>
+                                            @gd.turtles(5)
+                                        </code>
+                                    </p>
+
+                                    <p>
+                                        Note: <code>amount</code> parameter accepts any integer greater than 0.
+                                    </p>
+
+                                </article>
+                            </li>
+
+                            <li>
+                                <article id="shapes-length-dict-id">
+
+                                    <h4>
+                                        <code>
+                                            shapes_length_dict()
+                                        </code>
+                                    </h4>
+
+                                    <p>
+                                        This function creates and returns a dictionary containing the function names 
+                                        mapped with their corresponding functions which take only the 
+                                        <code>length</code> parameter.
+                                    </p>
+
+                                    <p>
+                                        Parent class of functions: <code>Shapes</code>
+                                    </p>
+
+                                    <p>
+                                        Access:
+                                        <code>
+                                            gd.shapes_length_dict()
+                                        </code>
+                                    </p>
+
+                                    <p>
+                                        Note: <code>length</code> parameter accepts any positive rational number.
+                                    </p>
+
+                                </article>
+                            </li>
+
+                            <li>
+                                <article id="shapes-length-sides-dict-id">
+
+                                    <h4>
+                                        <code>
+                                            shapes_length_sides_dict()
+                                        </code>
+                                    </h4>
+
+                                    <p>
+                                        This function creates and returns a dictionary containing the function names 
+                                        mapped with their corresponding functions which take the parameters: 
+                                        <code>length</code> and <code>sides</code> to draw.
+                                    </p>
+
+                                    <p>
+                                        Parent class of functions: <code>Shapes</code>
+                                    </p>
+
+                                    <p>
+                                        Access:
+                                        <code>
+                                            gd.shapes_length_sides_dict()
+                                        </code>
+                                    </p>
+
+                                    <p>
+                                        Note: <code>length</code> parameter accepts any positive rational number, 
+                                        <code>sides</code> parameter accepts any positive integer greater than 3.
+                                    </p>
+
+                                </article>
+                            </li>
+
+                            <li>
+                                <article id="shapes-radius-dict-id">
+
+                                    <h4>
+                                        <code>
+                                            shapes_radius_dict()
+                                        </code>
+                                    </h4>
+
+                                    <p>
+                                        This function creates and returns a dictionary containing the function names 
+                                        mapped with their corresponding functions which only take the parameter <code>radius</code>.
+                                    </p>
+
+                                    <p>
+                                        Parent class of functions: <code>Shapes</code>
+                                    </p>
+
+                                    <p>
+                                        Access:
+                                        <code>
+                                            gd.shapes_radius_dict()
+                                        </code>
+                                    </p>
+
+                                    <p>
+                                        Note: <code>radius</code> parameter accepts any positive rational number.
+                                    </p>
+
+                                </article>
+                            </li>
+
+                        </ol>
+
+                    </details>
+                </li>
+
+                <li id="classes-id" class="sub-features">
+
+                    <details>
+
+                        <summary>
+                            Classes
+                        </summary>
+
+                        <ol>
+
+                            <li>
+                                <article id="command-id">
+
+                                    <h4>
+                                        <code>
+                                            Command
+                                        </code>
+                                    </h4>
+
+                                    <p>
+                                        This class contains functions specifically designed for 
+                                        <a href="#user_drawing_ft">
+                                            <code>
+                                                user_drawing_ft()
+                                            </code>
+                                        </a>. All functions are static and can be directly accessed via <code>Command</code>.
+                                    </p>
+
+                                    <p>
+                                        Access:
+                                        <code>
+                                            gd.Command
+                                        </code>
+                                    </p>
+
+                                    <p>
+                                        E.g. gd.Command.writer()
+                                    </p>
+
+                                    <details class="class-methods">
+
+                                        <summary>
+                                            Class Methods
+                                        </summary>
+
+                                        <p>
+                                            All class methods can be accessed via this format: 
+                                            <code>Command.some_function()</code>
+                                        </p>
+
+                                        <ul>
+
+                                            <li>
+                                                <article id="fd-ft-id">
+
+                                                    <h6>
+                                                        <code>
+                                                            fd_ft()
+                                                        </code>
+                                                    </h6>
+
+                                                    <p>
+                                                        This function moves the current <code>ChainTurtle</code> stored in <code>UV</code>
+                                                        forward by a specified number of pixels.
+                                                    </p>
+
+                                                </article>
+                                            </li>
+
+                                            <li>
+                                                <article id="bk-fd-id">
+
+                                                    <h6>
+                                                        <code>
+                                                            bk_ft()
+                                                        </code>
+                                                    </h6>
+
+                                                    <p>
+                                                        This function moves the current <code>ChainTurtle</code> stored in <code>UV</code>
+                                                        backward by a specified number of pixels.
+                                                    </p>
+
+                                                </article>
+                                            </li>
+
+                                            <li>
+                                                <article id="rt-ft-id">
+
+                                                    <h6>
+                                                        <code>
+                                                            rt_ft()
+                                                        </code>
+                                                    </h6>
+
+                                                    <p>
+                                                        This function turns the current <code>ChainTurtle</code> stored in <code>UV</code> 
+                                                        right by a specified number of degrees.
+                                                    </p>
+
+                                                </article>
+                                            </li>
+
+                                            <li>
+                                                <article id="lt-ft-id">
+
+                                                    <h6>
+                                                        <code>
+                                                            lt_ft()
+                                                        </code>
+                                                    </h6>
+
+                                                    <p>
+                                                        This function turns the current <code>ChainTurtle</code> stored in <code>UV</code> 
+                                                        left by a specified number of degrees. 
+                                                    </p>
+
+                                                </article>
+                                            </li>
+
+                                            <li>
+                                                <article id="create-tls-id">
+
+                                                    <h6>
+                                                        <code>
+                                                            create_tls()
+                                                        </code>
+                                                    </h6>
+
+                                                    <p>
+                                                        This function creates a specified number of turtles (<code>ChainTurtle</code> instances),
+                                                        stores them in the <code>UV</code> dictionary and returns the turtles.
+                                                    </p>
+
+                                                </article>
+                                            </li>
+
+                                            <li>
+                                                <article id="change-tls-id">
+
+                                                    <h6>
+                                                        <code>
+                                                            change_tls()
+                                                        </code>
+                                                    </h6>
+
+                                                    <p>
+                                                        This function lets the user change from the current <code>ChainTurtle</code> to 
+                                                        a different one stored in the <code>UV</code> dictionary.
+                                                    </p>
+
+                                                </article>
+                                            </li>
+
+                                            <li>
+                                                <article id="clear-ft-id">
+
+                                                    <h6>
+                                                        <code>
+                                                            clear_ft()
+                                                        </code>
+                                                    </h6>
+
+                                                    <p>
+                                                        This function clears all drawings of the turtles in the <code>UV</code> dictionary
+                                                        on the turtle screen.
+                                                    </p>
+
+                                                </article>
+                                            </li>
+
+                                            <li>
+                                                <article id="clear-tls-id">
+
+                                                    <h6>
+                                                        <code>
+                                                            clear_tls()
+                                                        </code>
+                                                    </h6>
+
+                                                    <p>
+                                                        This function clears all turtle drawings and deletes them from the turtle screen and 
+                                                        the <code>UV</code> dictionary.
+                                                    </p>
+
+                                                </article>
+                                            </li>
+
+                                            <li>
+                                                <article id="home-ft-id">
+
+                                                    <h6>
+                                                        <code>
+                                                            home_ft()
+                                                        </code>
+                                                    </h6>
+
+                                                    <p>
+                                                        This function positions the current turtle without a trace to its home position,
+                                                        so heading = 0 -> right, position(0, 0).
+                                                    </p>
+
+                                                </article>
+                                            </li>
+
+                                            <li>
+                                                <article id="setpos-ft-id">
+
+                                                    <h6>
+                                                        <code>
+                                                            setpos_ft()
+                                                        </code>
+                                                    </h6>
+
+                                                    <p>
+                                                        This function takes a specified x and y value and sets the current turtle's 
+                                                        position to the corresponding coordinates without a trace.
+                                                    </p>
+
+                                                </article>
+                                            </li>
+
+                                            <li>
+                                                <article id="move-to-ft-id">
+
+                                                    <h6>
+                                                        <code>
+                                                            move_to_ft()
+                                                        </code>
+                                                    </h6>
+
+                                                    <p>
+                                                        This function takes a specified x and y value and sets the current turtle's 
+                                                        position to the corresponding coordinates with a trace.
+                                                    </p>
+
+                                                </article>
+                                            </li>
+
+                                            <li>
+                                                <article id="set-timer-id">
+
+                                                    <h6>
+                                                        <code>
+                                                            set_timer()
+                                                        </code>
+                                                    </h6>
+
+                                                    <p>
+                                                        This function sets a specified timer for <code>user_drawing_ft()</code>
+                                                        which then waits the chosen amount of time after any operation has been executed.
+                                                    </p>
+
+                                                </article>
+                                            </li>
+
+                                            <li>
+                                                <article id="del-timer-id">
+
+                                                    <h6>
+                                                        <code>
+                                                            del_timer()
+                                                        </code>
+                                                    </h6>
+
+                                                    <p>
+                                                        This function deletes the set timer for <code>user_drawing_ft()</code>.
+                                                    </p>
+
+                                                </article>
+                                            </li>
+
+                                            <li>
+                                                <article id="writer-id">
+
+                                                    <h6>
+                                                        <code>
+                                                            writer()
+                                                        </code>
+                                                    </h6>
+
+                                                    <p>
+                                                        This function starts a program where the user types some text in English,
+                                                        including punctuations if desired, and the text gets drawn by the current turtle
+                                                        with a specified height for the text.
+                                                    </p>
+
+                                                    <p>
+                                                        Resources: <code>eng_alphabets_dict()</code>
+                                                    </p>
+
+                                                </article>
+                                            </li>
+
+                                            <li>
+                                                <article id="change-shape-id">
+
+                                                    <h6>
+                                                        <code>
+                                                            change_shape()
+                                                        </code>
+                                                    </h6>
+
+                                                    <p>
+                                                        This function changes the current and future turtles shapes to a specified one.
+                                                        The color depends on the current turtle's color.
+                                                    </p>
+
+                                                </article>
+                                            </li>
+
+                                            <li>
+                                                <article id="list-commands-id">
+
+                                                    <h6>
+                                                        <code>
+                                                            list_commands()
+                                                        </code>
+                                                    </h6>
+
+                                                    <p>
+                                                        This function, even though the name says 'list', creates and returns a dictionary
+                                                        mapping the function names to their correspondings functions of the <code>Command</code> class.
+                                                    </p>
+
+                                                </article>
+                                            </li>
+
+                                        </ul>
+
+                                    </details>
+
+                                </article>
+                            </li>
+
+                            <li>
+                                <article>
+
+                                    <h4>
+                                        <code>
+                                            Designs
+                                        </code>
+                                    </h4>
+
+                                    <p>
+                                        Coming soon.
+                                    </p>
+
+                                </article>
+                            </li>
+                            
+                        </ol>
+
+                    </details>
+
+                </li>
+
+            </ol>
+
+        </section>
+
+        <footer id="website-footer">
+
+            <p>
+                Repository: 
+                <a href="https://github.com/Mangosaber2026/GeometricalUniverse">
+                    GeometricalUniverse
+                </a>
+            </p>
+
+            <p>
+                Developer: 
+                <a href="https://github.com/Mangosaber2026">
+                    Mangosaber2026
+                </a>
+            </p>
+
+            <p>
+                Repository source code: 
+                <a href="https://github.com/Mangosaber2026/GeometricalUniverse">
+                    Github repository
+                </a>
+            </p>
+
+        </footer>
+
     </main>
 
+</div>
 </body>
 </html>

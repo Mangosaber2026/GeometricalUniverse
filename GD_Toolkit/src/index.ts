@@ -28,18 +28,13 @@ async function getIndexHTMLContent(): Promise<string> {
 function CreateABCMarkdown(): string {
     let total_markdown: string = "";
 
-    for (const letter of ts_uf.asciiUpperCase) {
+    for (const letter of ts_uf.punctuation) {
         total_markdown += `
-
-                    <figure>
-                        <img 
-                            src="./showcase_images/english_alphabets/letter_${letter}_showcase.png" 
-                            alt="letter ${letter} showcase"
-                        >
-                        <figcaption>
-                            Drawing: letter ${letter}
-                        </figcaption>
-                    </figure> 
+                                        <li>
+                                            <a href="#${letter}-id">
+                                                ${letter.charAt(0).toUpperCase() + letter.slice(1)}
+                                            </a>
+                                        </li>
 `;
     };
 

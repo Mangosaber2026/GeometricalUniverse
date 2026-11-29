@@ -12,3 +12,8 @@ export const asciiUpperCase: string;
  * Contains all ASCII lowercase and uppercase letters (English) in one string.
  */
 export const asciiLetters: string;
+
+/**
+ * Contains all punctuation implemented in GeometricalDomination
+ */
+export const punctuation: string[];
