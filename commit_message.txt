@@ -1,3 +1,1 @@
-Website: 
-    1. Added reusable footer HTML template, footer CSS template and inject-footer.js to execute the operation.
-    2. Improved spellling in index.html and projects/geometricaldomination/index.html.
+Website: changed inject-footer.js to check </main> instead of </body>
