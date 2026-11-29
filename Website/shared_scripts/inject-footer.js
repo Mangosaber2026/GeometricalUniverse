@@ -29,7 +29,7 @@ function normalizeWhitespace(html) {
 
 function templateExists(htmlContent, templateContent) {
     const normalizedHTML = normalizeWhitespace(htmlContent);
-    const normalizedTemplate = normalizeWhitespce(templateContent);
+    const normalizedTemplate = normalizeWhitespace(templateContent);
 
     if (normalizedTemplate.length === 0) {
         return false
@@ -44,7 +44,7 @@ function insertTemplate(htmlContent, templateContent) {
     }
 
 
-    const closingBodyTag = /<\/body\s*>/i;
+    const closingBodyTag = /<\/main\s*>/i;
 
     if (!closingBodyTag.test(htmlContent)) {
         throw new Error("Could not find the closing </body>")
