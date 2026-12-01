@@ -17,3 +17,5 @@ export const asciiLetters: string;
  * Contains all punctuation implemented in GeometricalDomination
  */
 export const punctuation: string[];
+
+export const shapes: string[];

@@ -17,3 +17,8 @@ export const punctuation: string[] = [
     "times",
     "underline"
 ]
+
+export const shapes: string[] = [
+    "heart",
+    "star"
+]

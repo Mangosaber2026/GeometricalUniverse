@@ -28,13 +28,14 @@ async function getIndexHTMLContent(): Promise<string> {
 function CreateABCMarkdown(): string {
     let total_markdown: string = "";
 
-    for (const letter of ts_uf.punctuation) {
+    for (const letter of ts_uf.shapes) {
         total_markdown += `
-                                        <li>
-                                            <a href="#${letter}-id">
-                                                ${letter.charAt(0).toUpperCase() + letter.slice(1)}
-                                            </a>
-                                        </li>
+                    <gd-figure id="${letter}-id" caption="Drawing: ${letter}">
+                        <img 
+                            src="./showcase_images/english_alphabets/${letter}_showcase.png" 
+                            alt="${letter} showcase"
+                        >
+                    </gd-figure>
 `;
     };
 

@@ -7,4 +7,5 @@ export {
     asciiUpperCase,
     asciiLetters,
     punctuation,
+    shapes,
 } from "./english_letters_collection.js";

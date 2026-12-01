@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GeometricalDomination</title>
 
+    <script src="../../shared_scripts/gd-elements.js" type="module"></script>
     <link rel="stylesheet" href="../../shared_styles/footer.css">
 
     <style>
@@ -45,7 +46,7 @@
 
         .page-layout {
             display: grid;
-            grid-template-columns: 275px minmax(0, 1fr);
+            grid-template-columns: 300px minmax(0, 1fr);
             gap: 25px;
         }
 
@@ -122,6 +123,10 @@
             color: var(--heading-three-color);
         }
 
+        details > summary {
+            cursor: pointer;
+        }
+
         #website-footer {
             border-top: 2px solid blue;
             padding: 20px;
@@ -154,11 +159,9 @@
 
                         <ul>
 
-                            <li>
-                                <a href="#showcase-id">
-                                    Overview
-                                </a>
-                            </li>
+                            <gu-li-a href="#showcase-id">
+                                Overview
+                            </gu-li-a>
 
                             <li>
                                 <details>
@@ -169,137 +172,93 @@
 
                                     <ul>
 
-                                        <li>
-                                            <a href="#drawings-section-id">
-                                                Overview
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#drawings-section-id">
+                                            Overview
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#circles6-id">
-                                                circles6
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#circles6-id">
+                                            circles6
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#diamond-pattern-id">
-                                                diamond pattern
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#diamond-pattern-id">
+                                            diamond pattern
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#duo-spiral-id">
-                                                duo spiral
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#duo-spiral-id">
+                                            duo spiral
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#flower-4petals-id">
-                                                flower 4 petals
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#flower-4petals-id">
+                                            flower 4 petals
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#gd-reference-id">
-                                                gd (Geometry Dash) reference
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#gd-reference-id">
+                                            gd (Geometry Dash) reference
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#hexaflower-sd-id">
-                                                hexaflower sd (star of David)
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#hexaflower-sd-id">
+                                            hexaflower sd (star of David)
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#hexaflower-id">
-                                                hexaflower
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#hexaflower-id">
+                                            hexaflower
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#hidden-sds-id">
-                                                hidden sds (stars of David)
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#hidden-sds-id">
+                                            hidden sds (stars of David)
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#lotus-pattern-id">
-                                                lotus pattern
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#lotus-pattern-id">
+                                            lotus pattern
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#multi-square-grid-id">
-                                                multi square grid
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#multi-square-grid-id">
+                                            multi square grid
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#quadrant-square-id">
-                                                quadrant square
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#quadrant-square-id">
+                                            quadrant square
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#sd-flower-id">
-                                                sd flower
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#sd-flower-id">
+                                            sd flower
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#sd-pattern-id">
-                                                sd pattern
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#sd-pattern-id">
+                                            sd pattern
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#sd-spiral-id">
-                                                sd spiral
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#sd-spiral-id">
+                                            sd spiral
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#sd-triflower-id">
-                                                sd triflower
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#sd-triflower-id">
+                                            sd triflower
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#square4-id">
-                                                square 4
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#square4-id">
+                                            square 4
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#squares10-id">
-                                                squares 10
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#squares10-id">
+                                            squares 10
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#squares8-id">
-                                                squares 8
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#squares8-id">
+                                            squares 8
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#star-of-david-id">
-                                                star of David
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#star-of-david-id">
+                                            star of David
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#tri-hexaflower-id">
-                                                tri hexaflower
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#tri-hexaflower-id">
+                                            tri hexaflower
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#tri-wheel-id">
-                                                tri wheel
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#tri-wheel-id">
+                                            tri wheel
+                                        </gu-li-a>
 
                                     </ul>
 
@@ -315,149 +274,101 @@
 
                                     <ul>
 
-                                        <li>
-                                            <a href="#premade-shapes-id">
-                                                Overview
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#premade-shapes-id">
+                                            Overview
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#circle-filler-id">
-                                                circle filler
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#circle-filler-id">
+                                            circle filler
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#circle-id">
-                                                circle
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#circle-id">
+                                            circle
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#hexa-flower-fill-id">
-                                                hexa flower fill
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#hexa-flower-fill-id">
+                                            hexa flower fill
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#hexa-flower-id">
-                                                hexa flower
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#hexa-flower-id">
+                                            hexa flower
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#hexaflower-tri-fill-id">
-                                                hexa flower tri fill
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#hexaflower-tri-fill-id">
+                                            hexa flower tri fill
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#hexaflower-tri-id">
-                                                hexaflower tri
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#hexaflower-tri-id">
+                                            hexaflower tri
+                                        </gu-li-a>
                                         
-                                        <li>
-                                            <a href="#hexagon-fill-id">
-                                                hexagon fill
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#hexagon-fill-id">
+                                            hexagon fill
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#hexagon-id">
-                                                hexagon
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#hexagon-id">
+                                            hexagon
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#lines-id">
-                                                lines
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#lines-id">
+                                            lines
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#lotus-flower-fill-id">
-                                                lotus flower fill
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#lotus-flower-fill-id">
+                                            lotus flower fill
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#lotus-flower-id">
-                                                lotus flower
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#lotus-flower-id">
+                                            lotus flower
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#polygon-fill-id">
-                                                polygon fill
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#polygon-fill-id">
+                                            polygon fill
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#polygon-id">
-                                                polygon
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#polygon-id">
+                                            polygon
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#rectangle-fill-id">
-                                                rectangle fill
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#rectangle-fill-id">
+                                            rectangle fill
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#rectangle-id">
-                                                rectangle
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#rectangle-id">
+                                            rectangle
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#sod-fill-id">
-                                                sod (star of David) fill
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#sod-fill-id">
+                                            sod (star of David) fill
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#sod-id">
-                                                sod (star of David)
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#sod-id">
+                                            sod (star of David)
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#square-fill-id">
-                                                square fill
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#square-fill-id">
+                                            square fill
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#square-half-id">
-                                                square half
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#square-half-id">
+                                            square half
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#square-id">
-                                                square
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#square-id">
+                                            square
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#triangle-fill-id">
-                                                triangle fill
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#triangle-fill-id">
+                                            triangle fill
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#triangle-half-id">
-                                                triangle half
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#triangle-half-id">
+                                            triangle half
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#triangle-id">
-                                                triangle
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#triangle-id">
+                                            triangle
+                                        </gu-li-a>
 
                                     </ul>
 
@@ -465,257 +376,173 @@
                             </li>
 
                             <li>
-                                <details>
-
-                                    <summary>
-                                        English Alphabets, Punctuations and some Shapes
-                                    </summary>
+                                <gu-details-summary summary="English Alphabets, Punctuations and some Shapes">
 
                                     <ul>
 
-                                        <li>
-                                            <a href="english-alphabets-punctuations-shapes-id">
-                                                Overview
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#english-alphabets-punctuations-shapes-id">
+                                            Overview
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#letter-a-id">
-                                                Letter A
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#letter-a-id">
+                                            Letter A
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#letter-b-id">
-                                                Letter B
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#letter-b-id">
+                                            Letter B
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#letter-c-id">
-                                                Letter C
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#letter-c-id">
+                                            Letter C
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#letter-d-id">
-                                                Letter D
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#letter-d-id">
+                                            Letter D
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#letter-e-id">
-                                                Letter E
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#letter-e-id">
+                                            Letter E
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#letter-f-id">
-                                                Letter F
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#letter-f-id">
+                                            Letter F
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#letter-g-id">
-                                                Letter G
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#letter-g-id">
+                                            Letter G
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#letter-h-id">
-                                                Letter H
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#letter-h-id">
+                                            Letter H
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#letter-i-id">
-                                                Letter I
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#letter-i-id">
+                                            Letter I
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#letter-j-id">
-                                                Letter J
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#letter-j-id">
+                                            Letter J
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#letter-k-id">
-                                                Letter K
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#letter-k-id">
+                                            Letter K
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#letter-l-id">
-                                                Letter L
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#letter-l-id">
+                                            Letter L
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#letter-m-id">
-                                                Letter M
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#letter-m-id">
+                                            Letter M
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#letter-n-id">
-                                                Letter N
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#letter-n-id">
+                                            Letter N
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#letter-o-id">
-                                                Letter O
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#letter-o-id">
+                                            Letter O
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#letter-p-id">
-                                                Letter P
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#letter-p-id">
+                                            Letter P
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#letter-q-id">
-                                                Letter Q
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#letter-q-id">
+                                            Letter Q
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#letter-r-id">
-                                                Letter R
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#letter-r-id">
+                                            Letter R
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#letter-s-id">
-                                                Letter S
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#letter-s-id">
+                                            Letter S
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#letter-t-id">
-                                                Letter T
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#letter-t-id">
+                                            Letter T
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#letter-u-id">
-                                                Letter U
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#letter-u-id">
+                                            Letter U
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#letter-v-id">
-                                                Letter V
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#letter-v-id">
+                                            Letter V
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#letter-w-id">
-                                                Letter W
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#letter-w-id">
+                                            Letter W
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#letter-x-id">
-                                                Letter X
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#letter-x-id">
+                                            Letter X
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#letter-y-id">
-                                                Letter Y
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#letter-y-id">
+                                            Letter Y
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#letter-z-id">
-                                                Letter Z
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#letter-z-id">
+                                            Letter Z
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#apostrophe-id">
-                                                Apostrophe
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#apostrophe-id">
+                                            Apostrophe
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#colon-id">
-                                                Colon
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#colon-id">
+                                            Colon
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#comma-id">
-                                                Comma
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#comma-id">
+                                            Comma
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#dot-id">
-                                                Dot
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#dot-id">
+                                            Dot
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#equals-id">
-                                                Equals
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#equals-id">
+                                            Equals
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#exclamation-id">
-                                                Exclamation
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#exclamation-id">
+                                            Exclamation
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#minus-id">
-                                                Minus
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#minus-id">
+                                            Minus
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#plus-id">
-                                                Plus
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#plus-id">
+                                            Plus
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#question-id">
-                                                Question
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#question-id">
+                                            Question
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#times-id">
-                                                Times
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#times-id">
+                                            Times
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#underline-id">
-                                                Underline
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#underline-id">
+                                            Underline
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#heart-id">
-                                                Heart
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#heart-id">
+                                            Heart
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#star-id">
-                                                Star
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#star-id">
+                                            Star
+                                        </gu-li-a>
 
                                     </ul>
 
-                                </details>
+                                </gu-details-summary>
                             </li>
 
                         </ul>
@@ -724,102 +551,68 @@
                 </li>
 
                 <li>
-                    <details>
-
-                        <summary>
-                            Features
-                        </summary>
+                    <gu-details-summary summary="Features">
 
                         <ul>
 
-                            <li>
-                                <a href="#features-id">
-                                    Overview
-                                </a>
-                            </li>
+                            <gu-li-a href="#features-id">
+                                Overview
+                            </gu-li-a>
 
                             <li>
-                                <details>
-
-                                    <summary>
-                                        Functions
-                                    </summary>
+                                <gu-details-summary summary="Functions">
 
                                     <ul>
 
-                                        <li>
-                                            <a href="#functions-id">
-                                                Overview
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#functions-id">
+                                            Overview
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#main-fct-id">
-                                                main()
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#main-fct-id">
+                                            main()
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#user-drawing-ft-id">
-                                                user_drawing_ft()
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#user-drawing-ft-id">
+                                            user_drawing_ft()
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#get-patterns-dict-id">
-                                                get_Patterns_dict()
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#get-patterns-dict-id">
+                                            get_Patterns_dict()
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#eng-alphabets-dict-id">
-                                                eng_alphabets_dict()
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#eng-alphabets-dict-id">
+                                            eng_alphabets_dict()
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#turtles-id">
-                                                @turtles()
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#turtles-id">
+                                            @turtles()
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#shapes-length-dict-id">
-                                                shapes_length_dict()
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#shapes-length-dict-id">
+                                            shapes_length_dict()
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#shapes-length-sides-dict-id">
-                                                shapes_length_sides_dict()
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#shapes-length-sides-dict-id">
+                                            shapes_length_sides_dict()
+                                        </gu-li-a>
 
-                                        <li>
-                                            <a href="#shapes-radius-dict-id">
-                                                shapes_radius_dict()
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#shapes-radius-dict-id">
+                                            shapes_radius_dict()
+                                        </gu-li-a>
 
                                     </ul>
 
-                                </details>
+                                </gu-details-summary>
                             </li>
 
                             <li>
-                                <details>
-
-                                    <summary>
-                                        Classes
-                                    </summary>
+                                <gu-details-summary summary="Classes">
 
                                     <ul>
 
-                                        <li>
-                                            <a href="#classes-id">
-                                                Overview
-                                            </a>
-                                        </li>
+                                        <gu-li-a href="#classes-id">
+                                            Overview
+                                        </gu-li-a>
 
                                         <li>
                                             <details>
@@ -829,96 +622,65 @@
                                                 </summary>
 
                                                 <ul>
+                                                    <gu-li-a href="#fd-ft-id">
+                                                        fd_ft()
+                                                    </gu-li-a>
 
-                                                    <li>
-                                                        <a href="#fd-ft-id">
-                                                            fd_ft()
-                                                        </a>
-                                                    </li>
+                                                    <gu-li-a href="#bk-ft-id">
+                                                        bk_ft()
+                                                    </gu-li-a>
 
-                                                    <li>
-                                                        <a href="#bk-ft-id">
-                                                            bk_ft()
-                                                        </a>
-                                                    </li>
+                                                    <gu-li-a href="#rt-ft-id">
+                                                        rt_ft()
+                                                    </gu-li-a>
 
-                                                    <li>
-                                                        <a href="#rt-ft-id">
-                                                            rt_ft()
-                                                        </a>
-                                                    </li>
+                                                    <gu-li-a href="#lt-ft-id">
+                                                        lt_ft()
+                                                    </gu-li-a>
 
-                                                    <li>
-                                                        <a href="#lt-ft-id">
-                                                            lt_ft()
-                                                        </a>
-                                                    </li>
+                                                    <gu-li-a href="#create-tls-id">
+                                                        create_tls()
+                                                    </gu-li-a>
 
-                                                    <li>
-                                                        <a href="#create-tls-id">
-                                                            create_tls()
-                                                        </a>
-                                                    </li>
+                                                    <gu-li-a href="#clear-ft-id">
+                                                        clear_ft()
+                                                    </gu-li-a>
 
-                                                    <li>
-                                                        <a href="#clear-ft-id">
-                                                            clear_ft()
-                                                        </a>
-                                                    </li>
+                                                    <gu-li-a href="#clear-tls-id">
+                                                        clear_tls()
+                                                    </gu-li-a>
 
-                                                    <li>
-                                                        <a href="#clear-tls-id">
-                                                            clear_tls()
-                                                        </a>
-                                                    </li>
+                                                    <gu-li-a href="#home-ft-id">
+                                                        home_ft()
+                                                    </gu-li-a>
 
-                                                    <li>
-                                                        <a href="#home-ft-id">
-                                                            home_ft()
-                                                        </a>
-                                                    </li>
+                                                    <gu-li-a href="#setpos-ft-id">
+                                                        setpos_ft()
+                                                    </gu-li-a>
 
-                                                    <li>
-                                                        <a href="#setpos-ft-id">
-                                                            setpos_ft()
-                                                        </a>
-                                                    </li>
+                                                    <gu-li-a href="#move-to-ft-id">
+                                                        move_to_ft()
+                                                    </gu-li-a>
 
-                                                    <li>
-                                                        <a href="#move-to-ft-id">
-                                                            move_to_ft()
-                                                        </a>
-                                                    </li>
+                                                    <gu-li-a href="#set-timer-id">
+                                                        set_timer()
+                                                    </gu-li-a>
 
-                                                    <li>
-                                                        <a href="#set-timer-id">
-                                                            set_timer()
-                                                        </a>
-                                                    </li>
+                                                    <gu-li-a href="#del-timer-id">
+                                                        del_timer()
+                                                    </gu-li-a>
 
-                                                    <li>
-                                                        <a href="#del-timer-id">
-                                                            del_timer()
-                                                        </a>
-                                                    </li>
+                                                    <gu-li-a href="#writer-id">
+                                                        writer()
+                                                    </gu-li-a>
 
-                                                    <li>
-                                                        <a href="#writer-id">
-                                                            writer()
-                                                        </a>
-                                                    </li>
+                                                    <gu-li-a href="#change-shape-id">
+                                                        change_shape()
+                                                    </gu-li-a>
 
-                                                    <li>
-                                                        <a href="#change-shape-id">
-                                                            change_shape()
-                                                        </a>
-                                                    </li>
-
-                                                    <li>
-                                                        <a href="#list-commands-id">
-                                                            list_commands()
-                                                        </a>
-                                                    </li>
+                                                    <gu-li-a href="#list-commands-id">
+                                                        list_commands()
+                                                    </gu-li-a>
 
                                                 </ul>
 
@@ -927,12 +689,12 @@
 
                                     </ul>
 
-                                </details>
+                                </gu-details-summary>
                             </li>
 
                         </ul>
 
-                    </details>
+                    </gu-details-summary>
                 </li>
 
             </ul>
@@ -977,215 +739,152 @@
 
                 <div class="showcase-grid">
 
-                    <figure id="circles6-id">
+                    <gu-figure id="circles6-id" caption="Drawing: circles 6">
                         <img 
                             src="./showcase_images/premade_designs/circles6_showcase.png" 
                             alt="circles 6 showcase"
                         >
-                        <figcaption>
-                            Drawing: circles 6
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="diamond-pattern-id">
+                    <gu-figure id="diamond-pattern-id" caption="Drawing: diamond pattern">
                         <img 
                             src="./showcase_images/premade_designs/diamond_pattern_showcase.png" 
                             alt="diamond pattern showcase"
                         >
-                        <figcaption>
-                            Drawing: diamond pattern
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="duo-spiral-id">
+                    <gu-figure id="duo-spiral-id" caption="Drawing: duo spiral">
                         <img 
                             src="./showcase_images/premade_designs/duo_spiral_showcase.png" 
                             alt="duo spiral showcase"
                         >
-                        <figcaption>
-                            Drawing: duo spiral
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="flower-4petals-id">
+                    <gu-figure id="flower-4petals-id" caption="Drawing: flower 4 petals">
                         <img 
                             src="./showcase_images/premade_designs/flower_4petals_showcase.png" 
                             alt="flower 4 petals showcase"
                         >
-                        <figcaption>
-                            Drawing: flower 4 petals
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="gd-reference-id">
+                    <gu-figure id="gd-reference-id" caption="Drawing: gd (Geometry Dash) reference">
                         <img
                             src="./showcase_images/premade_designs/gd_reference_showcase.png" 
                             alt="gd reference showcase"
                         >
-                        <figcaption>
-                            Drawing: gd (Geometry Dash) reference
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="hexaflower-sd-id">
+                    <gu-figure id="hexaflower-sd-id" caption="Drawing: hexaflower sd (star of David)">
                         <img 
                             src="./showcase_images/premade_designs/hexaflower_sd_showcase.png" 
                             alt="hexaflower sd showcase"
                         >
-                        <figcaption>
-                            Drawing: hexaflower sd (star of David)
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="hexaflower-id">
+                    <gu-figure id="hexaflower-id" caption="Drawing: hexaflower">
                         <img 
                             src="./showcase_images/premade_designs/hexaflower_showcase.png" 
                             alt="hexaflower showcase"
                         >
-                        <figcaption>
-                            Drawing: hexaflower
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="hidden-sds-id">
+                    <gu-figure id="hidden-sds-id" caption="Drawing: hidden sds (stars of David)">
                         <img 
                             src="./showcase_images/premade_designs/hidden_sds_showcase.png" 
                             alt="hidden sds showcase"
                         >
-                        <figcaption>
-                            Drawing: hidden sds (stars of David)
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="lotus-pattern-id">
+                    <gu-figure id="lotus-pattern-id" caption="Drawing: lotus pattern">
                         <img 
                             src="./showcase_images/premade_designs/lotus_pattern_showcase.png" 
                             alt="lotus pattern showcase"
                         >
-                        <figcaption>
-                            Drawing: lotus pattern
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="multi-square-grid-id">
+                    <gu-figure id="multi-square-grid-id" caption="Drawing: multi square grid">
                         <img 
                             src="./showcase_images/premade_designs/multi_square_grid_showcase.png" 
                             alt="multi square grid showcase"
                         >
-                        <figcaption>
-                            Drawing: multi square grid
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="quadrant-square-id">
+                    <gu-figure id="quadrant-square-id" caption="Drawing: quadrant square">
                         <img 
                             src="./showcase_images/premade_designs/quadrant_square_showcase.png" 
                             alt="quadrant square showcase"
                         >
-                        <figcaption>
-                            Drawing: quadrant square
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="sd-flower-id">
+                    <gu-figure id="sd-flower-id" caption="Drawing: sd (star of David) flower">
                         <img 
                             src="./showcase_images/premade_designs/sd_flower_showcase.png" 
                             alt="sd flower showcase"
                         >
-                        <figcaption>
-                            Drawing: sd (star of David) flower
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="sd-pattern-id">
+                    <gu-figure id="sd-pattern-id" caption="Drawing: sd (star of David) pattern">
                         <img 
                             src="./showcase_images/premade_designs/sd_pattern_showcase.png" 
                             alt="sd pattern showcase"
                         >
-                        <figcaption>
-                            Drawing: sd (star of David) pattern
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="sd-spiral-id">
+                    <gu-figure id="sd-spiral-id" caption="Drawing: sd (star of David) spiral">
                         <img 
                             src="./showcase_images/premade_designs/sd_spiral_showcase.png" 
                             alt="sd spiral showcase"
                         >
-                        <figcaption>
-                            Drawing: sd (star of David) spiral
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="sd-triflower-id">
+                    <gu-figure id="sd-triflower-id" caption="Drawing: sd (star of David) triflower">
                         <img 
                             src="./showcase_images/premade_designs/sd_triflower_showcase.png" 
                             alt="sd triflower showcase"
                         >
-                        <figcaption>
-                            Drawing: sd (star of David) triflower
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="square4-id">
+                    <gu-figure id="square4-id" caption="Drawing: square 4">
                         <img 
                             src="./showcase_images/premade_designs/square4_showcase.png" 
                             alt="square 4 showcase"
                         >
-                        <figcaption>
-                            Drawing: square 4
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="squares10-id">
+                    <gu-figure id="squares10-id" caption="Drawing: squares 10">
                         <img 
                             src="./showcase_images/premade_designs/squares10_showcase.png" 
                             alt="squares 10 showcase"
                         >
-                        <figcaption>
-                            Drawing: squares 10
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="squares8-id">
+                    <gu-figure id="squares8-id" caption="Drawing: squares 8">
                         <img 
                             src="./showcase_images/premade_designs/squares8_showcase.png" 
                             alt="squares 8 showcase"
                         >
-                        <figcaption>
-                            Drawing: squares 8
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="star-of-david-id">
+                    <gu-figure id="star-of-david-id" caption="Drawing: star of David">
                         <img 
                             src="./showcase_images/premade_designs/star_of_david_showcase.png" 
                             alt="star of David showcase"
                         >
-                        <figcaption>
-                            Drawing: star of David
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="tri-hexaflower-id">
+                    <gu-figure id="tri-hexaflower-id" caption="Drawing: tri hexaflower">
                         <img
                             src="./showcase_images/premade_designs/tri_hexaflower_showcase.png" 
                             alt="tri hexaflower showcase"
                         >
-                        <figcaption>
-                            Drawing: tri hexaflower
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="tri-wheel-id">
+                    <gu-figure id="tri-wheel-id" caption="Drawing: tri wheel">
                         <img 
                             src="./showcase_images/premade_designs/tri_wheel_anchor.png" 
                             alt="tri wheel showcase"
                         >
-                        <figcaption>
-                            Drawing: tri wheel
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
                 </div>
 
@@ -1199,235 +898,166 @@
 
                 <div class="showcase-grid">
 
-                    <figure id="circle-filler-id">
+                    <gu-figure id="circle-filler-id" caption="Drawing: circle filler">
                         <img 
                             src="./showcase_images/premade_shapes/circle_filler_showcase.png" 
                             alt="circle filler showcase"
                         >
-                        <figcaption>
-                            Drawing: circle filler
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="circle-id">
+                    <gu-figure id="circle-id" caption="Drawing: circle">
                         <img 
                             src="./showcase_images/premade_shapes/circle_showcase.png" 
                             alt="circle showcase"
                         >
-                        <figcaption>
-                            Drawing: circle
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="hexa-flower-fill-id">
+                    <gu-figure id="hexa-flower-fill-id" caption="Drawing: hexa flower fill">
                         <img 
                             src="./showcase_images/premade_shapes/hexa_flower_fill_showcase.png" 
                             alt="hexa flower fill showcase"
                         >
-                        <figcaption>
-                            Drawing: hexa flower fill
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="hexa-flower-id">
+                    <gu-figure id="hexa-flower-id" caption="Drawing: hexa flower">
                         <img 
                             src="./showcase_images/premade_shapes/hexa_flower_showcase.png" 
                             alt="hexa flower showcase"
                         >
-                        <figcaption>
-                            Drawing: hexa flower
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="hexaflower-tri-fill-id">
+                    <gu-figure id="hexaflower-tri-fill-id" caption="Drawing: hexa flower tri fill">
                         <img 
                             src="./showcase_images/premade_shapes/hexaflower_tri_fill_showcase.png" 
                             alt="hexa flower tri fill"
                         >
-                        <figcaption>
-                            Drawing: hexa flower tri fill
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="hexaflower-tri-id">
+                    <gu-figure id="hexaflower-tri-id" caption="Drawing: hexa flower tri">
                         <img 
                             src="./showcase_images/premade_shapes/hexaflower_tri_showcase.png" 
                             alt="hexa flower tri"
                         >
-                        <figcaption>
-                            Drawing: hexa flower tri
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="hexagon-fill-id">
+                    <gu-figure id="hexagon-fill-id" caption="Drawing: hexagon fill">
                         <img 
                             src="./showcase_images/premade_shapes/hexagon_fill_showcase.png" 
                             alt="hexagon fill"
                         >
-                        <figcaption>
-                            Drawing: hexagon fill
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="hexagon-id">
+                    <gu-figure id="hexagon-id" caption="Drawing: hexagon">
                         <img 
                             src="./showcase_images/premade_shapes/hexagon_showcase.png" 
                             alt="hexagon showcase"
                         >
-                        <figcaption>
-                            Drawing: hexagon
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="lines-id">
+                    <gu-figure id="lines-id" caption="Drawing: lines">
                         <img 
                             src="./showcase_images/premade_shapes/lines_showcase.png" 
                             alt="lines showcase"
                         >
-                        <figcaption>
-                            Drawing: lines
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="lotus-flower-fill-id">
+                    <gu-figure id="lotus-flower-fill-id" caption="Drawing: lotus flower fill">
                         <img 
                             src="./showcase_images/premade_shapes/lotus_flower_fill_showcase.png" 
                             alt="lotus flower fill showcase"
                         >
-                        <figcaption>
-                            Drawing: lotus flower fill
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="lotus-flower-id">
+                    <gu-figure id="lotus-flower-id" caption="Drawing: lotus flower">
                         <img 
                             src="./showcase_images/premade_shapes/lotus_flower_showcase.png" 
                             alt="lotus flower showcase"
                         >
-                        <figcaption>
-                            Drawing: lotus flower
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="polygon-fill-id">
+                    <gu-figure id="polygon-fill-id" caption="Drawing: polygon fill">
                         <img 
                             src="./showcase_images/premade_shapes/polygon_fill_showcase.png" 
                             alt="polygon fill showcase"
                         >
-                        <figcaption>
-                            Drawing: polygon fill
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="polygon-id">
+                    <gu-figure id="polygon-id" caption="Drawing: polygon">
                         <img 
                             src="./showcase_images/premade_shapes/polygon_showcase.png" 
                             alt="polygon showcase"
                         >
-                        <figcaption>
-                            Drawing: polygon
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="rectangle-fill-id">
+                    <gu-figure id="rectangle-fill-id" caption="Drawing: rectangle fill">
                         <img 
                             src="./showcase_images/premade_shapes/rectangle_fill_showcase.png" 
                             alt="rectangle fill showcase"
                         >
-                        <figcaption>
-                            Drawing: rectangle fill
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="rectangle-id">
+                    <gu-figure id="rectangle-id" caption="Drawing: rectangle">
                         <img 
                             src="./showcase_images/premade_shapes/rectangle_showcase.png" 
                             alt="rectangle showcase"
                         >
-                        <figcaption>
-                            Drawing: rectangle
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="sod-fill-id">
+                    <gu-figure id="sod-fill-id" caption="Drawing: sod (star of David) fill">
                         <img 
                             src="./showcase_images/premade_shapes/sod_fill_showcase.png" 
                             alt="sod fill showcase"
                         >
-                        <figcaption>
-                            Drawing: sod (star of David) fill
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="sod-id">
+                    <gu-figure id="sod-id" caption="Drawing: sod (star of David)">
                         <img 
                             src="./showcase_images/premade_shapes/sod_showcase.png" 
                             alt="sod showcase"
                         >
-                        <figcaption>
-                            Drawing: sod (star of David)
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="square-fill-id">
+                    <gu-figure id="square-fill-id" caption="Drawing: square fill">
                         <img 
                             src="./showcase_images/premade_shapes/square_fill_showcase.png" 
                             alt="square fill showcase"
                         >
-                        <figcaption>
-                            Drawing: square fill
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="square-half-id">
+                    <gu-figure id="square-half-id" caption="Drawing: square half">
                         <img 
                             src="./showcase_images/premade_shapes/square_half_showcase.png" 
                             alt="square half showcase"
                         >
-                        <figcaption>
-                            Drawing: square half
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="square-id">
+                    <gu-figure id="square-id" caption="Drawing: square">
                         <img 
                             src="./showcase_images/premade_shapes/square_showcase.png" 
                             alt="square showcase"
                         >
-                        <figcaption>
-                            Drawing: square
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="triangle-fill-id">
+                    <gu-figure id="triangle-fill-id" caption="Drawing: triangle fill">
                         <img 
                             src="./showcase_images/premade_shapes/triangle_fill_showcase.png" 
                             alt="triangle fill showcase"
                         >
-                        <figcaption>
-                            Drawing: triangle fill
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="triangle-half-id">
+                    <gu-figure id="triangle-half-id" caption="Drawing: triangle half">
                         <img 
                             src="./showcase_images/premade_shapes/triangle_half_showcase.png" 
                             alt="triangle half showcase"
                         >
-                        <figcaption>
-                            Drawing: triangle half
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="triangle-id">
+                    <gu-figure id="triangle-id" caption="Drawing: triangle">
                         <img 
                             src="./showcase_images/premade_shapes/triangle_showcase.png" 
                             alt="triangle showcase"
                         >
-                        <figcaption>
-                            Drawing: triangle
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
                 </div>
 
@@ -1441,420 +1071,278 @@
 
                 <div class="showcase-grid">
 
-                    <figure id="letter-a-id">
+                    <gu-figure id="letter-a-id" caption="Drawing: Letter A">
                         <img 
                             src="./showcase_images/english_alphabets/letter_A_showcase.png" 
-                            alt="letter A showcase"
+                            alt="Letter A showcase"
                         >
-                        <figcaption>
-                            Drawing: letter A
-                        </figcaption>
-                    </figure> 
+                    </gu-figure>
 
-
-                    <figure id="letter-b-id">
+                    <gu-figure id="letter-b-id" caption="Drawing: Letter B">
                         <img 
                             src="./showcase_images/english_alphabets/letter_B_showcase.png" 
-                            alt="letter B showcase"
+                            alt="Letter B showcase"
                         >
-                        <figcaption>
-                            Drawing: letter B
-                        </figcaption>
-                    </figure> 
+                    </gu-figure>
 
-
-                    <figure id="letter-c-id">
+                    <gu-figure id="letter-c-id" caption="Drawing: Letter C">
                         <img 
                             src="./showcase_images/english_alphabets/letter_C_showcase.png" 
-                            alt="letter C showcase"
+                            alt="Letter C showcase"
                         >
-                        <figcaption>
-                            Drawing: letter C
-                        </figcaption>
-                    </figure> 
+                    </gu-figure>
 
-
-                    <figure id="letter-d-id">
+                    <gu-figure id="letter-d-id" caption="Drawing: Letter D">
                         <img 
                             src="./showcase_images/english_alphabets/letter_D_showcase.png" 
-                            alt="letter D showcase"
+                            alt="Letter D showcase"
                         >
-                        <figcaption>
-                            Drawing: letter D
-                        </figcaption>
-                    </figure> 
+                    </gu-figure>
 
-
-                    <figure id="letter-e-id">
+                    <gu-figure id="letter-e-id" caption="Drawing: Letter E">
                         <img 
                             src="./showcase_images/english_alphabets/letter_E_showcase.png" 
-                            alt="letter E showcase"
+                            alt="Letter E showcase"
                         >
-                        <figcaption>
-                            Drawing: letter E
-                        </figcaption>
-                    </figure> 
+                    </gu-figure>
 
-
-                    <figure id="letter-f-id">
+                    <gu-figure id="letter-f-id" caption="Drawing: Letter F">
                         <img 
                             src="./showcase_images/english_alphabets/letter_F_showcase.png" 
-                            alt="letter F showcase"
+                            alt="Letter F showcase"
                         >
-                        <figcaption>
-                            Drawing: letter F
-                        </figcaption>
-                    </figure> 
+                    </gu-figure>
 
-
-                    <figure id="letter-g-id">
+                    <gu-figure id="letter-g-id" caption="Drawing: Letter G">
                         <img 
                             src="./showcase_images/english_alphabets/letter_G_showcase.png" 
-                            alt="letter G showcase"
+                            alt="Letter G showcase"
                         >
-                        <figcaption>
-                            Drawing: letter G
-                        </figcaption>
-                    </figure> 
+                    </gu-figure>
 
-
-                    <figure id="letter-h-id">
+                    <gu-figure id="letter-h-id" caption="Drawing: Letter H">
                         <img 
                             src="./showcase_images/english_alphabets/letter_H_showcase.png" 
-                            alt="letter H showcase"
+                            alt="Letter H showcase"
                         >
-                        <figcaption>
-                            Drawing: letter H
-                        </figcaption>
-                    </figure> 
+                    </gu-figure>
 
-
-                    <figure id="letter-i-id">
+                    <gu-figure id="letter-i-id" caption="Drawing: Letter I">
                         <img 
                             src="./showcase_images/english_alphabets/letter_I_showcase.png" 
-                            alt="letter I showcase"
+                            alt="Letter I showcase"
                         >
-                        <figcaption>
-                            Drawing: letter I
-                        </figcaption>
-                    </figure> 
+                    </gu-figure>
 
-
-                    <figure id="letter-j-id">
+                    <gu-figure id="letter-j-id" caption="Drawing: Letter J">
                         <img 
                             src="./showcase_images/english_alphabets/letter_J_showcase.png" 
-                            alt="letter J showcase"
+                            alt="Letter J showcase"
                         >
-                        <figcaption>
-                            Drawing: letter J
-                        </figcaption>
-                    </figure> 
+                    </gu-figure>
 
-
-                    <figure id="letter-k-id">
+                    <gu-figure id="letter-k-id" caption="Drawing: Letter K">
                         <img 
                             src="./showcase_images/english_alphabets/letter_K_showcase.png" 
-                            alt="letter K showcase"
+                            alt="Letter K showcase"
                         >
-                        <figcaption>
-                            Drawing: letter K
-                        </figcaption>
-                    </figure> 
+                    </gu-figure>
 
-
-                    <figure id="letter-l-id">
+                    <gu-figure id="letter-l-id" caption="Drawing: Letter L">
                         <img 
                             src="./showcase_images/english_alphabets/letter_L_showcase.png" 
-                            alt="letter L showcase"
+                            alt="Letter L showcase"
                         >
-                        <figcaption>
-                            Drawing: letter L
-                        </figcaption>
-                    </figure> 
+                    </gu-figure>
 
-
-                    <figure id="letter-m-id">
+                    <gu-figure id="letter-m-id" caption="Drawing: Letter M">
                         <img 
                             src="./showcase_images/english_alphabets/letter_M_showcase.png" 
-                            alt="letter M showcase"
+                            alt="Letter M showcase"
                         >
-                        <figcaption>
-                            Drawing: letter M
-                        </figcaption>
-                    </figure> 
+                    </gu-figure>
 
-
-                    <figure id="letter-n-id">
+                    <gu-figure id="letter-n-id" caption="Drawing: Letter N">
                         <img 
                             src="./showcase_images/english_alphabets/letter_N_showcase.png" 
-                            alt="letter N showcase"
+                            alt="Letter N showcase"
                         >
-                        <figcaption>
-                            Drawing: letter N
-                        </figcaption>
-                    </figure> 
+                    </gu-figure>
 
-
-                    <figure id="letter-o-id">
+                    <gu-figure id="letter-o-id" caption="Drawing: Letter O">
                         <img 
                             src="./showcase_images/english_alphabets/letter_O_showcase.png" 
-                            alt="letter O showcase"
+                            alt="Letter O showcase"
                         >
-                        <figcaption>
-                            Drawing: letter O
-                        </figcaption>
-                    </figure> 
+                    </gu-figure>
 
-
-                    <figure id="letter-p-id">
+                    <gu-figure id="letter-p-id" caption="Drawing: Letter P">
                         <img 
                             src="./showcase_images/english_alphabets/letter_P_showcase.png" 
-                            alt="letter P showcase"
+                            alt="Letter P showcase"
                         >
-                        <figcaption>
-                            Drawing: letter P
-                        </figcaption>
-                    </figure> 
+                    </gu-figure>
 
-
-                    <figure id="letter-q-id">
+                    <gu-figure id="letter-q-id" caption="Drawing: Letter Q">
                         <img 
                             src="./showcase_images/english_alphabets/letter_Q_showcase.png" 
-                            alt="letter Q showcase"
+                            alt="Letter Q showcase"
                         >
-                        <figcaption>
-                            Drawing: letter Q
-                        </figcaption>
-                    </figure> 
+                    </gu-figure>
 
-
-                    <figure id="letter-r-id">
+                    <gu-figure id="letter-r-id" caption="Drawing: Letter R">
                         <img 
                             src="./showcase_images/english_alphabets/letter_R_showcase.png" 
-                            alt="letter R showcase"
+                            alt="Letter R showcase"
                         >
-                        <figcaption>
-                            Drawing: letter R
-                        </figcaption>
-                    </figure> 
+                    </gu-figure>
 
-
-                    <figure  id="letter-s-id">
+                    <gu-figure id="letter-s-id" caption="Drawing: Letter S">
                         <img 
                             src="./showcase_images/english_alphabets/letter_S_showcase.png" 
-                            alt="letter S showcase"
+                            alt="Letter S showcase"
                         >
-                        <figcaption>
-                            Drawing: letter S
-                        </figcaption>
-                    </figure> 
+                    </gu-figure>
 
-
-                    <figure id="letter-t-id">
+                    <gu-figure id="letter-t-id" caption="Drawing: Letter T">
                         <img 
                             src="./showcase_images/english_alphabets/letter_T_showcase.png" 
-                            alt="letter T showcase"
+                            alt="Letter T showcase"
                         >
-                        <figcaption>
-                            Drawing: letter T
-                        </figcaption>
-                    </figure> 
+                    </gu-figure>
 
-
-                    <figure id="letter-u-id">
+                    <gu-figure id="letter-u-id" caption="Drawing: Letter U">
                         <img 
                             src="./showcase_images/english_alphabets/letter_U_showcase.png" 
-                            alt="letter U showcase"
+                            alt="Letter U showcase"
                         >
-                        <figcaption>
-                            Drawing: letter U
-                        </figcaption>
-                    </figure> 
+                    </gu-figure>
 
-
-                    <figure id="letter-v-id">
+                    <gu-figure id="letter-v-id" caption="Drawing: Letter V">
                         <img 
                             src="./showcase_images/english_alphabets/letter_V_showcase.png" 
-                            alt="letter V showcase"
+                            alt="Letter V showcase"
                         >
-                        <figcaption>
-                            Drawing: letter V
-                        </figcaption>
-                    </figure> 
+                    </gu-figure>
 
-
-                    <figure id="letter-w-id">
+                    <gu-figure id="letter-w-id" caption="Drawing: Letter W">
                         <img 
                             src="./showcase_images/english_alphabets/letter_W_showcase.png" 
-                            alt="letter W showcase"
+                            alt="Letter W showcase"
                         >
-                        <figcaption>
-                            Drawing: letter W
-                        </figcaption>
-                    </figure> 
+                    </gu-figure>
 
-
-                    <figure id="letter-x-id">
+                    <gu-figure id="letter-x-id" caption="Drawing: Letter X">
                         <img 
                             src="./showcase_images/english_alphabets/letter_X_showcase.png" 
-                            alt="letter X showcase"
+                            alt="Letter X showcase"
                         >
-                        <figcaption>
-                            Drawing: letter X
-                        </figcaption>
-                    </figure> 
+                    </gu-figure>
 
-
-                    <figure id="letter-y-id">
+                    <gu-figure id="letter-y-id" caption="Drawing: Letter Y">
                         <img 
                             src="./showcase_images/english_alphabets/letter_Y_showcase.png" 
-                            alt="letter Y showcase"
+                            alt="Letter Y showcase"
                         >
-                        <figcaption>
-                            Drawing: letter Y
-                        </figcaption>
-                    </figure> 
+                    </gu-figure>
 
-
-                    <figure id="letter-z-id">
+                    <gu-figure id="letter-z-id" caption="Drawing: Letter Z">
                         <img 
                             src="./showcase_images/english_alphabets/letter_Z_showcase.png" 
-                            alt="letter Z showcase"
+                            alt="Letter Z showcase"
                         >
-                        <figcaption>
-                            Drawing: letter Z
-                        </figcaption>
-                    </figure> 
+                    </gu-figure> 
 
-                    <figure id="apostrophe-id">
+                    <gu-figure id="apostrophe-id" caption="Drawing: apostrophe">
                         <img 
                             src="./showcase_images/english_alphabets/apostrophe_showcase.png" 
                             alt="apostrophe showcase"
                         >
-                        <figcaption>
-                            Drawing: apostrophe
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="colon-id">
+                    <gu-figure id="colon-id" caption="Drawing: colon">
                         <img 
                             src="./showcase_images/english_alphabets/colon_showcase.png" 
                             alt="colon showcase"
                         >
-                        <figcaption>
-                            Drawing: colon
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="comma-id">
+                    <gu-figure id="comma-id" caption="Drawing: comma">
                         <img 
                             src="./showcase_images/english_alphabets/comma_showcase.png" 
                             alt="comma showcase"
                         >
-                        <figcaption>
-                            Drawing: comma
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="dot-id">
+                    <gu-figure id="dot-id" caption="Drawing: dot">
                         <img 
                             src="./showcase_images/english_alphabets/dot_showcase.png" 
                             alt="dot showcase"
                         >
-                        <figcaption>
-                            Drawing: dot
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="equals-id">
+                    <gu-figure id="equals-id" caption="Drawing: equals">
                         <img 
                             src="./showcase_images/english_alphabets/equals_showcase.png" 
                             alt="equals showcase"
                         >
-                        <figcaption>
-                            Drawing: equals
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="exclamation-id">
+                    <gu-figure id="exclamation-id" caption="Drawing: exclamation">
                         <img 
                             src="./showcase_images/english_alphabets/exclamation_showcase.png" 
                             alt="exclamation showcase"
                         >
-                        <figcaption>
-                            Drawing: exclamation
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="minus-id">
+                    <gu-figure id="minus-id" caption="Drawing: minus">
                         <img 
                             src="./showcase_images/english_alphabets/minus_showcase.png" 
                             alt="minus showcase"
                         >
-                        <figcaption>
-                            Drawing: minus
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="plus-id">
+                    <gu-figure id="plus-id" caption="Drawing: plus">
                         <img 
                             src="./showcase_images/english_alphabets/plus_showcase.png" 
                             alt="plus showcase"
                         >
-                        <figcaption>
-                            Drawing: plus
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="question-id">
+                    <gu-figure id="question-id" caption="Drawing: question">
                         <img 
                             src="./showcase_images/english_alphabets/question_showcase.png" 
                             alt="question showcase"
                         >
-                        <figcaption>
-                            Drawing: question
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="times-id">
+                    <gu-figure id="times-id" caption="Drawing: times">
                         <img 
                             src="./showcase_images/english_alphabets/times_showcase.png" 
                             alt="times showcase"
                         >
-                        <figcaption>
-                            Drawing: times
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="underline-id">
+                    <gu-figure id="underline-id" caption="Drawing: underline">
                         <img 
                             src="./showcase_images/english_alphabets/underline_showcase.png" 
                             alt="underline showcase"
                         >
-                        <figcaption>
-                            Drawing: underline
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="heart-id">
+                    <gu-figure id="heart-id" caption="Drawing: heart">
                         <img 
                             src="./showcase_images/english_alphabets/heart_showcase.png" 
                             alt="heart showcase"
                         >
-                        <figcaption>
-                            Drawing: heart
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
-                    <figure id="star-id">
+                    <gu-figure id="star-id" caption="Drawing: star">
                         <img 
                             src="./showcase_images/english_alphabets/star_showcase.png" 
                             alt="star showcase"
                         >
-                        <figcaption>
-                            Drawing: star
-                        </figcaption>
-                    </figure>
+                    </gu-figure>
 
                 </div>
 
@@ -1881,607 +1369,556 @@
 
                 <!-- FUNCTIONS DESCRIPTIONS -->
                 <li id="functions-id" class="sub-features">
-                    <details>
-
-                        <summary>
-                            Functions
-                        </summary>
-                        
+                    <gu-details-summary summary="Functions">
 
                         <ol type="i">
 
-                            <li>
-                                <article id="main-fct-id">
+                            <gu-li-article id="main-fct-id">
 
-                                    <h4>
-                                        <code>
-                                            main()
-                                        </code>
-                                    </h4>
+                                <gu-h-code level=4>
+                                    main()
+                                </gu-h-code>
 
-                                    <p>
-                                        This function is the main entry point to the entire GeometricalDomination software.
-                                        Almost every single geometric drawing, pattern, or design can be accessed through this function.
-                                    </p>
+                                <p>
+                                    This function is the main entry point to the entire GeometricalDomination software.
+                                    Almost every single geometric drawing, pattern, or design can be accessed through this function.
+                                </p>
 
-                                    <p>
-                                        Access:
-                                        <code>
-                                            gd.main()
-                                        </code>
-                                    </p>
+                                <p>
+                                    Access:
+                                    <code>
+                                        gd.main()
+                                    </code>
+                                </p>
 
-                                </article>
-                            </li>
+                            </gu-li-article>
 
-                            <li>
-                                <article id="user_drawing_ft">
+                            <gu-li-article id="user_drawing_ft">
 
-                                    <h4>
-                                        <code>
-                                            user_drawing_ft()
-                                        </code>
-                                    </h4>
+                                <gu-h-code level=4>
+                                    user_drawing_ft()
+                                </gu-h-code>
 
-                                    <p>
-                                        This function is the entry to the user focused drawing program, where the user 
-                                        can make their own drawings, designs, patterns etc. from the very building blocks
-                                        the developer used to make the premade-designs. Extra turtle functionality is also 
-                                        provided to improve user experience.
-                                    </p>
+                                <p>
+                                    This function is the entry to the user focused drawing program, where the user 
+                                    can make their own drawings, designs, patterns etc. from the very building blocks
+                                    the developer used to make the premade-designs. Extra turtle functionality is also 
+                                    provided to improve user experience.
+                                </p>
 
-                                    <p>
-                                        Access: 
-                                        <code>
-                                            gd.user_drawing_ft()
-                                        </code>
-                                    </p>
+                                <p>
+                                    Access: 
+                                    <code>
+                                        gd.user_drawing_ft()
+                                    </code>
+                                </p>
 
-                                </article>
-                            </li>
+                            </gu-li-article>
 
-                            <li>
-                                <article id="get-patterns-dict-id">
+                            <gu-li-article id="get-patterns-dict-id">
 
-                                    <h4>
-                                        <code>
-                                            get_Patterns_dict()
-                                        </code>
-                                    </h4>
+                                <gu-h-code level=4>
+                                    get_Patterns_dict()
+                                </gu-h-code>
 
-                                    <p>
-                                        This function creates and returns a dictionary containing the function names 
-                                        mapped with their corresponding functions.
-                                    </p>
+                                <p>
+                                    This function creates and returns a dictionary containing the function names 
+                                    mapped with their corresponding functions.
+                                </p>
 
-                                    <p>
-                                        Parent class of functions: <code>Designs</code>
-                                    </p>
+                                <p>
+                                    Parent class of functions: <code>Designs</code>
+                                </p>
 
-                                    <p>
-                                        Access:
-                                        <code>
-                                            gd.get_Patterns_dict()
-                                        </code>
-                                    </p>
+                                <p>
+                                    Access:
+                                    <code>
+                                        gd.get_Patterns_dict()
+                                    </code>
+                                </p>
 
-                                </article>
-                            </li>
+                            </gu-li-article>
 
-                            <li>
-                                <article id="eng-alphabets-dict-id">
+                            <gu-li-article id="eng-alphabets-dict-id">
 
-                                    <h4>
-                                        <code>
-                                            eng_alphabets_dict()
-                                        </code>
-                                    </h4>
+                                <gu-h-code level=4>
+                                    eng_alphabets_dict()
+                                </gu-h-code>
 
-                                    <p>
-                                        This function creates and returns a dictionary containing the function names 
-                                        mapped with their corresponding functions.
-                                    </p>
+                                <p>
+                                    This function creates and returns a dictionary containing the function names 
+                                    mapped with their corresponding functions.
+                                </p>
 
-                                    <p>
-                                        Parent class of functions: <code>Alphabets</code>
-                                    </p>
+                                <p>
+                                    Parent class of functions: <code>Alphabets</code>
+                                </p>
 
-                                    <p>
-                                        Access:
-                                        <code>
-                                            gd.eng_alphabets_dict()
-                                        </code>
-                                    </p>
+                                <p>
+                                    Access:
+                                    <code>
+                                        gd.eng_alphabets_dict()
+                                    </code>
+                                </p>
 
-                                </article>
-                            </li>
+                            </gu-li-article>
 
-                            <li>
-                                <article id="turtles-id">
+                            <gu-li-article id="turtles-id">
 
-                                    <h4>
-                                        <code>
-                                            turtles(amount)
-                                        </code>
-                                    </h4>
+                                <gu-h-code level=4>
+                                    turtles(amount)
+                                </gu-h-code>
 
-                                    <p>
-                                        This function is a decorator for decorating all functions which
-                                        take a list of a specific number of turtles and use them to draw.
-                                    </p>
+                                <p>
+                                    This function is a decorator for decorating all functions which
+                                    take a list of a specific number of turtles and use them to draw.
+                                </p>
 
-                                    <p>
-                                        Access:
-                                        <code>
-                                            @gd.turtles(5)
-                                        </code>
-                                    </p>
+                                <p>
+                                    Access:
+                                    <code>
+                                        @gd.turtles(5)
+                                    </code>
+                                </p>
 
-                                    <p>
-                                        Note: <code>amount</code> parameter accepts any integer greater than 0.
-                                    </p>
+                                <p>
+                                    Note: <code>amount</code> parameter accepts any integer greater than 0.
+                                </p>
 
-                                </article>
-                            </li>
+                            </gu-li-article>
 
-                            <li>
-                                <article id="shapes-length-dict-id">
+                            <gu-li-article id="shapes-length-dict-id">
 
-                                    <h4>
-                                        <code>
-                                            shapes_length_dict()
-                                        </code>
-                                    </h4>
+                                <gu-h-code level=4>
+                                    shapes_length_dict()
+                                </gu-h-code>
 
-                                    <p>
-                                        This function creates and returns a dictionary containing the function names 
-                                        mapped with their corresponding functions which take only the 
-                                        <code>length</code> parameter.
-                                    </p>
+                                <p>
+                                    This function creates and returns a dictionary containing the function names 
+                                    mapped with their corresponding functions which take only the 
+                                    <code>length</code> parameter.
+                                </p>
 
-                                    <p>
-                                        Parent class of functions: <code>Shapes</code>
-                                    </p>
+                                <p>
+                                    Parent class of functions: <code>Shapes</code>
+                                </p>
 
-                                    <p>
-                                        Access:
-                                        <code>
-                                            gd.shapes_length_dict()
-                                        </code>
-                                    </p>
+                                <p>
+                                    Access:
+                                    <code>
+                                        gd.shapes_length_dict()
+                                    </code>
+                                </p>
 
-                                    <p>
-                                        Note: <code>length</code> parameter accepts any positive rational number.
-                                    </p>
+                                <p>
+                                    Note: <code>length</code> parameter accepts any positive rational number.
+                                </p>
 
-                                </article>
-                            </li>
+                            </gu-li-article>
 
-                            <li>
-                                <article id="shapes-length-sides-dict-id">
+                            <gu-li-article id="shapes-length-sides-dict-id">
 
-                                    <h4>
-                                        <code>
-                                            shapes_length_sides_dict()
-                                        </code>
-                                    </h4>
+                                <gu-h-code level=4>
+                                    shapes_length_sides_dict()
+                                </gu-h-code>
 
-                                    <p>
-                                        This function creates and returns a dictionary containing the function names 
-                                        mapped with their corresponding functions which take the parameters: 
-                                        <code>length</code> and <code>sides</code> to draw.
-                                    </p>
+                                <p>
+                                    This function creates and returns a dictionary containing the function names 
+                                    mapped with their corresponding functions which take the parameters: 
+                                    <code>length</code> and <code>sides</code> to draw.
+                                </p>
 
-                                    <p>
-                                        Parent class of functions: <code>Shapes</code>
-                                    </p>
+                                <p>
+                                    Parent class of functions: <code>Shapes</code>
+                                </p>
 
-                                    <p>
-                                        Access:
-                                        <code>
-                                            gd.shapes_length_sides_dict()
-                                        </code>
-                                    </p>
+                                <p>
+                                    Access:
+                                    <code>
+                                        gd.shapes_length_sides_dict()
+                                    </code>
+                                </p>
 
-                                    <p>
-                                        Note: <code>length</code> parameter accepts any positive rational number, 
-                                        <code>sides</code> parameter accepts any positive integer greater than 3.
-                                    </p>
+                                <p>
+                                    Note: <code>length</code> parameter accepts any positive rational number, 
+                                    <code>sides</code> parameter accepts any positive integer greater than 3.
+                                </p>
 
-                                </article>
-                            </li>
+                            </gu-li-article>
 
-                            <li>
-                                <article id="shapes-radius-dict-id">
+                            <gu-li-article id="shapes-radius-dict-id">
 
-                                    <h4>
-                                        <code>
-                                            shapes_radius_dict()
-                                        </code>
-                                    </h4>
+                                <gu-h-code level=4>
+                                    shapes_radius_dict()
+                                </gu-h-code>
 
-                                    <p>
-                                        This function creates and returns a dictionary containing the function names 
-                                        mapped with their corresponding functions which only take the parameter <code>radius</code>.
-                                    </p>
+                                <p>
+                                    This function creates and returns a dictionary containing the function names 
+                                    mapped with their corresponding functions which only take the parameter <code>radius</code>.
+                                </p>
 
-                                    <p>
-                                        Parent class of functions: <code>Shapes</code>
-                                    </p>
+                                <p>
+                                    Parent class of functions: <code>Shapes</code>
+                                </p>
 
-                                    <p>
-                                        Access:
-                                        <code>
-                                            gd.shapes_radius_dict()
-                                        </code>
-                                    </p>
+                                <p>
+                                    Access:
+                                    <code>
+                                        gd.shapes_radius_dict()
+                                    </code>
+                                </p>
 
-                                    <p>
-                                        Note: <code>radius</code> parameter accepts any positive rational number.
-                                    </p>
+                                <p>
+                                    Note: <code>radius</code> parameter accepts any positive rational number.
+                                </p>
 
-                                </article>
-                            </li>
+                            </gu-li-article>
 
                         </ol>
 
-                    </details>
+                    </gu-details-summary>
                 </li>
 
                 <li id="classes-id" class="sub-features">
 
-                    <details>
-
-                        <summary>
-                            Classes
-                        </summary>
+                    <gu-details-summary summary="Classes">
 
                         <ol>
 
-                            <li>
-                                <article id="command-id">
+                            <gu-li-article id="command-id">
 
-                                    <h4>
+                                <gu-h-code level=4>
+                                    Command
+                                </gu-h-code>
+
+                                <p>
+                                    This class contains functions specifically designed for 
+                                    <a href="#user_drawing_ft">
                                         <code>
-                                            Command
+                                            user_drawing_ft()
                                         </code>
-                                    </h4>
+                                    </a>. All functions are static and can be directly accessed via <code>Command</code>.
+                                </p>
+
+                                <p>
+                                    Access:
+                                    <code>
+                                        gd.Command
+                                    </code>
+                                </p>
+
+                                <p>
+                                    E.g. gd.Command.writer()
+                                </p>
+
+                                <gu-details-summary 
+                                    details-class="class-methods" 
+                                    summary="Class Methods"
+                                >
 
                                     <p>
-                                        This class contains functions specifically designed for 
-                                        <a href="#user_drawing_ft">
-                                            <code>
-                                                user_drawing_ft()
-                                            </code>
-                                        </a>. All functions are static and can be directly accessed via <code>Command</code>.
+                                        All class methods can be accessed via this format: 
+                                        <code>Command.some_function()</code>
                                     </p>
 
-                                    <p>
-                                        Access:
-                                        <code>
-                                            gd.Command
-                                        </code>
-                                    </p>
-
-                                    <p>
-                                        E.g. gd.Command.writer()
-                                    </p>
-
-                                    <details class="class-methods">
-
-                                        <summary>
-                                            Class Methods
-                                        </summary>
-
-                                        <p>
-                                            All class methods can be accessed via this format: 
-                                            <code>Command.some_function()</code>
-                                        </p>
-
-                                        <ul>
-
-                                            <li>
-                                                <article id="fd-ft-id">
-
-                                                    <h6>
-                                                        <code>
-                                                            fd_ft()
-                                                        </code>
-                                                    </h6>
-
-                                                    <p>
-                                                        This function moves the current <code>ChainTurtle</code> stored in <code>UV</code>
-                                                        forward by a specified number of pixels.
-                                                    </p>
-
-                                                </article>
-                                            </li>
-
-                                            <li>
-                                                <article id="bk-fd-id">
-
-                                                    <h6>
-                                                        <code>
-                                                            bk_ft()
-                                                        </code>
-                                                    </h6>
-
-                                                    <p>
-                                                        This function moves the current <code>ChainTurtle</code> stored in <code>UV</code>
-                                                        backward by a specified number of pixels.
-                                                    </p>
-
-                                                </article>
-                                            </li>
-
-                                            <li>
-                                                <article id="rt-ft-id">
-
-                                                    <h6>
-                                                        <code>
-                                                            rt_ft()
-                                                        </code>
-                                                    </h6>
-
-                                                    <p>
-                                                        This function turns the current <code>ChainTurtle</code> stored in <code>UV</code> 
-                                                        right by a specified number of degrees.
-                                                    </p>
-
-                                                </article>
-                                            </li>
-
-                                            <li>
-                                                <article id="lt-ft-id">
-
-                                                    <h6>
-                                                        <code>
-                                                            lt_ft()
-                                                        </code>
-                                                    </h6>
-
-                                                    <p>
-                                                        This function turns the current <code>ChainTurtle</code> stored in <code>UV</code> 
-                                                        left by a specified number of degrees. 
-                                                    </p>
-
-                                                </article>
-                                            </li>
-
-                                            <li>
-                                                <article id="create-tls-id">
-
-                                                    <h6>
-                                                        <code>
-                                                            create_tls()
-                                                        </code>
-                                                    </h6>
-
-                                                    <p>
-                                                        This function creates a specified number of turtles (<code>ChainTurtle</code> instances),
-                                                        stores them in the <code>UV</code> dictionary and returns the turtles.
-                                                    </p>
-
-                                                </article>
-                                            </li>
-
-                                            <li>
-                                                <article id="change-tls-id">
-
-                                                    <h6>
-                                                        <code>
-                                                            change_tls()
-                                                        </code>
-                                                    </h6>
-
-                                                    <p>
-                                                        This function lets the user change from the current <code>ChainTurtle</code> to 
-                                                        a different one stored in the <code>UV</code> dictionary.
-                                                    </p>
-
-                                                </article>
-                                            </li>
-
-                                            <li>
-                                                <article id="clear-ft-id">
-
-                                                    <h6>
-                                                        <code>
-                                                            clear_ft()
-                                                        </code>
-                                                    </h6>
-
-                                                    <p>
-                                                        This function clears all drawings of the turtles in the <code>UV</code> dictionary
-                                                        on the turtle screen.
-                                                    </p>
-
-                                                </article>
-                                            </li>
-
-                                            <li>
-                                                <article id="clear-tls-id">
-
-                                                    <h6>
-                                                        <code>
-                                                            clear_tls()
-                                                        </code>
-                                                    </h6>
-
-                                                    <p>
-                                                        This function clears all turtle drawings and deletes them from the turtle screen and 
-                                                        the <code>UV</code> dictionary.
-                                                    </p>
-
-                                                </article>
-                                            </li>
-
-                                            <li>
-                                                <article id="home-ft-id">
-
-                                                    <h6>
-                                                        <code>
-                                                            home_ft()
-                                                        </code>
-                                                    </h6>
-
-                                                    <p>
-                                                        This function positions the current turtle without a trace to its home position,
-                                                        so heading = 0 -> right, position(0, 0).
-                                                    </p>
-
-                                                </article>
-                                            </li>
-
-                                            <li>
-                                                <article id="setpos-ft-id">
-
-                                                    <h6>
-                                                        <code>
-                                                            setpos_ft()
-                                                        </code>
-                                                    </h6>
-
-                                                    <p>
-                                                        This function takes a specified x and y value and sets the current turtle's 
-                                                        position to the corresponding coordinates without a trace.
-                                                    </p>
-
-                                                </article>
-                                            </li>
-
-                                            <li>
-                                                <article id="move-to-ft-id">
-
-                                                    <h6>
-                                                        <code>
-                                                            move_to_ft()
-                                                        </code>
-                                                    </h6>
-
-                                                    <p>
-                                                        This function takes a specified x and y value and sets the current turtle's 
-                                                        position to the corresponding coordinates with a trace.
-                                                    </p>
-
-                                                </article>
-                                            </li>
-
-                                            <li>
-                                                <article id="set-timer-id">
-
-                                                    <h6>
-                                                        <code>
-                                                            set_timer()
-                                                        </code>
-                                                    </h6>
-
-                                                    <p>
-                                                        This function sets a specified timer for <code>user_drawing_ft()</code>
-                                                        which then waits the chosen amount of time after any operation has been executed.
-                                                    </p>
-
-                                                </article>
-                                            </li>
-
-                                            <li>
-                                                <article id="del-timer-id">
-
-                                                    <h6>
-                                                        <code>
-                                                            del_timer()
-                                                        </code>
-                                                    </h6>
-
-                                                    <p>
-                                                        This function deletes the set timer for <code>user_drawing_ft()</code>.
-                                                    </p>
-
-                                                </article>
-                                            </li>
-
-                                            <li>
-                                                <article id="writer-id">
-
-                                                    <h6>
-                                                        <code>
-                                                            writer()
-                                                        </code>
-                                                    </h6>
-
-                                                    <p>
-                                                        This function starts a program where the user types some text in English,
-                                                        including punctuations if desired, and the text gets drawn by the current turtle
-                                                        with a specified height for the text.
-                                                    </p>
-
-                                                    <p>
-                                                        Resources: <code>eng_alphabets_dict()</code>
-                                                    </p>
-
-                                                </article>
-                                            </li>
-
-                                            <li>
-                                                <article id="change-shape-id">
-
-                                                    <h6>
-                                                        <code>
-                                                            change_shape()
-                                                        </code>
-                                                    </h6>
-
-                                                    <p>
-                                                        This function changes the current and future turtles shapes to a specified one.
-                                                        The color depends on the current turtle's color.
-                                                    </p>
-
-                                                </article>
-                                            </li>
-
-                                            <li>
-                                                <article id="list-commands-id">
-
-                                                    <h6>
-                                                        <code>
-                                                            list_commands()
-                                                        </code>
-                                                    </h6>
-
-                                                    <p>
-                                                        This function, even though the name says 'list', creates and returns a dictionary
-                                                        mapping the function names to their corresponding functions of the <code>Command</code> class.
-                                                    </p>
-
-                                                </article>
-                                            </li>
-
-                                        </ul>
-
-                                    </details>
-
-                                </article>
-                            </li>
-
-                            <li>
-                                <article>
-
-                                    <h4>
-                                        <code>
-                                            Designs
-                                        </code>
-                                    </h4>
-
-                                    <p>
-                                        Coming soon.
-                                    </p>
-
-                                </article>
-                            </li>
+                                    <ul>
+
+                                        <gu-li-article id="fd-ft-id">
+
+                                            <gu-h-code level=6>
+                                                fd_ft()
+                                            </gu-h-code>
+
+                                            <p>
+                                                This function moves the current <code>ChainTurtle</code> stored in <code>UV</code>
+                                                forward by a specified number of pixels.
+                                            </p>
+
+                                        </gu-li-article>
+
+                                        <gu-li-article id="bk-fd-id">
+
+                                            <gu-h-code level=6>
+                                                bk_ft()
+                                            </gu-h-code>
+
+                                            <p>
+                                                This function moves the current <code>ChainTurtle</code> stored in <code>UV</code>
+                                                backward by a specified number of pixels.
+                                            </p>
+
+                                        </gu-li-article>
+
+                                        <gu-li-article id="rt-ft-id">
+
+                                            <gu-h-code level=6>
+                                                rt_ft()
+                                            </gu-h-code>
+
+                                            <p>
+                                                This function turns the current <code>ChainTurtle</code> stored in <code>UV</code> 
+                                                right by a specified number of degrees.
+                                            </p>
+
+                                        </gu-li-article>
+
+                                        <gu-li-article id="lt-ft-id">
+
+                                            <gu-h-code level=6>
+                                                lt_ft()
+                                            </gu-h-code>
+
+                                            <p>
+                                                This function turns the current <code>ChainTurtle</code> stored in <code>UV</code> 
+                                                left by a specified number of degrees. 
+                                            </p>
+
+                                        </gu-li-article>
+
+                                        <gu-li-article id="create-tls-id">
+
+                                            <gu-h-code level=6>
+                                                create_tls()
+                                            </gu-h-code>
+
+                                            <p>
+                                                This function creates a specified number of turtles (<code>ChainTurtle</code> instances),
+                                                stores them in the <code>UV</code> dictionary and returns the turtles.
+                                            </p>
+
+                                        </gu-li-article>
+
+                                        <gu-li-article id="change-tls-id">
+
+                                            <gu-h-code level=6>
+                                                change_tls()
+                                            </gu-h-code>
+
+                                            <p>
+                                                This function lets the user change from the current <code>ChainTurtle</code> to 
+                                                a different one stored in the <code>UV</code> dictionary.
+                                            </p>
+
+                                        </gu-li-article>
+
+                                        <gu-li-article id="clear-ft-id">
+
+                                            <gu-h-code level=6>
+                                                clear_ft()
+                                            </gu-h-code>
+
+                                            <p>
+                                                This function clears all drawings of the turtles in the <code>UV</code> dictionary
+                                                on the turtle screen.
+                                            </p>
+
+                                        </gu-li-article>
+
+                                        <gu-li-article id="clear-tls-id">
+
+                                            <gu-h-code level=6>
+                                                clear_tls()
+                                            </gu-h-code>
+
+                                            <p>
+                                                This function clears all turtle drawings and deletes them from the turtle screen and 
+                                                the <code>UV</code> dictionary.
+                                            </p>
+
+                                        </gu-li-article>
+
+                                        <gu-li-article id="home-ft-id">
+
+                                            <gu-h-code level=6>
+                                                home_ft()
+                                            </gu-h-code>
+
+                                            <p>
+                                                This function positions the current turtle without a trace to its home position,
+                                                so heading = 0 -> right, position(0, 0).
+                                            </p>
+
+                                        </gu-li-article>
+
+                                        <gu-li-article id="setpos-ft-id">
+
+                                            <gu-h-code level=6>
+                                                setpos_ft()
+                                            </gu-h-code>
+
+                                            <p>
+                                                This function takes a specified x and y value and sets the current turtle's 
+                                                position to the corresponding coordinates without a trace.
+                                            </p>
+
+                                        </gu-li-article>
+
+                                        <gu-li-article id="move-to-ft-id">
+
+                                            <gu-h-code level=6>
+                                                move_to_ft()
+                                            </gu-h-code>
+
+                                            <p>
+                                                This function takes a specified x and y value and sets the current turtle's 
+                                                position to the corresponding coordinates with a trace.
+                                            </p>
+
+                                        </gu-li-article>
+
+                                        <gu-li-article id="set-timer-id">
+
+                                            <gu-h-code level=6>
+                                                set_timer()
+                                            </gu-h-code>
+
+                                            <p>
+                                                This function sets a specified timer for <code>user_drawing_ft()</code>
+                                                which then waits the chosen amount of time after any operation has been executed.
+                                            </p>
+
+                                        </gu-li-article>
+
+                                        <gu-li-article id="del-timer-id">
+
+                                            <gu-h-code level=6>
+                                                del_timer()
+                                            </gu-h-code>
+
+                                            <p>
+                                                This function deletes the set timer for <code>user_drawing_ft()</code>.
+                                            </p>
+
+                                        </gu-li-article>
+
+                                        <gu-li-article id="writer-id">
+
+                                            <gu-h-code level=6>
+                                                writer()
+                                            </gu-h-code>
+
+                                            <p>
+                                                This function starts a program where the user types some text in English,
+                                                including punctuations if desired, and the text gets drawn by the current turtle
+                                                with a specified height for the text.
+                                            </p>
+
+                                            <p>
+                                                Resources: <code>eng_alphabets_dict()</code>
+                                            </p>
+
+                                        </gu-li-article>
+
+                                        <gu-li-article id="change-shape-id">
+
+                                            <gu-h-code level=6>
+                                                change_shape()
+                                            </gu-h-code>
+
+                                            <p>
+                                                This function lets the user change the shape of the current turtle to a 
+                                                default one or a custom made one.
+                                            </p>
+
+                                        </gu-li-article>
+
+                                        <gu-api-entry
+                                            article-id="list-commands-id"
+                                            article-class="class-functions"
+                                            level="6"
+                                            api-title="list_commands()"
+                                        >
+                                            <p>
+                                                This function, even though the name says 'list', creates and returns a dictionary
+                                                mapping the function names to their corresponding functions of the <code>Command</code> class.
+                                            </p>
+                                        </gu-api-entry>
+
+                                    </ul>
+
+                                </gu-details-summary>
+
+                            </gu-li-article>
+
+                            <gu-api-entry 
+                                article-id="designs-id"
+                                level=4
+                                api-title="Designs"
+                            >
+
+                                <p>
+                                    This class contains all premade designs. All functions are static and 
+                                    can be directly accessed via <code>Designs</code>.
+                                </p>
+
+                                <p>
+                                    Parent classes:
+                                    <ul>
+
+                                        <gu-li-code>
+                                            TurtleOne
+                                        </gu-li-code>
+
+                                        <gu-li-code>
+                                            TurtleTwo
+                                        </gu-li-code>
+
+                                        <gu-li-code>
+                                            TurtleThree
+                                        </gu-li-code>
+
+                                        <gu-li-code>
+                                            TurtleFour
+                                        </gu-li-code>
+
+                                        <gu-li-code>
+                                            TurtleSix
+                                        </gu-li-code>
+
+                                    </ul>
+                                </p>
+
+                                <gu-details-summary 
+                                    details-class="class-methods" 
+                                    summary="Class methods"
+                                >
+
+                                    <ul>
+
+                                        <gu-api-entry
+                                            article-id="circles-6-id"
+                                            article-class="class-functions"
+                                            level=6
+                                            api-title="circles6()"
+                                            description="This function draws 6 circles simultaniously with 60° of difference between them."
+                                        ></gu-api-entry>
+
+                                        <gu-api-entry
+                                            article-id="diamond-pattern-id"
+                                            article-class="class-functions"
+                                            level=6
+                                            api-title="diamond_pattern()"
+                                            description="This function draws a specified number of rows and columns 
+                                            of stars of David to create a diamond pattern."
+                                        ></gu-api-entry>
+
+                                        <gu-api-entry
+                                            article-id="duo-spiral-id"
+                                            article-class="class-functions"
+                                            level=6
+                                            api-title="duo_spiral()"
+                                            description="This function draws 2 progressing spirals in opposite directions with 2 different colors."
+                                        ></gu-api-entry>
+
+                                    </ul>
+
+                                </gu-details-summary>
+
+                            </gu-api-entry>
                             
                         </ol>
 
-                    </details>
+                    </gu-details-summary>
 
                 </li>
 
@@ -2510,6 +1947,10 @@
                 <a href="https://github.com/Mangosaber2026/GeometricalUniverse">
                     Github repository
                 </a>
+            </p>
+
+            <p>
+                Status: under active development!
             </p>
 
         </footer>
