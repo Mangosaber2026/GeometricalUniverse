@@ -1,3 +1,3 @@
 Website: 
-    1. Added custom HTML elements -> DSL to improve the structure by reducing the number of repetitive HTML elements.
-    2. Added 2 'Designs' functions to the documentation page.
+    1. Seperated custom elements into their own JavaScript files in HTML_Elements directory in shared_scripts.
+    2. Added unfinished element gu-header in gu-header.js.

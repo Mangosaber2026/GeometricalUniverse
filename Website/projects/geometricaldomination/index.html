@@ -1373,170 +1373,111 @@
 
                         <ol type="i">
 
-                            <gu-li-article id="main-fct-id">
+                            <gu-api-entry 
+                                article-id="main-fct-id"
+                                level=4
+                                api-title="main()"
+                                description="This function is the main entry point to the entire GeometricalDomination software.
+                                Almost every single geometric drawing, pattern, or design can be accessed through this function."
+                                access="gd.main()"
+                            ></gu-api-entry>
 
-                                <gu-h-code level=4>
-                                    main()
-                                </gu-h-code>
+                            <gu-api-entry 
+                                article-id="user_drawing_ft-id"
+                                level=4
+                                api-title="user_drawing_ft()"
+                                description="This function is the entry to the user focused drawing program, where the user 
+                                can make their own drawings, designs, patterns etc. from the very building blocks
+                                the developer used to make the premade-designs. Extra turtle functionality is also 
+                                provided to improve user experience."
+                                access="gd.user_drawing_ft()"
+                            ></gu-api-entry>
 
-                                <p>
-                                    This function is the main entry point to the entire GeometricalDomination software.
-                                    Almost every single geometric drawing, pattern, or design can be accessed through this function.
-                                </p>
-
-                                <p>
-                                    Access:
-                                    <code>
-                                        gd.main()
-                                    </code>
-                                </p>
-
-                            </gu-li-article>
-
-                            <gu-li-article id="user_drawing_ft">
-
-                                <gu-h-code level=4>
-                                    user_drawing_ft()
-                                </gu-h-code>
-
-                                <p>
-                                    This function is the entry to the user focused drawing program, where the user 
-                                    can make their own drawings, designs, patterns etc. from the very building blocks
-                                    the developer used to make the premade-designs. Extra turtle functionality is also 
-                                    provided to improve user experience.
-                                </p>
-
-                                <p>
-                                    Access: 
-                                    <code>
-                                        gd.user_drawing_ft()
-                                    </code>
-                                </p>
-
-                            </gu-li-article>
-
-                            <gu-li-article id="get-patterns-dict-id">
-
-                                <gu-h-code level=4>
-                                    get_Patterns_dict()
-                                </gu-h-code>
-
-                                <p>
+                            <gu-api-entry 
+                                article-id="get-patterns-dict-id"
+                                level=4
+                                api-title="get_Patterns_dict()"
+                                access="gd.get_Patterns_dict()"
+                            >
+                                <p data-section="description">
                                     This function creates and returns a dictionary containing the function names 
                                     mapped with their corresponding functions.
                                 </p>
 
-                                <p>
+                                <p data-section="description">
                                     Parent class of functions: <code>Designs</code>
                                 </p>
+                            </gu-api-entry>
 
-                                <p>
-                                    Access:
-                                    <code>
-                                        gd.get_Patterns_dict()
-                                    </code>
-                                </p>
-
-                            </gu-li-article>
-
-                            <gu-li-article id="eng-alphabets-dict-id">
-
-                                <gu-h-code level=4>
-                                    eng_alphabets_dict()
-                                </gu-h-code>
-
-                                <p>
+                            <gu-api-entry 
+                                article-id="eng-alphabets-dict-id"
+                                level=4
+                                api-title="eng_alphabets_dict()"
+                                access="gd.eng_alphabets_dict()"
+                            >
+                                <p data-section="description">
                                     This function creates and returns a dictionary containing the function names 
                                     mapped with their corresponding functions.
                                 </p>
 
-                                <p>
+                                <p data-section="description">
                                     Parent class of functions: <code>Alphabets</code>
                                 </p>
+                            </gu-api-entry>
 
-                                <p>
-                                    Access:
-                                    <code>
-                                        gd.eng_alphabets_dict()
-                                    </code>
-                                </p>
-
-                            </gu-li-article>
-
-                            <gu-li-article id="turtles-id">
-
-                                <gu-h-code level=4>
-                                    turtles(amount)
-                                </gu-h-code>
-
-                                <p>
+                            <gu-api-entry 
+                                article-id="turtles-id"
+                                level=4
+                                api-title="turtles(amount)"
+                                access="@gd.turtles(5)"
+                            >
+                                <p data-section="description">
                                     This function is a decorator for decorating all functions which
                                     take a list of a specific number of turtles and use them to draw.
-                                </p>
-
-                                <p>
-                                    Access:
-                                    <code>
-                                        @gd.turtles(5)
-                                    </code>
                                 </p>
 
                                 <p>
                                     Note: <code>amount</code> parameter accepts any integer greater than 0.
                                 </p>
 
-                            </gu-li-article>
+                            </gu-api-entry>
 
-                            <gu-li-article id="shapes-length-dict-id">
-
-                                <gu-h-code level=4>
-                                    shapes_length_dict()
-                                </gu-h-code>
-
-                                <p>
+                            <gu-api-entry 
+                                article-id="shapes-length-dict-id"
+                                level=4
+                                api-title="shapes_length_dict()"
+                                access="gd.shapes_length_dict()"
+                            >
+                                <p data-section="description">
                                     This function creates and returns a dictionary containing the function names 
                                     mapped with their corresponding functions which take only the 
                                     <code>length</code> parameter.
                                 </p>
 
-                                <p>
+                                <p data-section="description">
                                     Parent class of functions: <code>Shapes</code>
-                                </p>
-
-                                <p>
-                                    Access:
-                                    <code>
-                                        gd.shapes_length_dict()
-                                    </code>
                                 </p>
 
                                 <p>
                                     Note: <code>length</code> parameter accepts any positive rational number.
                                 </p>
 
-                            </gu-li-article>
+                            </gu-api-entry>
 
-                            <gu-li-article id="shapes-length-sides-dict-id">
-
-                                <gu-h-code level=4>
-                                    shapes_length_sides_dict()
-                                </gu-h-code>
-
-                                <p>
+                            <gu-api-entry
+                                article-id="shapes-length-sides-dict-id"
+                                level=4
+                                api-title="shapes_length_sides_dict()"
+                                access="gd.shapes_length_sides_dict()"
+                            >
+                                <p data-section="description">
                                     This function creates and returns a dictionary containing the function names 
                                     mapped with their corresponding functions which take the parameters: 
                                     <code>length</code> and <code>sides</code> to draw.
                                 </p>
 
-                                <p>
+                                <p data-section="description">
                                     Parent class of functions: <code>Shapes</code>
-                                </p>
-
-                                <p>
-                                    Access:
-                                    <code>
-                                        gd.shapes_length_sides_dict()
-                                    </code>
                                 </p>
 
                                 <p>
@@ -1544,35 +1485,28 @@
                                     <code>sides</code> parameter accepts any positive integer greater than 3.
                                 </p>
 
-                            </gu-li-article>
+                            </gu-api-entry>
 
-                            <gu-li-article id="shapes-radius-dict-id">
-
-                                <gu-h-code level=4>
-                                    shapes_radius_dict()
-                                </gu-h-code>
-
-                                <p>
+                            <gu-api-entry
+                                article-id="shapes-radius-dict-id"
+                                level=4
+                                api-title="shapes_radius_dict()"
+                                access="gd.shapes_radius_dict()"
+                            >
+                                <p data-section="description">
                                     This function creates and returns a dictionary containing the function names 
                                     mapped with their corresponding functions which only take the parameter <code>radius</code>.
                                 </p>
 
-                                <p>
+                                <p data-section="description">
                                     Parent class of functions: <code>Shapes</code>
-                                </p>
-
-                                <p>
-                                    Access:
-                                    <code>
-                                        gd.shapes_radius_dict()
-                                    </code>
                                 </p>
 
                                 <p>
                                     Note: <code>radius</code> parameter accepts any positive rational number.
                                 </p>
 
-                            </gu-li-article>
+                            </gu-api-entry>
 
                         </ol>
 
@@ -1585,26 +1519,19 @@
 
                         <ol>
 
-                            <gu-li-article id="command-id">
-
-                                <gu-h-code level=4>
-                                    Command
-                                </gu-h-code>
-
-                                <p>
+                            <gu-api-entry 
+                                article-id="command-id" 
+                                level=4
+                                api-title="Command"
+                                access="gd.Command"
+                            >
+                                <p data-section="description">
                                     This class contains functions specifically designed for 
                                     <a href="#user_drawing_ft">
                                         <code>
                                             user_drawing_ft()
                                         </code>
                                     </a>. All functions are static and can be directly accessed via <code>Command</code>.
-                                </p>
-
-                                <p>
-                                    Access:
-                                    <code>
-                                        gd.Command
-                                    </code>
                                 </p>
 
                                 <p>
@@ -1623,204 +1550,174 @@
 
                                     <ul>
 
-                                        <gu-li-article id="fd-ft-id">
-
-                                            <gu-h-code level=6>
-                                                fd_ft()
-                                            </gu-h-code>
-
+                                        <gu-api-entry
+                                            article-id="fd-ft-id"
+                                            article-class="class-functions"
+                                            level="6"
+                                            api-title="fd_ft()"
+                                        >
                                             <p>
                                                 This function moves the current <code>ChainTurtle</code> stored in <code>UV</code>
                                                 forward by a specified number of pixels.
                                             </p>
+                                        </gu-api-entry>
 
-                                        </gu-li-article>
-
-                                        <gu-li-article id="bk-fd-id">
-
-                                            <gu-h-code level=6>
-                                                bk_ft()
-                                            </gu-h-code>
-
+                                        <gu-api-entry
+                                            article-id="bk-fd-id"
+                                            article-class="class-functions"
+                                            level="6"
+                                            api-title="bk_ft()"
+                                        >
                                             <p>
                                                 This function moves the current <code>ChainTurtle</code> stored in <code>UV</code>
                                                 backward by a specified number of pixels.
                                             </p>
+                                        </gu-api-entry>
 
-                                        </gu-li-article>
-
-                                        <gu-li-article id="rt-ft-id">
-
-                                            <gu-h-code level=6>
-                                                rt_ft()
-                                            </gu-h-code>
-
+                                        <gu-api-entry
+                                            article-id="rt-ft-id"
+                                            article-class="class-functions"
+                                            level="6"
+                                            api-title="rt_ft()"
+                                        >
                                             <p>
-                                                This function turns the current <code>ChainTurtle</code> stored in <code>UV</code> 
+                                                This function turns the current <code>ChainTurtle</code> stored in <code>UV</code>
                                                 right by a specified number of degrees.
                                             </p>
+                                        </gu-api-entry>
 
-                                        </gu-li-article>
-
-                                        <gu-li-article id="lt-ft-id">
-
-                                            <gu-h-code level=6>
-                                                lt_ft()
-                                            </gu-h-code>
-
+                                        <gu-api-entry
+                                            article-id="lt-ft-id"
+                                            article-class="class-functions"
+                                            level="6"
+                                            api-title="lt_ft()"
+                                        >
                                             <p>
-                                                This function turns the current <code>ChainTurtle</code> stored in <code>UV</code> 
-                                                left by a specified number of degrees. 
+                                                This function turns the current <code>ChainTurtle</code> stored in <code>UV</code>
+                                                left by a specified number of degrees.
                                             </p>
+                                        </gu-api-entry>
 
-                                        </gu-li-article>
-
-                                        <gu-li-article id="create-tls-id">
-
-                                            <gu-h-code level=6>
-                                                create_tls()
-                                            </gu-h-code>
-
+                                        <gu-api-entry
+                                            article-id="create-tls-id"
+                                            article-class="class-functions"
+                                            level="6"
+                                            api-title="create_tls()"
+                                        >
                                             <p>
                                                 This function creates a specified number of turtles (<code>ChainTurtle</code> instances),
                                                 stores them in the <code>UV</code> dictionary and returns the turtles.
                                             </p>
+                                        </gu-api-entry>
 
-                                        </gu-li-article>
-
-                                        <gu-li-article id="change-tls-id">
-
-                                            <gu-h-code level=6>
-                                                change_tls()
-                                            </gu-h-code>
-
+                                        <gu-api-entry
+                                            article-id="change-tls-id"
+                                            article-class="class-functions"
+                                            level="6"
+                                            api-title="change_tls()"
+                                        >
                                             <p>
-                                                This function lets the user change from the current <code>ChainTurtle</code> to 
+                                                This function lets the user change from the current <code>ChainTurtle</code> to
                                                 a different one stored in the <code>UV</code> dictionary.
                                             </p>
+                                        </gu-api-entry>
 
-                                        </gu-li-article>
-
-                                        <gu-li-article id="clear-ft-id">
-
-                                            <gu-h-code level=6>
-                                                clear_ft()
-                                            </gu-h-code>
-
+                                        <gu-api-entry
+                                            article-id="clear-ft-id"
+                                            article-class="class-functions"
+                                            level="6"
+                                            api-title="clear_ft()"
+                                        >
                                             <p>
                                                 This function clears all drawings of the turtles in the <code>UV</code> dictionary
                                                 on the turtle screen.
                                             </p>
+                                        </gu-api-entry>
 
-                                        </gu-li-article>
-
-                                        <gu-li-article id="clear-tls-id">
-
-                                            <gu-h-code level=6>
-                                                clear_tls()
-                                            </gu-h-code>
-
+                                        <gu-api-entry
+                                            article-id="clear-tls-id"
+                                            article-class="class-functions"
+                                            level="6"
+                                            api-title="clear_tls()"
+                                        >
                                             <p>
-                                                This function clears all turtle drawings and deletes them from the turtle screen and 
+                                                This function clears all turtle drawings and deletes them from the turtle screen and
                                                 the <code>UV</code> dictionary.
                                             </p>
+                                        </gu-api-entry>
 
-                                        </gu-li-article>
+                                        <gu-api-entry
+                                            article-id="home-ft-id"
+                                            article-class="class-functions"
+                                            level="6"
+                                            api-title="home_ft()"
+                                            description="This function positions the current turtle without a trace to its home position,
+                                            so heading = 0 -> right, position(0, 0)."
+                                        ></gu-api-entry>
 
-                                        <gu-li-article id="home-ft-id">
+                                        <gu-api-entry
+                                            article-id="setpos-ft-id"
+                                            article-class="class-functions"
+                                            level="6"
+                                            api-title="setpos_ft()"
+                                            description="This function takes a specified x and y value and sets the current turtle's
+                                            position to the corresponding coordinates without a trace."
+                                        ></gu-api-entry>
 
-                                            <gu-h-code level=6>
-                                                home_ft()
-                                            </gu-h-code>
+                                        <gu-api-entry
+                                            article-id="move-to-ft-id"
+                                            article-class="class-functions"
+                                            level="6"
+                                            api-title="move_to_ft()"
+                                            description="This function takes a specified x and y value and sets the current turtle's
+                                            position to the corresponding coordinates with a trace."
+                                        ></gu-api-entry>
 
-                                            <p>
-                                                This function positions the current turtle without a trace to its home position,
-                                                so heading = 0 -> right, position(0, 0).
-                                            </p>
-
-                                        </gu-li-article>
-
-                                        <gu-li-article id="setpos-ft-id">
-
-                                            <gu-h-code level=6>
-                                                setpos_ft()
-                                            </gu-h-code>
-
-                                            <p>
-                                                This function takes a specified x and y value and sets the current turtle's 
-                                                position to the corresponding coordinates without a trace.
-                                            </p>
-
-                                        </gu-li-article>
-
-                                        <gu-li-article id="move-to-ft-id">
-
-                                            <gu-h-code level=6>
-                                                move_to_ft()
-                                            </gu-h-code>
-
-                                            <p>
-                                                This function takes a specified x and y value and sets the current turtle's 
-                                                position to the corresponding coordinates with a trace.
-                                            </p>
-
-                                        </gu-li-article>
-
-                                        <gu-li-article id="set-timer-id">
-
-                                            <gu-h-code level=6>
-                                                set_timer()
-                                            </gu-h-code>
-
+                                        <gu-api-entry
+                                            article-id="set-timer-id"
+                                            article-class="class-functions"
+                                            level="6"
+                                            api-title="set_timer()"
+                                        >
                                             <p>
                                                 This function sets a specified timer for <code>user_drawing_ft()</code>
                                                 which then waits the chosen amount of time after any operation has been executed.
                                             </p>
+                                        </gu-api-entry>
 
-                                        </gu-li-article>
-
-                                        <gu-li-article id="del-timer-id">
-
-                                            <gu-h-code level=6>
-                                                del_timer()
-                                            </gu-h-code>
-
+                                        <gu-api-entry
+                                            article-id="del-timer-id"
+                                            article-class="class-functions"
+                                            level="6"
+                                            api-title="del_timer()"
+                                        >
                                             <p>
                                                 This function deletes the set timer for <code>user_drawing_ft()</code>.
                                             </p>
+                                        </gu-api-entry>
 
-                                        </gu-li-article>
-
-                                        <gu-li-article id="writer-id">
-
-                                            <gu-h-code level=6>
-                                                writer()
-                                            </gu-h-code>
-
-                                            <p>
-                                                This function starts a program where the user types some text in English,
-                                                including punctuations if desired, and the text gets drawn by the current turtle
-                                                with a specified height for the text.
-                                            </p>
-
+                                        <gu-api-entry
+                                            article-id="writer-id"
+                                            article-class="class-functions"
+                                            level="6"
+                                            api-title="writer()"
+                                            description="This function starts a program where the user types some text in English,
+                                            including punctuations if desired, and the text gets drawn by the current turtle
+                                            with a specified height for the text."
+                                        >
                                             <p>
                                                 Resources: <code>eng_alphabets_dict()</code>
                                             </p>
+                                        </gu-api-entry>
 
-                                        </gu-li-article>
-
-                                        <gu-li-article id="change-shape-id">
-
-                                            <gu-h-code level=6>
-                                                change_shape()
-                                            </gu-h-code>
-
-                                            <p>
-                                                This function lets the user change the shape of the current turtle to a 
-                                                default one or a custom made one.
-                                            </p>
-
-                                        </gu-li-article>
+                                        <gu-api-entry
+                                            article-id="change-shape-id"
+                                            article-class="class-functions"
+                                            level="6"
+                                            api-title="change_shape()"
+                                            description="This function lets the user change the shape of the current turtle
+                                            to a default one or a custom made one."
+                                        ></gu-api-entry>
 
                                         <gu-api-entry
                                             article-id="list-commands-id"
@@ -1838,51 +1735,23 @@
 
                                 </gu-details-summary>
 
-                            </gu-li-article>
+                            </gu-api-entry>
 
                             <gu-api-entry 
                                 article-id="designs-id"
                                 level=4
                                 api-title="Designs"
+                                base-classes="TurtleOne, TurtleTwo, TurtleThree, TurtleFour, TurtleSix"
                             >
-
-                                <p>
+                                <p data-section="description">
                                     This class contains all premade designs. All functions are static and 
                                     can be directly accessed via <code>Designs</code>.
-                                </p>
-
-                                <p>
-                                    Parent classes:
-                                    <ul>
-
-                                        <gu-li-code>
-                                            TurtleOne
-                                        </gu-li-code>
-
-                                        <gu-li-code>
-                                            TurtleTwo
-                                        </gu-li-code>
-
-                                        <gu-li-code>
-                                            TurtleThree
-                                        </gu-li-code>
-
-                                        <gu-li-code>
-                                            TurtleFour
-                                        </gu-li-code>
-
-                                        <gu-li-code>
-                                            TurtleSix
-                                        </gu-li-code>
-
-                                    </ul>
                                 </p>
 
                                 <gu-details-summary 
                                     details-class="class-methods" 
                                     summary="Class methods"
                                 >
-
                                     <ul>
 
                                         <gu-api-entry
