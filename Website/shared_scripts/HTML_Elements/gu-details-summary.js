@@ -17,8 +17,6 @@ class GUDetailsSummary extends HTMLElement {
             summary.textContent = this.getAttribute("summary");
         }
 
-        details.open = this.hasAttribute("open");
-
         details.appendChild(summary);
 
         while (this.firstChild) {
