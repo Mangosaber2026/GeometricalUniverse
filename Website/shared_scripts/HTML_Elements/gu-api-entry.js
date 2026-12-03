@@ -88,3 +88,5 @@ class GUAPIEntry extends HTMLElement {
         this.replaceWith(gdLiArticle);
     }
 }
+
+export { GUAPIEntry };

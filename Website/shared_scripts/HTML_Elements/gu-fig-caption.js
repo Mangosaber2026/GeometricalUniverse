@@ -27,3 +27,5 @@ class GUFigCaption extends HTMLElement {
         this.replaceWith(figure);
     }
 }
+
+export { GUFigCaption };

@@ -2,7 +2,7 @@ import { GUAPIEntry } from "./HTML_Elements/gu-api-entry.js";
 import { GULiArticle } from "./HTML_Elements/gu-li-article.js";
 import { GUHeadingCode } from "./HTML_Elements/gu-heading-code.js";
 import { GULiCode } from "./HTML_Elements/gu-li-code.js";
-import { GUFigCaption } from "./HTML_Elements/gu-fig-caption-js";
+import { GUFigCaption } from "./HTML_Elements/gu-fig-caption.js";
 import { GULiA } from "./HTML_Elements/gu-li-a.js";
 import { GUDetailsSummary } from "./HTML_Elements/gu-details-summary.js";
 import { GUHeader } from "./HTML_Elements/gu-header.js";

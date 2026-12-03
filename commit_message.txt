@@ -1,3 +1,2 @@
 Website: 
-    1. Seperated custom elements into their own JavaScript files in HTML_Elements directory in shared_scripts.
-    2. Added unfinished element gu-header in gu-header.js.
+    1. Added JavaScript exports for all elements in HTML_Elements directory and therefore fixed the issue with the rendering of custom elements.

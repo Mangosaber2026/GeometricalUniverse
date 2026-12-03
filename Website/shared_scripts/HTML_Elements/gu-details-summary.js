@@ -28,3 +28,5 @@ class GUDetailsSummary extends HTMLElement {
         this.replaceWith(details);
     }
 }
+
+export { GUDetailsSummary };

@@ -17,3 +17,5 @@ class GUHeader extends HTMLElement {
         this.replaceWith(header)
     }
 }
+
+export { GUHeader };

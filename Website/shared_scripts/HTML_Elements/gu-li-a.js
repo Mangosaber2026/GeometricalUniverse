@@ -33,3 +33,5 @@ class GULiA extends HTMLElement {
         this.replaceWith(listItem);
     }
 }
+
+export { GULiA };

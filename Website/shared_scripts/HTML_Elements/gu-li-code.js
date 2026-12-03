@@ -21,3 +21,5 @@ class GULiCode extends HTMLElement {
         this.replaceWith(listItem);
     }
 }
+
+export { GULiCode };

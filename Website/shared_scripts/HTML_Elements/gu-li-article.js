@@ -22,3 +22,5 @@ class GULiArticle extends HTMLElement {
         this.replaceWith(listItem);
     }
 }
+
+export { GULiArticle };

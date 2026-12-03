@@ -21,3 +21,5 @@ class GUHeadingCode extends HTMLElement {
         this.replaceWith(heading);
     }
 }
+
+export { GUHeadingCode };
