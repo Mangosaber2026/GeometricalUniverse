@@ -1,3 +1,7 @@
+// @ts-check
+
+import * as jsuf from "#jsuf";
+
 class GULiA extends HTMLElement {
 
     connectedCallback() {
@@ -5,24 +9,39 @@ class GULiA extends HTMLElement {
         const listItem = document.createElement("li");
         const link = document.createElement("a");
 
-        if (this.hasAttribute("href")) {
-            link.href = this.getAttribute("href");
+        if (this.hasAttribute(jsuf.HTML_ATTRIBUTES.HREF)) {
+            link.href = jsuf.getStringAttribute(
+                this, 
+                jsuf.HTML_ATTRIBUTES.HREF
+            );
         }
 
-        if (this.hasAttribute("id")) {
-            listItem.id = this.id;
+        if (this.hasAttribute(jsuf.HTML_ATTRIBUTES.ID)) {
+            listItem.id = jsuf.getStringAttribute(
+                this,
+                jsuf.HTML_ATTRIBUTES.ID
+            );
         }
 
-        if (this.hasAttribute("class")) {
-            listItem.className = this.className;
+        if (this.hasAttribute(jsuf.HTML_ATTRIBUTES.CLASS)) {
+            listItem.className = jsuf.getStringAttribute(
+                this,
+                jsuf.HTML_ATTRIBUTES.CLASS
+            );
         }
 
-        if (this.hasAttribute("target")) {
-            link.target = this.getAttribute("target");
+        if (this.hasAttribute(jsuf.HTML_ATTRIBUTES.TARGET)) {
+            link.target = jsuf.getStringAttribute(
+                this,
+                jsuf.HTML_ATTRIBUTES.TARGET
+            );
         }
 
-        if (this.hasAttribute("rel")) {
-            link.rel = this.getAttribute("rel");
+        if (this.hasAttribute(jsuf.HTML_ATTRIBUTES.REL)) {
+            link.rel = jsuf.getStringAttribute(
+                this,
+                jsuf.HTML_ATTRIBUTES.REL
+            );
         }
 
         while (this.firstChild) {

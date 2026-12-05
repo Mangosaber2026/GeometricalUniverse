@@ -1,23 +1,35 @@
+// @ts-check
+
+import * as jsuf from "#jsuf";
+
 class GUDetailsSummary extends HTMLElement {
 
     connectedCallback() {
 
-        const details = document.createElement("details");
-        const summary = document.createElement("summary");
+        const details = jsuf.createDetails();
+        const summary = jsuf.createSummary();
 
-        if (this.hasAttribute("details-id")) {
-            details.id = this.getAttribute("details-id");
-        }
+        jsuf.transferStringAttribute(
+            this,
+            jsuf.GU_ATTRIBUTES.DETAILS_ID,
+            details,
+            jsuf.HTML_ATTRIBUTES.ID
+        );
 
-        if (this.hasAttribute("details-class")) {
-            details.className = this.getAttribute("details-class");
-        }
+        jsuf.transferStringAttribute(
+            this,
+            jsuf.GU_ATTRIBUTES.DETAILS_CLASS,
+            details,
+            jsuf.HTML_ATTRIBUTES.CLASS
+        );
 
-        if (this.hasAttribute("summary")) {
-            summary.textContent = this.getAttribute("summary");
-        }
+        jsuf.transferStringAttributeToTextContent(
+            this,
+            jsuf.GU_ATTRIBUTES.SUMMARY,
+            summary
+        );
 
-        details.open = this.hasAttribute("open");
+        details.open = this.hasAttribute(jsuf.HTML_ATTRIBUTES.OPEN);
 
         details.appendChild(summary);
 

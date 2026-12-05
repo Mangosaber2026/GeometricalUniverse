@@ -1,3 +1,5 @@
+// @ts-check
+
 class GULiCode extends HTMLElement {
 
     connectedCallback() {

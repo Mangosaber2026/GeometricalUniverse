@@ -1,0 +1,36 @@
+import {
+    createAnchor,
+    createArticle,
+    createCode,
+    createDetails,
+    createDiv,
+    createFigCaption,
+    createFigure,
+    createFooter,
+    createHeader,
+    createListItem,
+    createOrderedList,
+    createParagraph,
+    createSummary,
+    createUnorderedList,
+    createHeading,
+} from "./default_elements.js";
+
+
+export {
+    createAnchor,
+    createArticle,
+    createCode,
+    createDetails,
+    createDiv,
+    createFigCaption,
+    createFigure,
+    createFooter,
+    createHeader,
+    createListItem,
+    createOrderedList,
+    createParagraph,
+    createSummary,
+    createUnorderedList,
+    createHeading,
+}

@@ -1,3 +1,5 @@
+// @ts-check
+
 function removeIndentation(string, amount) {
     
     return string 

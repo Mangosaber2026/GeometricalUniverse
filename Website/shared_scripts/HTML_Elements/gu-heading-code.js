@@ -1,16 +1,32 @@
+// @ts-check
+
+import * as jsuf from "#jsuf";
+
 class GUHeadingCode extends HTMLElement {
 
     connectedCallback() {
 
-        const level = Number(this.getAttribute("level"));
+        const level = jsuf.getIntegerAttribute(
+            this,
+            jsuf.GU_ATTRIBUTES.LEVEL
+        );
 
-        if (!Number.isInteger(level) || level < 1 || level > 6) {
-            console.error("GUHeadingCode: Invalid heading level.");
-            return;
-        }
+        const heading = jsuf.createHeading(level);
+        const code = jsuf.createCode();
 
-        const heading = document.createElement(`h${level}`);
-        const code = document.createElement("code");
+        jsuf.transferStringAttribute(
+            this,
+            jsuf.GU_ATTRIBUTES.HEADING_ID,
+            heading,
+            jsuf.HTML_ATTRIBUTES.ID
+        );
+
+        jsuf.transferStringAttribute(
+            this,
+            jsuf.GU_ATTRIBUTES.HEADING_CLASS,
+            heading,
+            jsuf.HTML_ATTRIBUTES.CLASS
+        );
 
         while (this.firstChild) {
             code.appendChild(this.firstChild);

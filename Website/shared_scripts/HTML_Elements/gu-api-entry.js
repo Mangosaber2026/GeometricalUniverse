@@ -1,91 +1,147 @@
+// @ts-check
+
+import * as jsuf from "#jsuf";
+
 class GUAPIEntry extends HTMLElement {
 
     connectedCallback() {
 
-        const gdLiArticle = document.createElement("gu-li-article");
-        const gdHeadingCode = document.createElement("gu-h-code");
+        const guLiArticle = document.createElement("gu-li-article");
+        const guHeaderCode = document.createElement("gu-header-code");
 
-        if (this.hasAttribute("article-id")) {
-            gdLiArticle.setAttribute("id", this.getAttribute("article-id"));
-        }
+        // ATTRIBUTE MAPPINGS
 
-        if (this.hasAttribute("article-class")) {
-            gdLiArticle.setAttribute("class", this.getAttribute("article-class"));
-        }
+        const ATTRIBUTE_MAPPINGS = [
 
-        if (this.hasAttribute("level")) {
-            gdHeadingCode.setAttribute("level", this.getAttribute("level"));
-        }
+            {
+                sourceAttribute: jsuf.GU_ATTRIBUTES.ARTICLE_ID,
+                targetElement: guLiArticle,
+                targetAttribute: jsuf.HTML_ATTRIBUTES.ID
+            },
 
-        if (this.hasAttribute("api-title")) {
-            gdHeadingCode.textContent = this.getAttribute("api-title");
-        }
+            {
+                sourceAttribute: jsuf.GU_ATTRIBUTES.ARTICLE_CLASS,
+                targetElement: guLiArticle,
+                targetAttribute: jsuf.HTML_ATTRIBUTES.CLASS
+            },
 
-        gdLiArticle.appendChild(gdHeadingCode);
+            {
+                sourceAttribute: jsuf.GU_ATTRIBUTES.LEVEL,
+                targetElement: guHeaderCode,
+                targetAttribute: jsuf.GU_ATTRIBUTES.HEADING_LEVEL
+            },
 
-        if (this.hasAttribute("description")) {
-            const description = document.createElement("p");
-            description.textContent = this.getAttribute("description");
-            gdLiArticle.appendChild(description);
-        }
+            {
+                sourceAttribute: jsuf.GU_ATTRIBUTES.API_TITLE,
+                targetElement: guHeaderCode,
+                targetAttribute: jsuf.GU_ATTRIBUTES.HEADER_TITLE
+            },
+
+            {
+                sourceAttribute: jsuf.GU_ATTRIBUTES.DESCRIPTION,
+                targetElement: guHeaderCode,
+                targetAttribute: jsuf.GU_ATTRIBUTES.CONTENT
+            }
+
+        ];
+
+        // APPLY ATTRIBUTE MAPPINGS
+
+        ATTRIBUTE_MAPPINGS.forEach(
+            ({ sourceAttribute, targetElement, targetAttribute }) => {
+
+                jsuf.transferStringAttribute(
+                    this,
+                    sourceAttribute,
+                    targetElement,
+                    targetAttribute
+                );
+
+            }
+        );
+
+        // DESCRIPTION ELEMENTS
 
         const descriptions = this.querySelectorAll(
-            ':scope > [data-section="description"]'
+            `:scope > [${jsuf.HTML_ATTRIBUTES.DATA_SECTION}="${jsuf.GU_ATTRIBUTES.DESCRIPTION}"]`
         );
-        if (descriptions) {
-            descriptions.forEach(description => {
-                gdLiArticle.appendChild(description);
-            });
-        }
-        
 
-        if (this.hasAttribute("base-classes")) {
-            const baseClasses = this.getAttribute("base-classes")
+        descriptions.forEach(description => {
+            guHeaderCode.appendChild(description);
+        });
+
+        guLiArticle.appendChild(guHeaderCode);
+
+        // BASE CLASSES
+
+        if (this.hasAttribute(jsuf.GU_ATTRIBUTES.BASE_CLASSES)) {
+
+            const baseClasses = jsuf.getStringAttribute(
+                this,
+                jsuf.GU_ATTRIBUTES.BASE_CLASSES
+            )
                 .split(/,|\n/)
                 .map(cls => cls.trim())
                 .filter(Boolean);
 
             if (baseClasses.length > 0) {
-                const baseClassesParagraph = document.createElement("p");
-                
-                baseClassesParagraph.append(
-                    baseClasses.length === 1 ? "Base Class: " : "Base Classes: "
-                );
+
+                const paragraph = jsuf.createParagraph(
+                    baseClasses.length === 1
+                        ? "Base Class: "
+                        : "Base Classes: ");
 
                 if (baseClasses.length === 1) {
-                    const code = document.createElement("code");
-                    code.textContent = baseClasses[0];
-                    baseClassesParagraph.append(code);
-                    gdLiArticle.appendChild(baseClassesParagraph);
+
+                    const code = jsuf.createCode(baseClasses[0]);
+
+                    paragraph.append(code);
+
                 } else {
-                    const unsortedList = document.createElement("ul");
-                    
+
+                    const unsortedList = jsuf.createUnorderedList();
+
                     baseClasses.forEach(cls => {
-                        const listItem = document.createElement("li");
-                        const code = document.createElement("code");
-                        code.textContent = cls;
+
+                        const listItem = jsuf.createListItem();
+                        const code = jsuf.createCode(cls);
+
                         listItem.appendChild(code);
                         unsortedList.appendChild(listItem);
+
                     });
-                    gdLiArticle.appendChild(baseClassesParagraph);
-                    gdLiArticle.appendChild(unsortedList);
+
+                    guLiArticle.appendChild(unsortedList);
+
                 }
+
+                guLiArticle.appendChild(paragraph);
+
             }
         }
 
-        if (this.hasAttribute("access")) {
-            const paragraph = document.createElement("p");
-            const code = document.createElement("code");
-            code.textContent = this.getAttribute("access");
+        if (this.hasAttribute(jsuf.GU_ATTRIBUTES.ACCESS)) {
+
+            const paragraph = jsuf.createParagraph();
+            const code = jsuf.createCode(
+                jsuf.getStringAttribute(
+                    this,
+                    jsuf.GU_ATTRIBUTES.ACCESS
+                )
+            );
+
             paragraph.append("Access: ", code);
-            gdLiArticle.appendChild(paragraph);
+
+            guLiArticle.appendChild(paragraph);
+
         }
 
         while (this.firstChild) {
-            gdLiArticle.appendChild(this.firstChild);
+            guLiArticle.appendChild(this.firstChild);
         }
 
-        this.replaceWith(gdLiArticle);
+        this.replaceWith(guLiArticle);
+
     }
 }
 

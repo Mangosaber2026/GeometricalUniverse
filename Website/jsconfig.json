@@ -1,0 +1,19 @@
+{
+    "compilerOptions": {
+        "module": "ESNext",
+        "moduleResolution": "Bundler",
+        "target": "ESNext",
+        "allowJs": true,
+        "checkJs": false,
+        "paths": {
+            "#jsuf": [
+                "./JavaScript_UF/jsuf.js"
+            ]
+        }
+    },
+    "exclude": [
+        "**/node_modules/**",
+        "**/dist/**",
+        "vite.config.js" 
+    ]
+}

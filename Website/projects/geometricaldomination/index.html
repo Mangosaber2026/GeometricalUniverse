@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GeometricalDomination</title>
 
+    <script type="importmap">
+        {
+            "imports": {
+                "#jsuf": "./JavaScript_UF/jsuf.js",
+                "#jsuf-dir": "./JavaScript_UF/"
+            }
+        }
+    </script>
     <script src="../../shared_scripts/gd-elements.js" type="module"></script>
     <link rel="stylesheet" href="../../shared_styles/footer.css">
 
@@ -72,6 +80,11 @@
         .sidebar nav {
             width: max-content;
             min-width: 100%;
+        }
+
+        #page-header h1 {
+            color: green;
+            text-decoration: green underline;
         }
 
         .showcase-grid {
@@ -689,33 +702,21 @@
 
     <main>
 
-        <header>
-
-            <h1 
-                style="text-decoration: green underline; color: green;"
-            >
-                GeometricalDomination
-            </h1>
-
-            <p>
-                A Python turtle graphics library and DSL
-                for creating geometric drawings and patterns.
-            </p>
-
-        </header>
+        <gu-header
+            header-id="page-header"
+            heading-level=1
+            header-title="GeometricalDomination"
+            content="A Python turtle graphics library and DSL for creating geometric drawings and patterns."
+        ></gu-header>
 
         <section id="showcase-id" class="showcase">
 
-            <header>
-                <h2>
-                    Showcase of GeometricalDomination
-                </h2>
-
-                <p>
-                    Discover premade geometric drawings, patterns, designs 
-                    and even text created and written with GeometricalDomination
-                </p>
-            </header>
+            <gu-header
+                id="showcase-of-geometricaldomination-header"
+                heading-level=2
+                header-title="Showcase of GeometricalDomination"
+                content="Discover premade geometric drawings, patterns, designs, and even text created and written with GeometricalDomination."
+            ></gu-header>
 
             <section id="drawings-section-id" class="pictures-section">
 
@@ -1338,18 +1339,13 @@
 
         <section id="features-id" class="features">
 
-            <header>
-
-                <h2>
-                    Features
-                </h2>
-
-                <p>
-                    These are all the publicly available features of GeometricalDomination.
-                    Functions and classes can also be directly accessed from their source files.
-                </p>
-
-            </header>
+            <gu-header
+                id="features-header"
+                heading-level=2
+                header-title="Features"
+                content="These are all the publicly available features of GeometricalDomination. Functions and classes 
+                can also be directly accessed from their source files."
+            ></gu-header>
 
             <ol>
 

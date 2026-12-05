@@ -1,0 +1,122 @@
+{
+    "editor.semanticHighlighting.enabled": true,
+
+    "editor.semanticTokenColorCustomizations": {
+        "enabled": true,
+        "rules": {
+            "class": "#ff7f17",
+            "method": "#a5e000",
+            "function": "#9cec06",
+            "parameter": "#cb4b16",
+            "property": "#2aa198",
+            "variable": "#3bffff",
+            "variable.readonly": "#e24800",
+            "property.readonly": "#d30000",
+            "namespace": "#00e0ce",
+            "type": "#6c71c4"
+        }
+    },
+
+    "editor.tokenColorCustomizations": {
+        "textMateRules": [
+            {
+                "scope": [
+                    "variable.language.this.js",
+
+                    "variable.language.this.ts"
+                ],
+                "settings": {
+                    "foreground": "#f700ff"
+                }
+            },
+            {
+                "scope": [
+                    "storage.type.class.js",
+                    "storage.modifier.js",
+
+                    "storage.type.class.ts",
+                    "storage.modifier.ts"
+                ],
+                "settings": {
+                    "foreground": "#ffe922",
+                    "fontStyle": "bold"
+                }
+            },
+            {
+                "scope": [
+                    "storage.type.js",
+
+                    "storage.type.ts"
+                ],
+                "settings": {
+                    "foreground": "#00f798"
+                }
+            },
+            {
+                "scope": [
+                    "keyword.control.import.js",
+                    "keyword.control.as.js",
+                    "keyword.control.from.js",
+                    "keyword.control.export.js",
+
+                    "keyword.control.import.ts",
+                    "keyword.control.as.ts",
+                    "keyword.control.from.ts",
+                    "keyword.control.export.ts"
+                ],
+                "settings": {
+                    "foreground": "#ab01d6",
+                    "fontStyle": "bold"
+                }
+            },
+            {
+                "scope": [
+                    "variable.other.readwrite.alias.js",
+                    "variable.other.object.js",
+
+                    "variable.other.readwrite.alias.ts",
+                    "variable.other.object.ts"
+                ],
+                "settings": {
+                    "foreground": "#00e0ce"
+                }
+            },
+            {
+                "scope": [
+                    "comment.line.double-slash.js",
+
+                    "comment.line.double-slash.ts"
+                ],
+                "settings": {
+                    "foreground": "#00df64"
+                }
+            },
+            {
+                "scope": [
+                    "comment.block.documentation.js",
+
+                    "comment.block.documentation.ts"
+                ],
+                "settings": {
+                    "foreground": "#b63da0",
+                    "fontStyle": "italic"
+                }
+            },
+            {
+                "scope": [
+                    "keyword.control.conditional.js",
+                    "keyword.control.loop.js",
+                    "keyword.control.flow.js",
+                    
+                    "keyword.control.conditional.ts",
+                    "keyword.control.loop.ts",
+                    "keyword.control.flow.ts"
+                ],
+                "settings": {
+                    "foreground": "#ff5eb9",
+                    "fontStyle": "bold"
+                }
+            }
+        ]
+    }
+}

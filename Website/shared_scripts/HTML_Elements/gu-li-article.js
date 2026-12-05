@@ -1,3 +1,5 @@
+// @ts-check
+
 class GULiArticle extends HTMLElement {
 
     connectedCallback() {

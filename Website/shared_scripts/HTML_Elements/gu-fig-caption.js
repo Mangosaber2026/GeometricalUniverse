@@ -1,29 +1,42 @@
+// @ts-check
+
+import * as jsuf from "#jsuf";
+
 class GUFigCaption extends HTMLElement {
 
     connectedCallback() {
 
-        const figure = document.createElement("figure");
-        const figCaption = document.createElement("figcaption");
+        const figure = jsuf.createFigure();
+        const figCaption = jsuf.createFigCaption();
 
-        if (this.hasAttribute("id")) {
-            figure.id = this.id;
-        }
+        jsuf.transferStringAttribute(
+            this,
+            jsuf.HTML_ATTRIBUTES.ID,
+            figure,
+            jsuf.HTML_ATTRIBUTES.ID
+        );
 
-        if (this.hasAttribute("class")) {
-            figure.className = this.className;
-        }
+        jsuf.transferStringAttribute(
+            this,
+            jsuf.HTML_ATTRIBUTES.CLASS,
+            figure,
+            jsuf.HTML_ATTRIBUTES.CLASS
+        );
 
-        if (this.hasAttribute("caption")) {
-            figCaption.textContent = this.getAttribute("caption");
+        if (
+            jsuf.transferStringAttributeToTextContent(
+                this,
+                jsuf.GU_ATTRIBUTES.CAPTION,
+                figCaption,
+            )
+        ) {
+            figure.appendChild(figCaption);
         }
 
         while (this.firstChild) {
             figure.appendChild(this.firstChild);
         }
 
-        if (this.hasAttribute("caption")) {
-            figure.appendChild(figCaption);
-        }
         this.replaceWith(figure);
     }
 }
