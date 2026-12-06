@@ -1,19 +1,27 @@
 // @ts-check
 
+import * as jsuf from "#jsuf";
+
 class GULiArticle extends HTMLElement {
 
     connectedCallback() {
 
-        const listItem = document.createElement("li");
-        const article = document.createElement("article");
+        const listItem = jsuf.createListItem();
+        const article = jsuf.createArticle();
 
-        if (this.hasAttribute("id")) {
-            article.id = this.id
-        }
+        jsuf.transferStringAttribute(
+            this,
+            jsuf.HTML_ATTRS.ID,
+            article,
+            jsuf.HTML_ATTRS.ID
+        );
 
-        if (this.hasAttribute("class")) {
-            article.className = this.className
-        }
+        jsuf.transferStringAttribute(
+            this,
+            jsuf.HTML_ATTRS.CLASS,
+            article,
+            jsuf.HTML_ATTRS.CLASS
+        );
 
         while (this.firstChild) {
             article.appendChild(this.firstChild);

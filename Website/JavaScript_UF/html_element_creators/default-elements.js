@@ -1,6 +1,6 @@
-import { isString } from "../type_validators.js";
-import { HTML_ELEMENTS } from "../element_constants/default_consts.js";
-import { isHeadingLevel } from "../is_heading.js";
+import { isString } from "../type-validators.js";
+import { HTML_ELEMENTS } from "../element_constants/default-consts.js";
+import { isHeadingLevel } from "../is-heading.js";
 
 /**
  * @param {unknown} [content=""]

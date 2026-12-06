@@ -14,7 +14,19 @@ import {
     createSummary,
     createUnorderedList,
     createHeading,
-} from "./default_elements.js";
+} from "./default-elements.js";
+
+import {
+    createGUAPIEntry,
+    createGUDetailsSummary,
+    createGUFigCaption,
+    createGUHeader,
+    createGUHeaderCode,
+    createGUHeadingCode,
+    createGULiA,
+    createGULiArticle,
+    createGULiCode,
+} from "./custom-elements.js";
 
 
 export {
@@ -33,4 +45,14 @@ export {
     createSummary,
     createUnorderedList,
     createHeading,
+
+    createGUAPIEntry,
+    createGUDetailsSummary,
+    createGUFigCaption,
+    createGUHeader,
+    createGUHeaderCode,
+    createGUHeadingCode,
+    createGULiA,
+    createGULiArticle,
+    createGULiCode,
 }

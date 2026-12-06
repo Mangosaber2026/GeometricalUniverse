@@ -1,6 +1,6 @@
 // @ts-check
 
-import { isString } from "../type_validators.js";
+import { isString } from "../type-validators.js";
 
 /**
  * @param {Element} element 

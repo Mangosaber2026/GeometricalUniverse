@@ -10,22 +10,22 @@ class GUHeader extends HTMLElement {
 
         jsuf.transferStringAttribute(
             this,
-            jsuf.GU_ATTRIBUTES.HEADER_ID,
+            jsuf.GU_ATTRS.HEADER_ID,
             header,
-            jsuf.HTML_ATTRIBUTES.ID
+            jsuf.HTML_ATTRS.ID
         );
 
         jsuf.transferStringAttribute(
             this,
-            jsuf.GU_ATTRIBUTES.HEADER_CLASS,
+            jsuf.GU_ATTRS.HEADER_CLASS,
             header,
-            jsuf.HTML_ATTRIBUTES.CLASS
+            jsuf.HTML_ATTRS.CLASS
         );
         
-        if (this.hasAttribute(jsuf.GU_ATTRIBUTES.HEADING_LEVEL)) {
+        if (this.hasAttribute(jsuf.GU_ATTRS.HEADING_LEVEL)) {
             const headingLevel = jsuf.getIntegerAttribute(
                 this, 
-                jsuf.GU_ATTRIBUTES.HEADING_LEVEL
+                jsuf.GU_ATTRS.HEADING_LEVEL
             );
 
             const heading = jsuf.createHeading(headingLevel);
@@ -33,7 +33,7 @@ class GUHeader extends HTMLElement {
             if (
                 jsuf.transferStringAttributeToTextContent(
                     this,
-                    jsuf.GU_ATTRIBUTES.HEADER_TITLE,
+                    jsuf.GU_ATTRS.HEADER_TITLE,
                     heading
                 )
             ) {
@@ -42,20 +42,20 @@ class GUHeader extends HTMLElement {
         }
 
         const headings = this.querySelectorAll(
-            `:scope > [${jsuf.HTML_ATTRIBUTES.DATA_SECTION}="${jsuf.GU_ATTRIBUTES.HEADING}"]`
+            `:scope > [${jsuf.HTML_ATTRS.DATA_SECTION}="${jsuf.GU_ATTRS.HEADING}"]`
         );
 
         headings.forEach(heading => {
             header.appendChild(heading);
         });
 
-        if (this.hasAttribute(jsuf.GU_ATTRIBUTES.CONTENT)) {
+        if (this.hasAttribute(jsuf.GU_ATTRS.CONTENT)) {
             const contentParagraph = jsuf.createParagraph();
 
             if (
                 jsuf.transferStringAttributeToTextContent(
                     this,
-                    jsuf.GU_ATTRIBUTES.CONTENT,
+                    jsuf.GU_ATTRS.CONTENT,
                     contentParagraph
                 )
             ) {
@@ -64,7 +64,7 @@ class GUHeader extends HTMLElement {
         }
 
         const contents = this.querySelectorAll(
-            `:scope > [${jsuf.HTML_ATTRIBUTES.DATA_SECTION}="${jsuf.GU_ATTRIBUTES.CONTENT}"]`
+            `:scope > [${jsuf.HTML_ATTRS.DATA_SECTION}="${jsuf.GU_ATTRS.CONTENT}"]`
         );
 
         contents.forEach(content => {

@@ -6,41 +6,41 @@ class GUAPIEntry extends HTMLElement {
 
     connectedCallback() {
 
-        const guLiArticle = document.createElement("gu-li-article");
-        const guHeaderCode = document.createElement("gu-header-code");
+        const guLiArticle = jsuf.createGULiArticle();
+        const guHeaderCode = jsuf.createGUHeaderCode();
 
         // ATTRIBUTE MAPPINGS
 
         const ATTRIBUTE_MAPPINGS = [
 
             {
-                sourceAttribute: jsuf.GU_ATTRIBUTES.ARTICLE_ID,
+                sourceAttribute: jsuf.GU_ATTRS.ARTICLE_ID,
                 targetElement: guLiArticle,
-                targetAttribute: jsuf.HTML_ATTRIBUTES.ID
+                targetAttribute: jsuf.HTML_ATTRS.ID
             },
 
             {
-                sourceAttribute: jsuf.GU_ATTRIBUTES.ARTICLE_CLASS,
+                sourceAttribute: jsuf.GU_ATTRS.ARTICLE_CLASS,
                 targetElement: guLiArticle,
-                targetAttribute: jsuf.HTML_ATTRIBUTES.CLASS
+                targetAttribute: jsuf.HTML_ATTRS.CLASS
             },
 
             {
-                sourceAttribute: jsuf.GU_ATTRIBUTES.LEVEL,
+                sourceAttribute: jsuf.GU_ATTRS.LEVEL,
                 targetElement: guHeaderCode,
-                targetAttribute: jsuf.GU_ATTRIBUTES.HEADING_LEVEL
+                targetAttribute: jsuf.GU_ATTRS.HEADING_LEVEL
             },
 
             {
-                sourceAttribute: jsuf.GU_ATTRIBUTES.API_TITLE,
+                sourceAttribute: jsuf.GU_ATTRS.API_TITLE,
                 targetElement: guHeaderCode,
-                targetAttribute: jsuf.GU_ATTRIBUTES.HEADER_TITLE
+                targetAttribute: jsuf.GU_ATTRS.HEADER_TITLE
             },
 
             {
-                sourceAttribute: jsuf.GU_ATTRIBUTES.DESCRIPTION,
+                sourceAttribute: jsuf.GU_ATTRS.DESCRIPTION,
                 targetElement: guHeaderCode,
-                targetAttribute: jsuf.GU_ATTRIBUTES.CONTENT
+                targetAttribute: jsuf.GU_ATTRS.CONTENT
             }
 
         ];
@@ -63,7 +63,7 @@ class GUAPIEntry extends HTMLElement {
         // DESCRIPTION ELEMENTS
 
         const descriptions = this.querySelectorAll(
-            `:scope > [${jsuf.HTML_ATTRIBUTES.DATA_SECTION}="${jsuf.GU_ATTRIBUTES.DESCRIPTION}"]`
+            `:scope > [${jsuf.HTML_ATTRS.DATA_SECTION}="${jsuf.GU_ATTRS.DESCRIPTION}"]`
         );
 
         descriptions.forEach(description => {
@@ -74,11 +74,11 @@ class GUAPIEntry extends HTMLElement {
 
         // BASE CLASSES
 
-        if (this.hasAttribute(jsuf.GU_ATTRIBUTES.BASE_CLASSES)) {
+        if (this.hasAttribute(jsuf.GU_ATTRS.BASE_CLASSES)) {
 
             const baseClasses = jsuf.getStringAttribute(
                 this,
-                jsuf.GU_ATTRIBUTES.BASE_CLASSES
+                jsuf.GU_ATTRS.BASE_CLASSES
             )
                 .split(/,|\n/)
                 .map(cls => cls.trim())
@@ -120,13 +120,13 @@ class GUAPIEntry extends HTMLElement {
             }
         }
 
-        if (this.hasAttribute(jsuf.GU_ATTRIBUTES.ACCESS)) {
+        if (this.hasAttribute(jsuf.GU_ATTRS.ACCESS)) {
 
             const paragraph = jsuf.createParagraph();
             const code = jsuf.createCode(
                 jsuf.getStringAttribute(
                     this,
-                    jsuf.GU_ATTRIBUTES.ACCESS
+                    jsuf.GU_ATTRS.ACCESS
                 )
             );
 

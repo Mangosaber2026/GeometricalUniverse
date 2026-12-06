@@ -8,7 +8,7 @@ class GUHeadingCode extends HTMLElement {
 
         const level = jsuf.getIntegerAttribute(
             this,
-            jsuf.GU_ATTRIBUTES.LEVEL
+            jsuf.GU_ATTRS.LEVEL
         );
 
         const heading = jsuf.createHeading(level);
@@ -16,16 +16,16 @@ class GUHeadingCode extends HTMLElement {
 
         jsuf.transferStringAttribute(
             this,
-            jsuf.GU_ATTRIBUTES.HEADING_ID,
+            jsuf.GU_ATTRS.HEADING_ID,
             heading,
-            jsuf.HTML_ATTRIBUTES.ID
+            jsuf.HTML_ATTRS.ID
         );
 
         jsuf.transferStringAttribute(
             this,
-            jsuf.GU_ATTRIBUTES.HEADING_CLASS,
+            jsuf.GU_ATTRS.HEADING_CLASS,
             heading,
-            jsuf.HTML_ATTRIBUTES.CLASS
+            jsuf.HTML_ATTRS.CLASS
         );
 
         while (this.firstChild) {

@@ -1,0 +1,14 @@
+{
+    "compilerOptions": {
+        "allowJs": true,
+        "noEmit": true,
+
+        "paths": {
+            "#jsuf": ["./JavaScript_UF/jsuf.js"]
+        }
+    },
+
+    "include": [
+        "**/*.d.ts"
+    ]
+}

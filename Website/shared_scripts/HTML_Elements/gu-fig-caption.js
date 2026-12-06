@@ -11,22 +11,22 @@ class GUFigCaption extends HTMLElement {
 
         jsuf.transferStringAttribute(
             this,
-            jsuf.HTML_ATTRIBUTES.ID,
+            jsuf.HTML_ATTRS.ID,
             figure,
-            jsuf.HTML_ATTRIBUTES.ID
+            jsuf.HTML_ATTRS.ID
         );
 
         jsuf.transferStringAttribute(
             this,
-            jsuf.HTML_ATTRIBUTES.CLASS,
+            jsuf.HTML_ATTRS.CLASS,
             figure,
-            jsuf.HTML_ATTRIBUTES.CLASS
+            jsuf.HTML_ATTRS.CLASS
         );
 
         if (
             jsuf.transferStringAttributeToTextContent(
                 this,
-                jsuf.GU_ATTRIBUTES.CAPTION,
+                jsuf.GU_ATTRS.CAPTION,
                 figCaption,
             )
         ) {

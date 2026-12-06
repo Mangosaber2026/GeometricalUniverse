@@ -1,10 +1,6 @@
-/**
- * This frozen dictionary contains common HTML attribute names and their identifiers.
- * 
- * @example
- * console.log(HTML_ATTRIBUTES.ID) // id
- */
-export const HTML_ATTRIBUTES: Readonly<{
+// @ts-check
+
+export const HTML_ATTRS = Object.freeze({
     ID: "id",
     CLASS: "class",
     OPEN: "open",
@@ -14,11 +10,10 @@ export const HTML_ATTRIBUTES: Readonly<{
     TARGET: "target",
     HREF: "href",
     REL: "rel",
-}>
+})
 
-
-export const HTML_ELEMENTS: Readonly<{
-    // Document structure
+export const HTML_ELEMENTS = Object.freeze({
+        // Document structure
     HEADER: "header",
     FOOTER: "footer",
     ARTICLE: "article",
@@ -51,4 +46,4 @@ export const HTML_ELEMENTS: Readonly<{
 
     // General containers
     DIV: "div"
-}>
+})

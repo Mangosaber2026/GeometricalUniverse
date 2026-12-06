@@ -1,6 +1,6 @@
 // @ts-check
 
-import { isInteger } from "../type_validators.js";
+import { isInteger } from "../type-validators.js";
 
 /**
  * @param {Element} element

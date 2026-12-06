@@ -1,10 +1,6 @@
-/**
- * This frozen dictionary contains all common custom HTML attribute names and their identifiers.
- * 
- * @example
- * console.log(GU_ATTRIBUTES.LEVEL) // level
- */
-export const GU_ATTRIBUTES: Readonly<{
+// @ts-check
+
+export const GU_ATTRS = Object.freeze({
     // GUAPIEntry
     ARTICLE_ID: "article-id",
     ARTICLE_CLASS: "article-class",
@@ -29,8 +25,8 @@ export const GU_ATTRIBUTES: Readonly<{
 
     // GUFigCaption
     CAPTION: "caption",
-    
+
     // GUHeadingCode
     HEADING_ID: "heading-id",
     HEADING_CLASS: "heading-class"
-}>
+})

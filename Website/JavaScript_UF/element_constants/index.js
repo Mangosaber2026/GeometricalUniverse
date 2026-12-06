@@ -1,18 +1,23 @@
 import {
-    HTML_ATTRIBUTES
-} from "./default_consts.js";
+    HTML_ATTRS
+} from "./default-consts.js";
 
 import {
-    GU_ATTRIBUTES
-} from "./gu_consts.js";
+    GU_ATTRS
+} from "./gu-consts.js";
 
 import {
     DATA_SECTION
-} from "./data_section_consts.js";
+} from "./data-section-consts.js";
+
+import {
+    GU_ELEMENTS
+} from "./gu-elements-consts.js";
 
 
 export {
-    HTML_ATTRIBUTES,
-    GU_ATTRIBUTES,
+    HTML_ATTRS,
+    GU_ATTRS,
     DATA_SECTION,
+    GU_ELEMENTS,
 }

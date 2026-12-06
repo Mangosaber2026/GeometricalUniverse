@@ -6,49 +6,50 @@ class GULiA extends HTMLElement {
 
     connectedCallback() {
 
-        const listItem = document.createElement("li");
-        const link = document.createElement("a");
+        const listItem = jsuf.createListItem();
+        const link = jsuf.createAnchor();
 
-        if (this.hasAttribute(jsuf.HTML_ATTRIBUTES.HREF)) {
-            link.href = jsuf.getStringAttribute(
-                this, 
-                jsuf.HTML_ATTRIBUTES.HREF
-            );
-        }
+        jsuf.transferStringAttribute(
+            this,
+            jsuf.HTML_ATTRS.HREF,
+            link,
+            jsuf.HTML_ATTRS.HREF
+        );
 
-        if (this.hasAttribute(jsuf.HTML_ATTRIBUTES.ID)) {
-            listItem.id = jsuf.getStringAttribute(
-                this,
-                jsuf.HTML_ATTRIBUTES.ID
-            );
-        }
+        jsuf.transferStringAttribute(
+            this,
+            jsuf.HTML_ATTRS.ID,
+            listItem,
+            jsuf.HTML_ATTRS.ID
+        );
 
-        if (this.hasAttribute(jsuf.HTML_ATTRIBUTES.CLASS)) {
-            listItem.className = jsuf.getStringAttribute(
-                this,
-                jsuf.HTML_ATTRIBUTES.CLASS
-            );
-        }
+        jsuf.transferStringAttribute(
+            this,
+            jsuf.HTML_ATTRS.CLASS,
+            listItem,
+            jsuf.HTML_ATTRS.CLASS
+        );
 
-        if (this.hasAttribute(jsuf.HTML_ATTRIBUTES.TARGET)) {
-            link.target = jsuf.getStringAttribute(
-                this,
-                jsuf.HTML_ATTRIBUTES.TARGET
-            );
-        }
+        jsuf.transferStringAttribute(
+            this,
+            jsuf.HTML_ATTRS.TARGET,
+            link,
+            jsuf.HTML_ATTRS.TARGET
+        );
 
-        if (this.hasAttribute(jsuf.HTML_ATTRIBUTES.REL)) {
-            link.rel = jsuf.getStringAttribute(
-                this,
-                jsuf.HTML_ATTRIBUTES.REL
-            );
-        }
+        jsuf.transferStringAttribute(
+            this,
+            jsuf.HTML_ATTRS.REL,
+            link,
+            jsuf.HTML_ATTRS.REL
+        );
 
         while (this.firstChild) {
             link.appendChild(this.firstChild);
         }
 
         listItem.appendChild(link);
+        
         this.replaceWith(listItem);
     }
 }

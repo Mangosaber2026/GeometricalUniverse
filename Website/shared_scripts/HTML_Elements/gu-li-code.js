@@ -1,25 +1,34 @@
 // @ts-check
 
+import * as jsuf from "#jsuf";
+
 class GULiCode extends HTMLElement {
 
     connectedCallback() {
 
-        const listItem = document.createElement("li");
-        const code = document.createElement("code");
+        const listItem = jsuf.createListItem();
+        const code = jsuf.createCode();
 
-        if (this.hasAttribute("id")) {
-            listItem.id = this.id;
-        }
+        jsuf.transferStringAttribute(
+            this,
+            jsuf.HTML_ATTRS.ID,
+            listItem,
+            jsuf.HTML_ATTRS.ID
+        );
 
-        if (this.hasAttribute("class")) {
-            listItem.className = this.className;
-        }
+        jsuf.transferStringAttribute(
+            this,
+            jsuf.HTML_ATTRS.CLASS,
+            listItem,
+            jsuf.HTML_ATTRS.CLASS
+        );
 
         while (this.firstChild) {
             code.appendChild(this.firstChild);
         }
 
         listItem.appendChild(code);
+        
         this.replaceWith(listItem);
     }
 }

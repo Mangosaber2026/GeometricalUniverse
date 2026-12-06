@@ -1,10 +1,10 @@
 // @ts-check
 
-import { isHeadingLevel } from "./is_heading.js";
+import { isHeadingLevel } from "./is-heading.js";
 import {
     isString,
     isInteger,
-} from "./type_validators.js";
+} from "./type-validators.js";
 
 import {
     getStringAttribute,
@@ -14,9 +14,10 @@ import {
 } from "./attribute_retrievers/index.js";
 
 import {
-    HTML_ATTRIBUTES,
-    GU_ATTRIBUTES,
+    HTML_ATTRS,
+    GU_ATTRS,
     DATA_SECTION,
+    GU_ELEMENTS,
 } from "./element_constants/index.js";
 
 import {
@@ -35,6 +36,15 @@ import {
     createSummary,
     createUnorderedList,
     createHeading,
+    createGUAPIEntry,
+    createGUDetailsSummary,
+    createGUFigCaption,
+    createGUHeader,
+    createGUHeaderCode,
+    createGUHeadingCode,
+    createGULiA,
+    createGULiArticle,
+    createGULiCode,
 } from "./html_element_creators/index.js";
 
 
@@ -49,9 +59,10 @@ export {
     transferStringAttribute,
     transferStringAttributeToTextContent,
 
-    HTML_ATTRIBUTES,
-    GU_ATTRIBUTES,
+    HTML_ATTRS,
+    GU_ATTRS,
     DATA_SECTION,
+    GU_ELEMENTS,
 
     createAnchor,
     createArticle,
@@ -68,4 +79,13 @@ export {
     createSummary,
     createUnorderedList,
     createHeading,
+    createGUAPIEntry,
+    createGUDetailsSummary,
+    createGUFigCaption,
+    createGUHeader,
+    createGUHeaderCode,
+    createGUHeadingCode,
+    createGULiA,
+    createGULiArticle,
+    createGULiCode,
 }

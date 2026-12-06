@@ -1,2 +1,2 @@
-Website: 
-    1. Added JavaScript exports for all elements in HTML_Elements directory and therefore fixed the issue with the rendering of custom elements.
+Website: Added JavaScript_UF and modified entire Website internal code.
+Kotlin projects: Updated Kotlin version and Gradle version.
