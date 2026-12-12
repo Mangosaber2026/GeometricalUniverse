@@ -25,6 +25,32 @@ export function isInteger(value: unknown): value is number;
 
 
 /**
+ * This function checks whether a value is a number or not.
+ * 
+ * @param value - The value to be validated.
+ * @returns Whether the supplied value is a number.
+ * 
+ * @example
+ * isNumber(24)             // true
+ * isNumber("twenty four")  // false
+ */
+export function isNumber(value: unknown): value is number;
+
+
+/**
+ * This function checks whether a value is a non negative number or not.
+ * 
+ * @param value - The value to be validated.
+ * @returns Whether the supplied value is a non negative number.
+ * 
+ * @example
+ * isNonNegativeNum(23.5)   // true
+ * isNonNegativeNum(-23.5)  // false
+ */
+export function isNonNegativeNum(value: unknown): value is number;
+
+
+/**
  * This function checks whether a value is a boolean value or not.
  * 
  * @param value - The value to be validated.

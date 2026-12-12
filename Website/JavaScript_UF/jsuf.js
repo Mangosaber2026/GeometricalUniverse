@@ -4,6 +4,8 @@ import { isHeadingLevel } from "./is-heading.js";
 import {
     isString,
     isInteger,
+    isNumber,
+    isNonNegativeNum,
     isBoolean,
     isBooleanString,
     isElement,
@@ -78,6 +80,8 @@ export {
 
     isString,
     isInteger,
+    isNumber,
+    isNonNegativeNum,
     isBoolean,
     isBooleanString,
     isElement,

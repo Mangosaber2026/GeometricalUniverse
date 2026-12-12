@@ -213,4 +213,65 @@ export class TurtleGeometry {
     bk(distance) {
         return this.backward(distance);
     }
+
+
+    /**
+     * Generates the coordinates of a polygonal circle.
+     *
+     * @param {{ radius?: number, angle?: number, sections?: number, clockwise?: boolean }} [options]
+     * @yields {{ x: number, y: number, angle: number }}
+     */
+    *circle({
+        radius = 100,
+        angle = 360,
+        sections = 360,
+        clockwise = true,
+    } = {}) {
+
+        if (!jsuf.isNonNegativeNum(radius) || radius === 0) {
+            throw new TypeError(
+                "Supplied radius must be a positive finite number!"
+            );
+        }
+
+        if (!jsuf.isNonNegativeNum(angle) || angle === 0) {
+            throw new TypeError(
+                "Supplied angle must be a positive finite number!"
+            );
+        }
+
+        if (!Number.isInteger(sections) || sections < 3) {
+            throw new TypeError(
+                "Sections must be an integer of at least 3!"
+            );
+        }
+
+        if (typeof clockwise !== "boolean") {
+            throw new TypeError(
+                "Clockwise must be a boolean!"
+            );
+        }
+
+        const turnAngle = angle / sections;
+
+        const forwardDistance =
+            2 * radius * Math.sin(
+                Math.PI * angle / (360 * sections)
+            );
+
+        for (let i = 0; i < sections; i++) {
+
+            this.forward(forwardDistance);
+
+            clockwise
+                ? this.right(turnAngle)
+                : this.left(turnAngle);
+
+            yield {
+                x: this.getX(),
+                y: this.getY(),
+                angle: this.getAngle(),
+            };
+        }
+    }
 }

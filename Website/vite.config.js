@@ -16,6 +16,11 @@ const JSTURTLE = resolve(
     "JSTurtle/js-turtle.js"
 );
 
+const VISUALS = resolve(
+    WEBSITE_ROOT,
+    "projects/jsturtle/visuals/index.js"
+);
+
 export default defineConfig({
 
     root: WEBSITE_ROOT,
@@ -25,7 +30,8 @@ export default defineConfig({
     resolve: {
         alias: {
             "#jsuf": JSUF,
-            "#jsturtle": JSTURTLE
+            "#jsturtle": JSTURTLE,
+            "#visuals": VISUALS,
         }
     },
 

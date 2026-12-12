@@ -2,6 +2,7 @@
 
 import * as jsuf from "#jsuf";
 import * as turtle from "#jsturtle";
+import * as visuals from "#visuals";
 
 /** @type {HTMLCanvasElement | null} */
 const canvas = document.querySelector("#canvas");
@@ -9,6 +10,8 @@ const canvas = document.querySelector("#canvas");
 if (!canvas) {
     throw new Error("Canvas element not found.");
 }
+
+const designs = new visuals.JSDesigns(canvas);
 
 
 /**
@@ -60,74 +63,43 @@ if (!runCircles6) {
     );
 }
 
-const time = 50;
-const sections = 360;
-const turtleCount = 6;
 
-/** @type {ReturnType<typeof setInterval> | null} */
-let interval = null;
-
-function startCircles6Showcase() {
-
-    // Stop any previous animation.
-    if (interval !== null) {
-        clearInterval(interval);
-        interval = null;
-    }
-
+function circles6Showcase() {
     if (!canvas) {
         throw new TypeError(
             "Canvas could not be found!"
         );
     }
 
-    // Clear the previous drawing.
-    const ctx = canvas.getContext("2d");
-
-    if (!ctx) {
-        throw new TypeError(
-            "2D context could not be retrieved!"
-        );
-    }
-
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    // Create six fresh turtles.
-    /** @type {turtle.CanvasTurtle[]} */
-    const turtleList = [];
-
-    for (let tlNum = 0; tlNum < turtleCount; tlNum++) {
-        const tls = new turtle.CanvasTurtle(canvas);
-
-        tls.left(tlNum * 60);
-        tls.setPenColor(`hsl(${tlNum * 60}, 100%, 50%)`);
-
-        turtleList.push(tls);
-    }
-
-    // Start the animation.
-    let iterations = 0;
-
-    const currentInterval = setInterval(() => {
-
-        for (let i = 0; i < turtleCount; i++) {
-            turtleList[i].forward(1).right(1);
-        }
-
-        iterations++;
-
-        if (iterations >= sections) {
-            clearInterval(currentInterval);
-
-            if (interval === currentInterval) {
-                interval = null;
-            }
-        }
-
-    }, time);
-
-    interval = currentInterval;
+    designs.circles6({
+        radius: 100,
+        stepDelay: 10
+    });
 }
 
 // Only execute when the button is pressed.
-runCircles6.addEventListener("click", startCircles6Showcase);
+runCircles6.addEventListener("click", circles6Showcase);
+
+
+const runDuoSpiral = document.querySelector("#run-duo-spiral");
+
+if (!runDuoSpiral) {
+    throw new TypeError(
+        "Button to run duo_spiral was not found!"
+    );
+}
+
+function duoSpiralShowcase() {
+    if (!canvas) {
+        throw new TypeError(
+            "Canvas could not be found!"
+        );
+    }
+
+    designs.duoSpiral(
+        500,
+        10
+    );
+}
+
+runDuoSpiral.addEventListener("click", duoSpiralShowcase);

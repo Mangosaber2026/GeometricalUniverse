@@ -20,6 +20,28 @@ export function isInteger(value) {
 
 /**
  * @param {unknown} value 
+ * @returns {value is number}
+ */
+export function isNumber(value) {
+    return typeof value === "number";
+}
+
+
+/**
+ * @param {unknown} value 
+ * @returns {boolean}
+ */
+export function isNonNegativeNum(value) {
+    return (
+        isNumber(value) &&
+        Number.isFinite(value) && 
+        value >= 0.0
+    );
+}
+
+
+/**
+ * @param {unknown} value 
  * @returns {value is boolean}
  */
 export function isBoolean(value) {
