@@ -15,6 +15,11 @@ lazy from . import (
 )
 
 
+class DesignsMeta(type):
+
+   def __iter__(cls):
+      return iter(cls.list_designs().items())
+
 #? ⚓ Designs anchor: [[Designs-anchor|class Designs]] 
 #* 📝 [Click here to see class description](./premade_designs_docs/designs.md) 
 class Designs(
@@ -24,7 +29,8 @@ class Designs(
    four_turtles.TurtleFour,
    six_turtles.TurtleSix,
    self_contained_turtles.TurtleSelfMade,
-   variable_turtles.TurtleToChoose
+   variable_turtles.TurtleToChoose,
+   metaclass=DesignsMeta,
 ):
 
    #? ⚓ change_shape anchor: [[Designs-change-shape-anchor|change_shape()]] 

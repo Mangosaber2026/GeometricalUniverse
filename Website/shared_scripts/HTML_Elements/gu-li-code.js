@@ -9,19 +9,33 @@ class GULiCode extends HTMLElement {
         const listItem = jsuf.createListItem();
         const code = jsuf.createCode();
 
-        jsuf.transferStringAttribute(
+        jsuf.transferStringAttr(
             this,
             jsuf.HTML_ATTRS.ID,
             listItem,
             jsuf.HTML_ATTRS.ID
         );
 
-        jsuf.transferStringAttribute(
+        jsuf.transferStringAttr(
             this,
             jsuf.HTML_ATTRS.CLASS,
             listItem,
             jsuf.HTML_ATTRS.CLASS
         );
+
+        jsuf.transferStringAttrToTextContent(
+            this,
+            jsuf.GU_ATTRS.CONTENT,
+            code
+        );
+
+        const codeElements = this.querySelectorAll(
+            `:scope > [${jsuf.HTML_ATTRS.DATA_SECTION}="${jsuf.GU_ATTRS.CODE}"]`
+        );
+
+        codeElements.forEach(codeElement => {
+            listItem.appendChild(codeElement);
+        });
 
         while (this.firstChild) {
             code.appendChild(this.firstChild);

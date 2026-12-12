@@ -1,17 +1,14 @@
 /**
- * This funciton transfers a string attribute from one element to another.
- *
+ * This function transfers the string attribute from one element to the other's textContent attribute.
+ * 
  * Does nothing when the source attribute does not exist.
- *
+ * 
  * @param sourceElement - The element from which the desired attribute is to be retrieved.
  * @param sourceAttribute - The attribute name from which the desired attribute value is to be retrieved.
  * @param targetElement - The element to which the retrieved attribute should be transfered to.
- * @param targetAttribute - The attribute which should receive the retrieved attribute value.
- * @returns
  */
-export function transferStringAttribute(
+export function transferStringAttrToTextContent(
     sourceElement: Element,
     sourceAttribute: string,
-    targetElement: Element,
-    targetAttribute: string
+    targetElement: Element
 ): boolean;

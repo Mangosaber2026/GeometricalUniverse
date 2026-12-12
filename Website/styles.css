@@ -6,6 +6,10 @@ html {
     scroll-behavior: smooth;
 }
 
+details > summary:hover {
+    cursor: pointer;
+}
+
 nav[aria-label="Project categories"] {
     display: flex;
     gap: 5px;
@@ -118,6 +122,19 @@ nav[aria-label="Project categories"] button:active {
 .project-card p {
     color: aliceblue;
     line-height: 1.6;
+}
+
+.project-card header p {
+    color: aliceblue;
+    line-height: 1.6;
+    
+}
+
+.project-card header h3 {
+    margin: 0;
+    color: chartreuse;
+    font-weight: 100;
+    margin-bottom: 30px;
 }
 
 .project-card a {

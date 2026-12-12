@@ -17,22 +17,29 @@ In this case, some_drawing is supplied with a list of 3 ChainTurtle instances.
 
 
 import collections.abc as cabc
+import typing as tp
 
 import turtle_extension as tx
 
- #* 📝 The type used for a list of [[ChainTurtle]]
+ #* 📝 The type used for a list of ChainTurtle
 type TurtlesList = list[tx.ChainTurtle]
 
- #* 📝 The type used for one of [[Designs]] functions
+ #* 📝 The type used for one of Designs functions
 type DesignFuncType = cabc.Callable[[TurtlesList], None]
 
 type WrapperFuncType = cabc.Callable[[], TurtlesList]
 
- #* 📝 The type returned from a wrapper that wraps the [[Designs]] functions
+ #* 📝 The type returned from a wrapper that wraps the Designs functions
 type TurtlesReturnType = cabc.Callable[[DesignFuncType], WrapperFuncType]
 
+_T = tp.TypeVar("_T")
+_R = tp.TypeVar("_R")
 
-def turtles(amount: int) -> TurtlesReturnType:
+
+def turtles(amount: int) -> cabc.Callable[
+    [cabc.Callable[[_T, TurtlesList], _R]],
+    cabc.Callable[[_T], _R]
+]:
     """
     DECORATOR:
     Takes a given number of turtles, gets their colors from the user and executes the function.

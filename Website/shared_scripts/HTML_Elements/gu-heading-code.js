@@ -6,35 +6,56 @@ class GUHeadingCode extends HTMLElement {
 
     connectedCallback() {
 
-        const level = jsuf.getIntegerAttribute(
-            this,
-            jsuf.GU_ATTRS.LEVEL
-        );
+        const levelExists = this.hasAttribute(jsuf.GU_ATTRS.LEVEL);
+        const level = levelExists
+            ? jsuf.getIntegerAttr(this, jsuf.GU_ATTRS.LEVEL)
+            : null;
 
-        const heading = jsuf.createHeading(level);
+        const heading = level
+            ? jsuf.createHeading(level)
+            : null;
+
         const code = jsuf.createCode();
 
-        jsuf.transferStringAttribute(
-            this,
-            jsuf.GU_ATTRS.HEADING_ID,
-            heading,
-            jsuf.HTML_ATTRS.ID
-        );
+        if (heading) {
+            jsuf.transferStringAttr(
+                this,
+                jsuf.GU_ATTRS.HEADING_ID,
+                heading,
+                jsuf.HTML_ATTRS.ID
+            );
 
-        jsuf.transferStringAttribute(
-            this,
-            jsuf.GU_ATTRS.HEADING_CLASS,
-            heading,
-            jsuf.HTML_ATTRS.CLASS
-        );
-
-        while (this.firstChild) {
-            code.appendChild(this.firstChild);
+            jsuf.transferStringAttr(
+                this,
+                jsuf.GU_ATTRS.HEADING_CLASS,
+                heading,
+                jsuf.HTML_ATTRS.CLASS
+            );
         }
 
-        heading.appendChild(code);
+        jsuf.transferStringAttrToTextContent(
+            this,
+            jsuf.GU_ATTRS.CONTENT,
+            code
+        );
 
-        this.replaceWith(heading);
+        const contents = this.querySelectorAll(
+            `:scope > [${jsuf.HTML_ATTRS.DATA_SECTION}="${jsuf.GU_ATTRS.CONTENT}"]`
+        );
+
+        contents.forEach(contentElement => {
+            code.appendChild(contentElement);
+        });
+
+        const destination = heading ?? code;
+
+        while (this.firstChild) {
+            destination.appendChild(this.firstChild);
+        }
+
+        heading
+            ? (heading.appendChild(code), this.replaceWith(heading))
+            : this.replaceWith(code);
     }
 }
 

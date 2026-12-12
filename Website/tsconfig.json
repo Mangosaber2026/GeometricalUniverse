@@ -4,11 +4,13 @@
         "noEmit": true,
 
         "paths": {
-            "#jsuf": ["./JavaScript_UF/jsuf.js"]
+            "#jsuf": ["./JavaScript_UF/jsuf.js"],
+            "#jsturtle": ["./JSTurtle/js-turtle.js"]
         }
     },
 
     "include": [
+        "**/*.js",
         "**/*.d.ts"
     ]
 }

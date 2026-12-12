@@ -3,7 +3,7 @@
  * 
  * @param content - Optional paragraph content.
  */
-export function createParagraph(content: unknown = ""): HTMLParagraphElement;
+export function createParagraph(content?: string): HTMLParagraphElement;
 
 
 /**
@@ -31,7 +31,7 @@ export function createArticle(): HTMLElement;
  * 
  * @param content - Optional code element content.
  */
-export function createCode(content: unknown = ""): HTMLElement;
+export function createCode(content?: string): HTMLElement;
 
 
 /**
@@ -60,7 +60,7 @@ export function createListItem(): HTMLLIElement;
  * @param link - Optional anchor link.
  * @param content - Optional anchor content.
  */
-export function createAnchor(link: unknown = "", content: unknown = ""): HTMLAnchorElement;
+export function createAnchor(link?: string, content?: string): HTMLAnchorElement;
 
 
 /**
@@ -76,7 +76,7 @@ export function createFigure(): HTMLElement;
  * 
  * @param content - Optional figcaption content.
  */
-export function createFigCaption(content: unknown = ""): HTMLElement;
+export function createFigCaption(content?: string): HTMLElement;
 
 
 /**
@@ -92,7 +92,7 @@ export function createDetails(): HTMLDetailsElement;
  * 
  * @param content - Optional summary content.
  */
-export function createSummary(content: unknown = ""): HTMLElement;
+export function createSummary(content?: string): HTMLElement;
 
 
 /**
@@ -102,11 +102,22 @@ export function createDiv(): HTMLDivElement;
 
 
 /**
- * This function creates an HTML heading element with the supplied heading number.
+ * This function creates an HTML heading element with the supplied heading number and returns it.
  * 
  * If optional content is supplied, it is added to the element.
  * 
  * @param {number} headingNum - The number indicating the heading level.
  * @param content - Optional heading content.
  */
-export function createHeading(headingNum: number, content: unknown = ""): HTMLHeadingElement;
+export function createHeading(headingNum: number, content?: string): HTMLHeadingElement;
+
+
+/**
+ * This function creates an HTML image element and returns it.
+ * 
+ * If optional source and alternative text content are supplied, they are added to the element.
+ * 
+ * @param source - Optional link of the image.
+ * @param alternative - Optional text describing the image in case it can not be displayed.
+ */
+export function createImage(source?: string, alternative?: string): HTMLImageElement;

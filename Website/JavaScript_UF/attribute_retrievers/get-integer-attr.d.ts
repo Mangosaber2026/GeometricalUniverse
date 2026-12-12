@@ -5,4 +5,4 @@
  * @param attributeName - The name of the attribute whose value is to be retrieved.
  * @returns Integer if available, throws TypeError if conditions are not met.
  */
-export function getIntegerAttribute(element: Element, attributeName: string): number;
+export function getIntegerAttr(element: Element, attributeName: string): number;

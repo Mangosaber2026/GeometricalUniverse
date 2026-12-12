@@ -3,7 +3,7 @@ import { HTML_ELEMENTS } from "../element_constants/default-consts.js";
 import { isHeadingLevel } from "../is-heading.js";
 
 /**
- * @param {unknown} [content=""]
+ * @param {string} [content=""]
  * @returns {HTMLParagraphElement}
  */
 export function createParagraph(content = "") {
@@ -54,7 +54,7 @@ export function createArticle() {
 
 
 /**
- * @param {unknown} [content=""]
+ * @param {string} [content=""]
  * @returns {HTMLElement}
  */
 export function createCode(content = "") {
@@ -104,8 +104,8 @@ export function createListItem() {
 
 
 /**
- * @param {unknown} [link=""]
- * @param {unknown} [content=""]
+ * @param {string} [link=""]
+ * @param {string} [content=""]
  * @returns {HTMLAnchorElement}
  */
 export function createAnchor(link = "", content = "") {
@@ -136,7 +136,7 @@ export function createFigure() {
 
 
 /**
- * @param {unknown} [content=""]
+ * @param {string} [content=""]
  * @returns {HTMLElement}
  */
 export function createFigCaption(content = "") {
@@ -166,7 +166,7 @@ export function createDetails() {
 
 
 /**
- * @param {unknown} [content=""]
+ * @param {string} [content=""]
  * @returns {HTMLElement}
  */
 export function createSummary(content = "") {
@@ -197,7 +197,7 @@ export function createDiv() {
 
 /**
  * @param {number} headingNum 
- * @param {unknown} content 
+ * @param {string} [content=""] 
  * @returns {HTMLHeadingElement}
  */
 export function createHeading(headingNum, content = "") {
@@ -218,4 +218,30 @@ export function createHeading(headingNum, content = "") {
     heading.textContent = content;
 
     return heading;
+}
+
+
+/**
+ * @param {string} [source=""] 
+ * @param {string} [alternative=""]
+ * @returns {HTMLImageElement}
+ */
+export function createImage(source = "", alternative = "") {
+    if (!isString(source)) {
+        throw new TypeError(
+            "Supplied source must be a string!"
+        );
+    }
+
+    if (!isString(alternative)) {
+        throw new TypeError(
+            "Supplied alternative text content must be a string!"
+        );
+    }
+
+    const img = document.createElement("img");
+    img.src = source;
+    img.alt = alternative;
+
+    return img;
 }

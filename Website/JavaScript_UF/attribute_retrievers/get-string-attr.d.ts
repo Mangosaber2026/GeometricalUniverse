@@ -5,4 +5,4 @@
  * @param attributeName - The name of the attribute whose value is to be retrieved.
  * @returns The value of the attributeName.
  */
-export function getStringAttribute(element: Element, attributeName: string): string;
+export function getStringAttr(element: Element, attributeName: string): string;

@@ -10,6 +10,7 @@
  */
 export function isString(value: unknown): value is string;
 
+
 /**
  * This function checks whether a value is an integer or not.
  * 
@@ -21,3 +22,56 @@ export function isString(value: unknown): value is string;
  * isInteger("123") // false
  */
 export function isInteger(value: unknown): value is number;
+
+
+/**
+ * This function checks whether a value is a boolean value or not.
+ * 
+ * @param value - The value to be validated.
+ * @returns Whether the supplied value is a boolean value.
+ * 
+ * @example
+ * isBoolean(false)     // true
+ * isBoolean("false")   // false
+ */
+export function isBoolean(value: unknown): value is boolean;
+
+
+/**
+ * This function checks whether a value is a boolean string or not.
+ * 
+ * @param value - The value to be validated.
+ * @returns Whether the supplied value is a boolean string.
+ * 
+ * @example
+ * isBooleanString(true)    // false
+ * isBooleanString("false") // true
+ */
+export function isBooleanString(value: unknown): value is "true" | "false";
+
+
+/**
+ * This function checks whether a value is an Element element or not.
+ * 
+ * @param value - The value to be validated.
+ * @returns Whether the supplied value is an Element element.
+ * 
+ * @example
+ * const element = document.createElement("p");
+ * isElement(element)       // true
+ * isElement(`${element}`)  // false
+ */
+export function isElement(value: unknown): boolean;
+
+
+/**
+ * This function checks whether an object implements the ParentNode interface.
+ *
+ * @param parent - The parent object to be validated.
+ * @returns Whether the supplied object implements ParentNode.
+ *
+ * @example
+ * const example = document.createElement("div");
+ * isParentNode(example); // true
+ */
+export function isParentNode(parent: unknown): parent is ParentNode;

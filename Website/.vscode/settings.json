@@ -118,5 +118,7 @@
                 }
             }
         ]
-    }
+    },
+    "editor.wordWrap": "on",
+    "editor.mouseWheelZoom": true
 }

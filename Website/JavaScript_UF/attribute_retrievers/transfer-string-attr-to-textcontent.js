@@ -1,6 +1,6 @@
 // @ts-check
 
-import { getStringAttribute } from "./get-string-attribute";
+import { getStringAttr } from "./get-string-attr";
 
 
 /**
@@ -9,7 +9,7 @@ import { getStringAttribute } from "./get-string-attribute";
  * @param {Element} targetElement 
  * @returns {boolean}
  */
-export function transferStringAttributeToTextContent(
+export function transferStringAttrToTextContent(
     sourceElement,
     sourceAttribute,
     targetElement
@@ -18,7 +18,7 @@ export function transferStringAttributeToTextContent(
         return false;
     }
 
-    targetElement.textContent = getStringAttribute(
+    targetElement.textContent = getStringAttr(
         sourceElement,
         sourceAttribute
     );

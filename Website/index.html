@@ -7,7 +7,9 @@
     <title>GeometricalUniverse</title>
 
     <link rel="stylesheet" href="shared_styles/footer.css">
+    <link rel="stylesheet" href="shared_styles/anchor_animation.css">
     <link rel="stylesheet" href="styles.css">
+    <script type="module" src="./shared_scripts/gd-elements.js"></script>
 </head>
 
 <body>
@@ -53,6 +55,8 @@
 
         </nav>
 
+        <a href="./projects/jsturtle/canvas-playground.html">Canvas Experimentation</a>
+
     </header>
 
     <main>
@@ -78,33 +82,21 @@
             <div class="project-grid">
 
                 <!-- GeometricalDomination -->
-                <article
-                    id="geometrical-domination"
-                    class="project-card"
+                <gu-api-entry
+                    list-item-enabled="false"
+                    heading-code-enabled="false"
+                    article-id="geometrical-domination"
+                    article-class="project-card"
+                    level=3
+                    api-title="GeometricalDomination"
+                    description="A Python turtle graphics library and DSL for creating geometric drawings and patterns."
                 >
-
-                    <h3>
-                        GeometricalDomination
-                    </h3>
-
-                    <p>
-                        A Python turtle graphics library and DSL
-                        for creating geometric drawings and patterns.
-                    </p>
-
-                    <details>
-
-                        <summary>
-                            What does GeometricalDomination provide?
-                        </summary>
-
-                        <p>
-                            GeometricalDomination provides premade-drawings created by the developer
-                            and a collection of base shapes, English letters, etc. with which the user
-                            can create their own designs/patterns.
-                        </p>
-
-                    </details>
+                    <gu-details-summary
+                        summary="What does GeometricalDomination provide?"
+                        content="GeometricalDomination provides premade-drawings created by the developer
+                                and a collection of base shapes, English letters, etc. with which the user
+                                can create their own designs/patterns."
+                    ></gu-details-summary>
 
                     <div class="project-links">
 
@@ -133,37 +125,25 @@
                         </a>
 
                     </div>
-                </article>
+                </gu-api-entry>
 
 
                 <!-- UniversalFunctions -->
-                <article
-                    id="universal-functions"
-                    class="project-card"
+                <gu-api-entry
+                    list-item-enabled="false"
+                    heading-code-enabled="false"
+                    article-id="universal-functions"
+                    article-class="project-card"
+                    level=3
+                    api-title="UniversalFunctions"
+                    description="A collection of reusable Python utilities, validators, and helper functions."
                 >
-
-                    <h3>
-                        UniversalFunctions
-                    </h3>
-
-                    <p>
-                        A collection of reusable Python utilities, 
-                        validators, and helper functions.
-                    </p>
-
-                    <details>
-
-                        <summary>
-                            Why is UniversalFunctions useful?
-                        </summary>
-
-                        <p>
-                            Python does not statically enforce type restrictions at runtime,
-                            UniversalFunctions provides type validation classes to assist in doing exactly that.
-                            The project also provides classes for helper functions, wrapped mathematical functions, etc.
-                        </p>
-
-                    </details>
+                    <gu-details-summary
+                        summary="Why is UniversalFunctions useful?"
+                        content="Python does not statically enforce type restrictions at runtime,
+                                UniversalFunctions provides type validation classes to assist in doing exactly that.
+                                The project also provides classes for helper functions, wrapped mathematical functions, etc."
+                    ></gu-details-summary>
 
                     <div class="project-links">
 
@@ -184,37 +164,25 @@
                         </a>
 
                     </div>
-                </article>
+                </gu-api-entry>
 
 
                 <!-- TurtleExtension -->
-                <article 
-                    id="turtle-extension"
-                    class="project-card"
+                <gu-api-entry
+                    list-item-enabled="false"
+                    heading-code-enabled="false"
+                    article-id="turtle-extension"
+                    article-class="project-card"
+                    level=3
+                    api-title="TurtleExtension"
+                    description="Extensions for Python turtle graphics, including chaining functionality."
                 >
-
-                    <h3>
-                        TurtleExtension
-                    </h3>
-
-                    <p>
-                        Extensions for Python turtle graphics,
-                        including chaining functionality.
-                    </p>
-
-                    <details>
-
-                        <summary>
-                            Why is TurtleExtension necessary?
-                        </summary>
-
-                        <p>
-                            The biggest drawback from Python's built-in turtle graphics is that the commands are not chainable,
-                            with the class ChainTurtle almost all common turtle commands are chainable. There are also functions
-                            to create a specific number of turtles, manipulate the turtle screen, etc.
-                        </p>
-
-                    </details>
+                    <gu-details-summary
+                        summary="Why is TurtleExtension necessary?"
+                        content="The biggest drawback from Python's built-in turtle graphics is that the commands are not chainable,
+                                with the class ChainTurtle almost all common turtle commands are chainable. There are also functions
+                                to create a specific number of turtles, manipulate the turtle screen, etc."
+                    ></gu-details-summary>
 
                     <div class="project-links">
 
@@ -235,8 +203,7 @@
                         </a>
 
                     </div>
-
-                </article>
+                </gu-api-entry>
 
             </div>
 
@@ -259,22 +226,23 @@
             <div class="project-grid">
 
                 <!-- GD_Toolkit -->
-                <article
-                    id="gd-toolkit"
-                    class="project-card"
+                <gu-api-entry
+                    list-item-enabled="false"
+                    heading-code-enabled="false"
+                    article-id="gd-toolkit"
+                    article-class="project-card"
+                    level=3
+                    api-title="GD_Toolkit"
                 >
-
-                    <h3>
-                        GD_Toolkit
-                    </h3>
-
-                    <p>
+                    <p data-section="description">
                         A library of tools to assist in developing 
-                        <a href="https://pypi.org/project/GeometricalDomination">GeometricalDomination</a>.
+                        <a href="#geometrical-domination">GeometricalDomination</a>.
                     </p>
 
-                    <div class="project-links">
-
+                    <div 
+                        class="project-links"
+                        data-section="links"
+                    >
                         <a 
                             href="https://github.com/Mangosaber2026/GeometricalUniverse/tree/main/GD_Toolkit"
                             target="_blank"
@@ -282,59 +250,27 @@
                         >
                             GitHub
                         </a>
-
                     </div>
-
-                </article>
-
-                <!-- UniversalTSFunctions -->
-                <article
-                    id="universal-ts-functions"
-                    class="project-card"
-                >
-
-                    <h3>
-                        UniversalTSFunctions
-                    </h3>
-
-                    <p>
-                        A library of reusable functions implemented in TypeScript similar to 
-                        <a href="https://pypi.org/UniversalFunctions">
-                            UniversalFunctions
-                        </a>.
-                    </p>
-
-                    <div class="project-links">
-
-                        <a 
-                            href="https://github.com/Mangosaber2026/GeometricalUniverse/tree/main/UniversalTSFunctions"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            GitHub
-                        </a>
-
-                    </div>
-
-                </article>
+                </gu-api-entry>
 
                 <!-- UniversalTSReleasePyPI -->
-                <article
-                    id="universal-ts-release-pypi"
-                    class="project-card"
-                >
-
-                    <h3>
-                        UniversalTSReleasePyPI
-                    </h3>
-
-                    <p>
+                <gu-api-entry
+                    list-item-enabled="false"
+                    heading-code-enabled="false"
+                    article-id="universal-ts-release-pypi"
+                    article-class="project-card"
+                    level=3
+                    api-title="UniversalTSReleasePyPI"
+                > 
+                    <p data-section="description">
                         A workflow for the publishing of the Python projects inside GeometricalUniverse to 
                         <a href="https://pypi.org">PyPI</a>.
                     </p>
 
-                    <div class="project-links">
-
+                    <div 
+                        class="project-links"
+                        data-section="links"
+                    >
                         <a 
                             href="https://github.com/Mangosaber2026/GeometricalUniverse/tree/main/UniversalTSReleasePyPI"
                             target="_blank"
@@ -342,10 +278,8 @@
                         >
                             GitHub
                         </a>
-
                     </div>
-
-                </article>
+                </gu-api-entry>
 
             </div>
 
@@ -372,50 +306,20 @@
 
             <div class="project-grid">
 
-                <!-- GeometricalUniverseWebsiteKt -->
-                <article
-                    id="geometrical-universe-website-kt"
-                    class="project-card"
-                >
-
-                    <h3>
-                        GeometricalUniverseWebsiteKt
-                    </h3>
-
-                    <p>
-                        The project containing the source code of this very website.
-                    </p>
-
-                    <div class="project-links">
-
-                        <a 
-                            href="https://github.com/Mangosaber2026/GeometricalUniverse/tree/main/GeometricalUniverseWebsiteKt"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            GitHub
-                        </a>
-
-                    </div>
-
-                </article>
-
                 <!-- KotlinPlayground -->
-                <article 
-                    id="kotlin-playground"
-                    class="project-card"
+                <gu-api-entry
+                    list-item-enabled="false"
+                    heading-code-enabled="false"
+                    article-id="kotlin-playground"
+                    article-class="project-card"
+                    level=3
+                    api-title="KotlinPlayground"
+                    description="A library of experimental Kotlin implementation for learning purposes."
                 >
-
-                    <h3>
-                        KotlinPlayground
-                    </h3>
-
-                    <p>
-                        A library of experimental Kotlin implementation for learning purposes.
-                    </p>
-
-                    <div class="project-links">
-
+                    <div 
+                        class="project-links"
+                        data-section="links"
+                    >
                         <a 
                             href="https://github.com/Mangosaber2026/GeometricalUniverse/tree/main/KotlinPlayground"
                             target="_blank"
@@ -423,10 +327,8 @@
                         >
                             GitHub
                         </a>
-
                     </div>
-
-                </article>
+                </gu-api-entry>
 
             </div>
             
@@ -435,124 +337,92 @@
         <!-- TECHNOLOGY STACK -->
         <section id="technology-stack" class="technology-section">
 
-            <h2  style="text-decoration: underline;">
-                Technology stack: GeometricalUniverse
-            </h2>
-
-            <p>
-                GeometricalUniverse utilizes several programming languages and
-                technologies, each selected according to its intended purpose and
-                the requirements of individual projects.
-            </p>
+            <gu-header
+                content="GeometricalUniverse utilizes several programming languages and
+                        technologies, each selected according to its intended purpose and
+                        the requirements of individual projects."
+            >
+                <h2 
+                    data-section="heading"
+                    style="text-decoration: underline;"
+                >
+                    Technology stack: GeometricalUniverse
+                </h2>
+            </gu-header>
 
             <div class="technology-grid">
 
                 <ul class="technology-list">
 
-                    <li class="python-li">
-                        <article class="technology-card">
+                    <gu-api-entry
+                        heading-code-enabled="false"
+                        li-class="python-li"
+                        article-class="technology-card"
+                        level=3
+                        api-title="Python"
+                        description="Python serves as the primary language for GeometricalUniverse's core libraries,
+                                    providing the foundation for geometric operations, reusable utilities, and turtle graphics."
+                    ></gu-api-entry>
 
-                            <h3>
-                                Python
-                            </h3>
+                    <gu-api-entry
+                        heading-code-enabled="false"
+                        li-class="powershell-li"
+                        article-class="technology-card"
+                        level=3
+                        api-title="PowerShell"
+                        description="PowerShell is required for Windows related automation, development workflows,
+                                    environment validation, and managing various operations throughout the ecosystem."
+                    ></gu-api-entry>
 
-                            <p>
-                                Python serves as the primary language for GeometricalUniverse's core libraries,
-                                providing the foundation for geometric operations, reusable utilities, and turtle graphics.
-                            </p>
+                    <gu-api-entry
+                        heading-code-enabled="false"
+                        li-class="typescript-li"
+                        article-class="technology-card"
+                        level=3
+                        api-title="TypeScript"
+                        description="TypeScript provides a statically typed development environment for reusable utilities,
+                                    development tooling, and other infrastructure surrounding the Python projects which require static typing."
+                    ></gu-api-entry>
 
-                        </article>
-                    </li>
+                    <gu-api-entry
+                        heading-code-enabled="false"
+                        li-class="kotlin-li"
+                        article-class="technology-card"
+                        level=3
+                        api-title="Kotlin"
+                        description="Kotlin provides not only a statically typed development environment,
+                                    but also class manipulation, website development features, dynamic interfaces,
+                                    all of which improve the developing experience of reusable utilities and even websites."
+                    ></gu-api-entry>
 
-                    <li class="powershell-li">
-                        <article class="technology-card">
+                    <gu-api-entry
+                        heading-code-enabled="false"
+                        li-class="html-li"
+                        article-class="technology-card"
+                        level=3
+                        api-title="HTML"
+                        description="HTML is required for the core implementation of websites."
+                    ></gu-api-entry>
 
-                            <h3>
-                                PowerShell
-                            </h3>
+                    <gu-api-entry
+                        heading-code-enabled="false"
+                        li-class="css-li"
+                        article-class="technology-card"
+                        level=3
+                        api-title="CSS"
+                        description="CSS is required for all the designing and display structure."
+                    ></gu-api-entry>
 
-                            <p>
-                                PowerShell is required for Windows related automation, development workflows,
-                                environment validation, and managing various operations throughout the ecosystem.
-                            </p>
-
-                        </article>
-                    </li>
-
-                    <li class="typescript-li">
-                        <article class="technology-card">
-
-                            <h3>
-                                TypeScript
-                            </h3>
-
-                            <p>
-                                TypeScript provides a statically typed development environment for reusable utilities,
-                                development tooling, and other infrastructure surrounding the Python projects which require static typing.
-                            </p>
-
-                        </article>
-                    </li>
-
-                    <li class="kotlin-li">
-                        <article class="technology-card">
-
-                            <h3>
-                                Kotlin
-                            </h3>
-
-                            <p>
-                                Kotlin provides not only a statically typed development environment,
-                                but also class manipulation, website development features, dynamic interfaces,
-                                all of which improve the developing experience of reusable utilities and even websites.
-                            </p>
-
-                        </article>
-                    </li>
-                    
-                    <li class="html-li">
-                        <article class="technology-card">
-
-                            <h3>
-                                HTML
-                            </h3>
-
-                            <p>
-                                HTML is required for the core implementation of websites.
-                            </p>
-
-                        </article>
-                    </li>
-
-                    <li class="css-li">
-                        <article class="technology-card">
-
-                            <h3>
-                                CSS
-                            </h3>
-
-                            <p>
-                                CSS is required for all the designing and display structure.
-                            </p>
-
-                        </article>
-                    </li>
-
-                    <li class="javascript-li">
-                        <article class="technology-card">
-
-                            <h3>
-                                JavaScript
-                            </h3>
-
-                            <p>
-                                JavaScript is responsible for most of the interactivity of the websites
-                                and is most of the time generated from compiling TypeScript and Kotlin,
-                                which can then be executed with Node.js.
-                            </p>
-
-                        </article>
-                    </li>
+                    <gu-api-entry
+                        heading-code-enabled="false"
+                        li-class="javascript-li"
+                        article-class="technology-card"
+                        level=3
+                        api-title="JavaScript"
+                        description="JavaScript is responsible for most of the interactivity of the websites
+                                    and is most of the time generated from compiling TypeScript and Kotlin,
+                                    which can then be executed with Node.js."
+                    ></gu-api-entry>
 
                 </ul>
 
@@ -579,12 +449,9 @@
         </p>
 
         <p>
-            Repository source code: 
-            <a href="https://github.com/Mangosaber2026/GeometricalUniverse">
-                Github repository
-            </a>
+            Status: under active development!
         </p>
-
+        
     </footer>
 
     <script type="module" src="GeometricalUniverseWebsite.js"></script>

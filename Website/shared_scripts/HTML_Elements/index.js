@@ -7,6 +7,7 @@ import { GULiA } from "./gu-li-a.js";
 import { GUDetailsSummary } from "./gu-details-summary.js";
 import { GUHeader } from "./gu-header.js";
 import { GUHeaderCode } from "./gu-header-code.js";
+import { GUFigureImg } from "./gu-figure-img.js";
 
 
 export {
@@ -19,4 +20,5 @@ export {
     GULiA,
     GULiArticle,
     GULiCode,
+    GUFigureImg,
 }

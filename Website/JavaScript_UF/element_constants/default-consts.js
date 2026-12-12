@@ -10,6 +10,10 @@ export const HTML_ATTRS = Object.freeze({
     TARGET: "target",
     HREF: "href",
     REL: "rel",
+
+    // IMAGES 
+    SRC: "src",
+    ALT: "alt",
 })
 
 export const HTML_ELEMENTS = Object.freeze({

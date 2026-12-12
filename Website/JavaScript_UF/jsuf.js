@@ -4,13 +4,18 @@ import { isHeadingLevel } from "./is-heading.js";
 import {
     isString,
     isInteger,
+    isBoolean,
+    isBooleanString,
+    isElement,
+    isParentNode,
 } from "./type-validators.js";
 
 import {
-    getStringAttribute,
-    getIntegerAttribute,
-    transferStringAttribute,
-    transferStringAttributeToTextContent,
+    getStringAttr,
+    getIntegerAttr,
+    transferStringAttr,
+    transferStringAttrToTextContent,
+    getBooleanAttr,
 } from "./attribute_retrievers/index.js";
 
 import {
@@ -36,6 +41,8 @@ import {
     createSummary,
     createUnorderedList,
     createHeading,
+    createImage,
+
     createGUAPIEntry,
     createGUDetailsSummary,
     createGUFigCaption,
@@ -47,17 +54,40 @@ import {
     createGULiCode,
 } from "./html_element_creators/index.js";
 
+import {
+    AttributeError
+} from "./custom_errors/index.js";
+
+import {
+    DEVELOPER_EMOTIONS,
+} from "./custom_defined_emojis/index.js";
+
+import {
+    querySelectAll,
+} from "./scope_child_retrievers/index.js";
+
+import {
+    radians,
+    cosine,
+    sine,
+} from "./math/index.js";
+
 
 export {
     isHeadingLevel,
 
     isString,
     isInteger,
+    isBoolean,
+    isBooleanString,
+    isElement,
+    isParentNode,
 
-    getStringAttribute,
-    getIntegerAttribute,
-    transferStringAttribute,
-    transferStringAttributeToTextContent,
+    getStringAttr,
+    getIntegerAttr,
+    transferStringAttr,
+    transferStringAttrToTextContent,
+    getBooleanAttr,
 
     HTML_ATTRS,
     GU_ATTRS,
@@ -79,6 +109,7 @@ export {
     createSummary,
     createUnorderedList,
     createHeading,
+    createImage,
     createGUAPIEntry,
     createGUDetailsSummary,
     createGUFigCaption,
@@ -88,4 +119,14 @@ export {
     createGULiA,
     createGULiArticle,
     createGULiCode,
+
+    AttributeError,
+
+    DEVELOPER_EMOTIONS,
+
+    querySelectAll,
+
+    radians,
+    cosine,
+    sine,
 }

@@ -22,7 +22,7 @@ export function createGUHeaderCode() {
 
 
 export function createGUHeader() {
-    return document.createElement(jsuf.GU_ELEMENTS.HEADER);
+    return document.createElement(jsuf.GU_ELEMENTS.GU_HEADER);
 }
 
 

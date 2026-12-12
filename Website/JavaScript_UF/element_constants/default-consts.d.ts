@@ -14,6 +14,10 @@ export const HTML_ATTRS: Readonly<{
     TARGET: "target",
     HREF: "href",
     REL: "rel",
+
+    // IMAGES 
+    SRC: "src",
+    ALT: "alt",
 }>
 
 

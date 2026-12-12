@@ -7,7 +7,7 @@ import { isString } from "../type-validators.js";
  * @param {string} attributeName 
  * @returns {string}
  */
-export function getStringAttribute(element, attributeName) {
+export function getStringAttr(element, attributeName) {
 
     const value = element.getAttribute(attributeName);
 

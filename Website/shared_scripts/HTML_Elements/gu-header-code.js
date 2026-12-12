@@ -8,14 +8,14 @@ class GUHeaderCode extends HTMLElement {
 
         const header = jsuf.createHeader();
 
-        jsuf.transferStringAttribute(
+        jsuf.transferStringAttr(
             this,
             jsuf.GU_ATTRS.HEADER_ID,
             header,
             jsuf.HTML_ATTRS.ID
         );
 
-        jsuf.transferStringAttribute(
+        jsuf.transferStringAttr(
             this,
             jsuf.GU_ATTRS.HEADER_CLASS,
             header,
@@ -23,7 +23,7 @@ class GUHeaderCode extends HTMLElement {
         );
 
         if (this.hasAttribute(jsuf.GU_ATTRS.HEADING_LEVEL)) {
-            const headingLevel = jsuf.getIntegerAttribute(
+            const headingLevel = jsuf.getIntegerAttr(
                 this,
                 jsuf.GU_ATTRS.HEADING_LEVEL
             );
@@ -31,13 +31,13 @@ class GUHeaderCode extends HTMLElement {
             const heading = jsuf.createHeading(headingLevel);
             const code = jsuf.createCode();
 
-            if (
-                jsuf.transferStringAttributeToTextContent(
-                    this,
-                    jsuf.GU_ATTRS.HEADER_TITLE,
-                    code
-                )
-            ) {
+            const transfered = jsuf.transferStringAttrToTextContent(
+                                this,
+                                jsuf.GU_ATTRS.HEADER_TITLE,
+                                code
+                            );
+
+            if (transfered) {
                 heading.appendChild(code);
                 header.appendChild(heading);
             }
@@ -48,44 +48,46 @@ class GUHeaderCode extends HTMLElement {
                 const paragraph = jsuf.createParagraph();
                 const code = jsuf.createCode();
 
-                jsuf.transferStringAttributeToTextContent(
+                const transferred = jsuf.transferStringAttrToTextContent(
                     this,
                     jsuf.GU_ATTRS.HEADER_TITLE,
                     code
-                )
+                );
 
-                paragraph.appendChild(code);
-                header.appendChild(paragraph);
+                if (transferred) {
+                    paragraph.appendChild(code);
+                    header.appendChild(paragraph);
+                }
             }
         }
 
         const headings = this.querySelectorAll(
             `:scope > [${jsuf.HTML_ATTRS.DATA_SECTION}="${jsuf.GU_ATTRS.HEADING}"]`
-        )
+        );
 
         headings.forEach(heading => {
             header.appendChild(heading);
-        })
+        });
 
         if (this.hasAttribute(jsuf.GU_ATTRS.CONTENT)) {
             const paragraph = jsuf.createParagraph();
 
-            jsuf.transferStringAttributeToTextContent(
+            const transferred = jsuf.transferStringAttrToTextContent(
                 this,
                 jsuf.GU_ATTRS.CONTENT,
                 paragraph
-            )
+            );
 
-            header.appendChild(paragraph);
+            if (transferred) { header.appendChild(paragraph) }
         }
 
         const contents = this.querySelectorAll(
             `:scope > [${jsuf.HTML_ATTRS.DATA_SECTION}="${jsuf.GU_ATTRS.CONTENT}"]`
-        )
+        );
 
         contents.forEach(content => {
             header.appendChild(content);
-        })
+        });
 
         while (this.firstChild) {
             header.appendChild(this.firstChild);

@@ -1,0 +1,20 @@
+:root {
+    --gu-target-highlight-color: rgb(255, 94, 0);
+}
+
+
+.gu-target-highlight {
+    animation: gu-target-highlight 2.5s ease-out;
+}
+
+@keyframes gu-target-highlight {
+    0% {
+        outline: 3px solid var(--gu-target-highlight-color, currentColor);
+        outline-offset: 1px;
+    }
+
+    100% {
+        outline: 3px solid transparent;
+        outline-offset: 10px;
+    }
+}

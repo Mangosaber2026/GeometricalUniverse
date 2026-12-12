@@ -1,6 +1,6 @@
 // @ts-check
 
-import { getStringAttribute } from "./get-string-attribute.js";
+import { getStringAttr } from "./get-string-attr.js";
 
 /**
  * @param {Element} sourceElement
@@ -9,7 +9,7 @@ import { getStringAttribute } from "./get-string-attribute.js";
  * @param {string} targetAttribute
  * @returns {boolean}
  */
-export function transferStringAttribute(
+export function transferStringAttr(
     sourceElement,
     sourceAttribute,
     targetElement,
@@ -22,7 +22,7 @@ export function transferStringAttribute(
 
     targetElement.setAttribute(
         targetAttribute,
-        getStringAttribute(sourceElement, sourceAttribute)
+        getStringAttr(sourceElement, sourceAttribute)
     );
 
     return true;

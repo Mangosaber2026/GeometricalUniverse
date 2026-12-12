@@ -14,6 +14,7 @@ import {
     createSummary,
     createUnorderedList,
     createHeading,
+    createImage,
 } from "./default-elements.js";
 
 import {
@@ -45,6 +46,7 @@ export {
     createSummary,
     createUnorderedList,
     createHeading,
+    createImage,
 
     createGUAPIEntry,
     createGUDetailsSummary,

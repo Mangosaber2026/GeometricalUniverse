@@ -1,26 +1,32 @@
 // @ts-check
 
-import { getStringAttribute } from "./get-string-attribute.js";
+import { getStringAttr } from "./get-string-attr.js";
 
 import {
-    getIntegerAttribute,
-} from "./get-integer-attribute.js";
+    getIntegerAttr,
+} from "./get-integer-attr.js";
 
 import {
-    transferStringAttribute,
-} from "./transfer-string-attribute.js";
+    transferStringAttr,
+} from "./transfer-string-attr.js";
 
 import {
-    transferStringAttributeToTextContent,
-} from "./transfer-string-attribute-to-textcontent.js";
+    transferStringAttrToTextContent,
+} from "./transfer-string-attr-to-textcontent.js";
+
+import {
+    getBooleanAttr,
+} from "./get-boolean-attr.js";
 
 
 export { 
-    getStringAttribute,
+    getStringAttr,
 
-    getIntegerAttribute,
+    getIntegerAttr,
 
-    transferStringAttribute,
+    transferStringAttr,
 
-    transferStringAttributeToTextContent,
+    transferStringAttrToTextContent,
+
+    getBooleanAttr,
 };

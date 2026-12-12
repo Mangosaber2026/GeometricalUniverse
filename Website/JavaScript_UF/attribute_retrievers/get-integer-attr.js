@@ -7,7 +7,7 @@ import { isInteger } from "../type-validators.js";
  * @param {string} attributeName
  * @returns {number}
  */
-export function getIntegerAttribute(element, attributeName) {
+export function getIntegerAttr(element, attributeName) {
 
     const value = element.getAttribute(attributeName);
 

@@ -13,6 +13,9 @@ export const GU_ATTRS: Readonly<{
     DESCRIPTION: "description",
     BASE_CLASSES: "base-classes",
     ACCESS: "access",
+    LINKS: "links",
+    PARAMETERS: "parameters",
+    DRAWING_SHOWCASE: "drawing-showcase",
 
     // GUHeaderCode
     HEADER_ID: "header-id",
@@ -32,5 +35,17 @@ export const GU_ATTRS: Readonly<{
     
     // GUHeadingCode
     HEADING_ID: "heading-id",
-    HEADING_CLASS: "heading-class"
+    HEADING_CLASS: "heading-class",
+
+    // GULiArticle
+    LIST_ITEM_ID: "li-id",
+    LIST_ITEM_CLASS: "li-class",
+    LIST_ITEM_ENABLED: "list-item-enabled",
+    HEADING_CODE_ENABLED: "heading-code-enabled",
+    
+    // GULiCode
+    CODE: "code",
+    
+    // GUFigureImg
+    IMAGE: "image",
 }>

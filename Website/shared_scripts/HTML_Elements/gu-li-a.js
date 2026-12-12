@@ -7,48 +7,70 @@ class GULiA extends HTMLElement {
     connectedCallback() {
 
         const listItem = jsuf.createListItem();
-        const link = jsuf.createAnchor();
 
-        jsuf.transferStringAttribute(
-            this,
-            jsuf.HTML_ATTRS.HREF,
-            link,
-            jsuf.HTML_ATTRS.HREF
-        );
+        const linkExists = this.hasAttribute(jsuf.HTML_ATTRS.HREF);
+        const link = linkExists
+            ? jsuf.createAnchor()
+            : null;
 
-        jsuf.transferStringAttribute(
+        jsuf.transferStringAttr(
             this,
             jsuf.HTML_ATTRS.ID,
             listItem,
             jsuf.HTML_ATTRS.ID
         );
 
-        jsuf.transferStringAttribute(
+        jsuf.transferStringAttr(
             this,
             jsuf.HTML_ATTRS.CLASS,
             listItem,
             jsuf.HTML_ATTRS.CLASS
         );
 
-        jsuf.transferStringAttribute(
-            this,
-            jsuf.HTML_ATTRS.TARGET,
-            link,
-            jsuf.HTML_ATTRS.TARGET
+        if (link) {
+            jsuf.transferStringAttr(
+                this,
+                jsuf.HTML_ATTRS.HREF,
+                link,
+                jsuf.HTML_ATTRS.HREF
+            );
+
+            jsuf.transferStringAttr(
+                this,
+                jsuf.HTML_ATTRS.TARGET,
+                link,
+                jsuf.HTML_ATTRS.TARGET
+            );
+
+            jsuf.transferStringAttr(
+                this,
+                jsuf.HTML_ATTRS.REL,
+                link,
+                jsuf.HTML_ATTRS.REL
+            );
+
+            jsuf.transferStringAttrToTextContent(
+                this,
+                jsuf.GU_ATTRS.CONTENT,
+                link
+            )
+        }
+        
+        const links = this.querySelectorAll(
+            `:scope > [${jsuf.HTML_ATTRS.DATA_SECTION}="${jsuf.GU_ATTRS.LINKS}"]`
         );
 
-        jsuf.transferStringAttribute(
-            this,
-            jsuf.HTML_ATTRS.REL,
-            link,
-            jsuf.HTML_ATTRS.REL
-        );
+        links.forEach(linkElement => {
+            listItem.appendChild(linkElement);
+        });
+
+        const destination = link ?? listItem;
 
         while (this.firstChild) {
-            link.appendChild(this.firstChild);
+            destination.appendChild(this.firstChild);
         }
 
-        listItem.appendChild(link);
+        if (link) { listItem.appendChild(link) }
         
         this.replaceWith(listItem);
     }

@@ -7,31 +7,68 @@ class GUDetailsSummary extends HTMLElement {
     connectedCallback() {
 
         const details = jsuf.createDetails();
-        const summary = jsuf.createSummary();
 
-        jsuf.transferStringAttribute(
+        const summaryExists = this.hasAttribute(jsuf.GU_ATTRS.SUMMARY);
+        const summary = summaryExists ? jsuf.createSummary() : null;
+
+        const contentExists = this.hasAttribute(jsuf.GU_ATTRS.CONTENT);
+        const contentParagraph = contentExists ? jsuf.createParagraph() : null;
+
+        jsuf.transferStringAttr(
             this,
             jsuf.GU_ATTRS.DETAILS_ID,
             details,
             jsuf.HTML_ATTRS.ID
         );
 
-        jsuf.transferStringAttribute(
+        jsuf.transferStringAttr(
             this,
             jsuf.GU_ATTRS.DETAILS_CLASS,
             details,
             jsuf.HTML_ATTRS.CLASS
         );
 
-        jsuf.transferStringAttributeToTextContent(
+        if (summary) {
+            jsuf.transferStringAttrToTextContent(
+                this,
+                jsuf.GU_ATTRS.SUMMARY,
+                summary
+            );
+            
+            details.appendChild(summary);
+        }
+
+        const summaries = jsuf.querySelectAll(
             this,
-            jsuf.GU_ATTRS.SUMMARY,
-            summary
+            jsuf.HTML_ATTRS.DATA_SECTION,
+            jsuf.GU_ATTRS.SUMMARY
         );
 
-        details.open = this.hasAttribute(jsuf.HTML_ATTRS.OPEN);
+        summaries.forEach(summaryElement => {
+            details.appendChild(summaryElement);
+        });
 
-        details.appendChild(summary);
+        if (contentParagraph) {
+            jsuf.transferStringAttrToTextContent(
+                this,
+                jsuf.GU_ATTRS.CONTENT,
+                contentParagraph
+            );
+
+            details.appendChild(contentParagraph);
+        }
+
+        const contents = jsuf.querySelectAll(
+            this,
+            jsuf.HTML_ATTRS.DATA_SECTION,
+            jsuf.GU_ATTRS.CONTENT
+        );
+
+        contents.forEach(content => {
+            details.appendChild(content);
+        });
+
+        details.open = this.hasAttribute(jsuf.HTML_ATTRS.OPEN);
 
         while (this.firstChild) {
             details.appendChild(this.firstChild);

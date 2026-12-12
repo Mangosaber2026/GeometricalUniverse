@@ -8,14 +8,14 @@ class GUHeader extends HTMLElement {
 
         const header = jsuf.createHeader();
 
-        jsuf.transferStringAttribute(
+        jsuf.transferStringAttr(
             this,
             jsuf.GU_ATTRS.HEADER_ID,
             header,
             jsuf.HTML_ATTRS.ID
         );
 
-        jsuf.transferStringAttribute(
+        jsuf.transferStringAttr(
             this,
             jsuf.GU_ATTRS.HEADER_CLASS,
             header,
@@ -23,26 +23,39 @@ class GUHeader extends HTMLElement {
         );
         
         if (this.hasAttribute(jsuf.GU_ATTRS.HEADING_LEVEL)) {
-            const headingLevel = jsuf.getIntegerAttribute(
+            const headingLevel = jsuf.getIntegerAttr(
                 this, 
                 jsuf.GU_ATTRS.HEADING_LEVEL
             );
 
             const heading = jsuf.createHeading(headingLevel);
 
-            if (
-                jsuf.transferStringAttributeToTextContent(
+            const transferred = jsuf.transferStringAttrToTextContent(
+                                    this,
+                                    jsuf.GU_ATTRS.HEADER_TITLE,
+                                    heading
+                                );
+
+            if (transferred) { header.appendChild(heading) }
+        } else {
+            if (this.hasAttribute(jsuf.GU_ATTRS.HEADER_TITLE)) {
+
+                const paragraph = jsuf.createParagraph();
+
+                const transferred = jsuf.transferStringAttrToTextContent(
                     this,
                     jsuf.GU_ATTRS.HEADER_TITLE,
-                    heading
-                )
-            ) {
-                header.appendChild(heading);
+                    paragraph
+                );
+
+                if (transferred) { header.appendChild(paragraph) }
             }
         }
 
-        const headings = this.querySelectorAll(
-            `:scope > [${jsuf.HTML_ATTRS.DATA_SECTION}="${jsuf.GU_ATTRS.HEADING}"]`
+        const headings = jsuf.querySelectAll(
+            this,
+            jsuf.HTML_ATTRS.DATA_SECTION,
+            jsuf.GU_ATTRS.HEADING
         );
 
         headings.forEach(heading => {
@@ -52,19 +65,19 @@ class GUHeader extends HTMLElement {
         if (this.hasAttribute(jsuf.GU_ATTRS.CONTENT)) {
             const contentParagraph = jsuf.createParagraph();
 
-            if (
-                jsuf.transferStringAttributeToTextContent(
-                    this,
-                    jsuf.GU_ATTRS.CONTENT,
-                    contentParagraph
-                )
-            ) {
-                header.appendChild(contentParagraph);
-            }
+            const transferred = jsuf.transferStringAttrToTextContent(
+                this,
+                jsuf.GU_ATTRS.CONTENT,
+                contentParagraph
+            );
+
+            if (transferred) { header.appendChild(contentParagraph) }
         }
 
-        const contents = this.querySelectorAll(
-            `:scope > [${jsuf.HTML_ATTRS.DATA_SECTION}="${jsuf.GU_ATTRS.CONTENT}"]`
+        const contents = jsuf.querySelectAll(
+            this,
+            jsuf.HTML_ATTRS.DATA_SECTION,
+            jsuf.GU_ATTRS.CONTENT
         );
 
         contents.forEach(content => {

@@ -8,4 +8,5 @@ export const GU_ELEMENTS = Object.freeze({
     GU_LI_A: "gu-li-a",
     GU_LI_ARTICLE: "gu-li-article",
     GU_LI_CODE: "gu-li-code",
+    GU_FIGURE_IMG: "gu-figure-img",
 })
