@@ -4,11 +4,7 @@ import type {
 } from "./turtle-geometry.js";
 
 
-export interface CanvasCircleOptions {
-    radius: number,
-    angle: number,
-    sections: number,
-    clockwise: boolean,
+export interface CanvasCircleOptions extends CircleOptions {
     time: number
 }
 
