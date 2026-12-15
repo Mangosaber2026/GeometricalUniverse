@@ -1,17 +1,32 @@
 import type { 
     TurtleGeometry,
     CircleOptions,
+    RectangleOptions,
+    SquareOptions,
+    PolygonOptions,
 } from "./turtle-geometry.js";
 
 
-export interface CanvasCircleOptions extends CircleOptions {
-    time: number
+export interface RenderingOptions {
+    time?: number,
+    fill?: boolean
 }
 
 
-export interface RectangleOptions {
-    
-}
+export interface CanvasCircleOptions 
+    extends CircleOptions, RenderingOptions {}
+
+
+export interface CanvasRectangleOptions 
+    extends RectangleOptions, RenderingOptions {}
+
+
+export interface CanvasSquareOptions
+    extends SquareOptions, RenderingOptions {}
+
+
+export interface CanvasPolygonOptions
+    extends PolygonOptions, RenderingOptions {}
 
 
 /**
@@ -175,8 +190,35 @@ export class CanvasTurtle {
      * @param options - The configuration options.
      * @returns The parent class {@linkcode CanvasTurtle}
      */
-    circle(options: CircleOptions): this;
+    circle(options: CanvasCircleOptions): this;
 
 
-    
+    /**
+     * This function draws an animated rectangle with the supplied configurations.
+     * 
+     * Note: This function can also be used to draw squares with the right configurations.
+     * 
+     * @param options - The configuration options.
+     * @returns The parent class {@linkcode CanvasTurtle}
+     */
+    rectangle(options: CanvasRectangleOptions): this;
+
+
+    /**
+     * This function draws an animated square with the supplied configurations by wrapping the 
+     * {@linkcode CanvasTurtle.rectangle} function.
+     * 
+     * @param options - The configuration options.
+     * @returns The parent class {@linkcode CanvasTurtle}
+     */
+    square(options: CanvasSquareOptions): this;
+
+
+    /**
+     * This function draws an animated polygon with the supplied configurations.
+     * 
+     * @param options - The configuration options.
+     * @returns The parent class {@linkcode CanvasTurtle}
+     */
+    polygon(options: CanvasPolygonOptions): this;
 }

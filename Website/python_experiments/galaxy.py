@@ -81,3 +81,5 @@ def draw_galaxy():
 import gd
 import turtle_extension as tx
 import uf
+
+gd.Shapes.SOD(100, tx.ChainTurtle())

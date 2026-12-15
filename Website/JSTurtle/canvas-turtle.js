@@ -17,7 +17,9 @@ export class CanvasTurtle {
     #yCoor = 0.0;
     #originX = 0.0;
     #originY = 0.0;
+
     #penColor = "black";
+    #penDown = true;
 
     #geometry = new TurtleGeometry();
 
@@ -153,7 +155,15 @@ export class CanvasTurtle {
 
 
     /**
-     * @param {number} coor 
+     * @returns  {boolean}
+     */
+    getPenState() {
+        return this.#penDown;
+    }
+
+
+    /**
+     * @param {number} coor
      * @returns {this}
      */
     setX(coor) {
@@ -194,7 +204,7 @@ export class CanvasTurtle {
 
 
     /**
-     * @param {number} coor 
+     * @param {number} coor
      * @returns {this}
      */
     setOriginY(coor) {
@@ -234,10 +244,28 @@ export class CanvasTurtle {
 
 
     /**
+     * @param {string} choice 
+     */
+    setPenState(choice) {
+        jsuf.validateString(choice, "choice value");
+
+        const text = choice.toLowerCase();
+
+        if (!["up", "down"].includes(text)) {
+            throw new TypeError(
+                "Supplied value for 'choice' must be a string with either the text 'up' or 'down'!"
+            );
+        }
+
+        this.#penDown = text === "up";
+    }
+
+
+    /**
      * Generates evenly distributed colors mathematically.
-     * 
-     * @param {number} turtleCount 
-     * @returns 
+     *
+     * @param {number} turtleCount
+     * @returns {string[]}
      */
     generateColors(turtleCount) {
         jsuf.validateNonNegativeInteger(turtleCount, "turtleCount");
@@ -301,31 +329,88 @@ export class CanvasTurtle {
 
 
     /**
+     * Registers coordinates to a drawing path.
+     *
+     * @param {CanvasRenderingContext2D | Path2D} path
+     * @param {number} newX
+     * @param {number} newY
+     * @returns {this}
+     */
+    #registerToPath(path, newX, newY) {
+        jsuf.validateFiniteNum(newX, "new x coordinate");
+        jsuf.validateFiniteNum(newY, "new y coordinate");
+
+        this.#penDown
+        ? path.lineTo(
+            this.#originX + newX,
+            this.#originY - newY
+        )
+        : path.moveTo(
+            this.#originX + newX,
+            this.#originY - newY
+        );
+
+        return this;
+    }
+
+
+    /**
+     * Draws the closing line of a filled path without changing
+     * the turtle's final position.
+     *
+     * @param {number} startX
+     * @param {number} startY
+     */
+    #drawClosingLineNow(startX, startY) {
+
+        if (
+            this.#xCoor === startX &&
+            this.#yCoor === startY
+        ) {
+            return;
+        }
+
+        this.#context.beginPath();
+
+        this.#context.moveTo(
+            this.#originX + this.#xCoor,
+            this.#originY - this.#yCoor
+        );
+
+        this.#registerToPath(
+            this.#context,
+            startX,
+            startY
+        );
+
+        this.#context.strokeStyle = this.#penColor;
+
+        this.#context.stroke();
+    }
+
+
+    /**
      * Draws a line to the supplied coordinates.
      *
      * @param {number} newX
      * @param {number} newY
      * @param {number} [newAngle]
+     * @returns {this}
      */
     #drawToNow(
         newX,
         newY,
         newAngle = this.#geometry.getAngle()
     ) {
-        const startX = this.#xCoor;
-        const startY = this.#yCoor;
 
         this.#context.beginPath();
 
         this.#context.moveTo(
-            this.#originX + startX,
-            this.#originY - startY
+            this.#originX + this.#xCoor,
+            this.#originY - this.#yCoor
         );
 
-        this.#context.lineTo(
-            this.#originX + newX,
-            this.#originY - newY
-        );
+        this.#registerToPath(this.#context, newX, newY);
 
         this.#context.strokeStyle = this.#penColor;
 
@@ -334,6 +419,8 @@ export class CanvasTurtle {
         this.#xCoor = newX;
         this.#yCoor = newY;
         this.#angle = newAngle;
+
+        return this;
     }
 
 
@@ -381,30 +468,96 @@ export class CanvasTurtle {
      * @param {Generator<{ x: number, y: number, angle: number }, void, unknown>} generator
      * @param {number} time
      * @param {number} totalPositions
+     * @param {boolean} [fill=false]
      */
-    #drawGenerator(generator, time, totalPositions) {
+    #drawGenerator(generator, time, totalPositions, fill = false) {
+
+        jsuf.validateBoolean(fill, "fill");
+
         return this.#enqueue(() => {
 
-            // Synchronous drawing when no duration is supplied.
-            if (time === 0) {
-                for (const position of generator) {
-                    this.#drawToNow(
+            // The starting position must be captured when this
+            // command actually reaches the front of the queue.
+            const startX = this.#xCoor;
+            const startY = this.#yCoor;
+
+            // Create a separate path only when filling is enabled.
+            const fillPath = fill ? new Path2D() : null;
+
+            if (fillPath) {
+                fillPath.moveTo(
+                    this.#originX + startX,
+                    this.#originY - startY
+                );
+            }
+
+            let hasPositions = false;
+
+            /**
+             * Registers and draws one generated position.
+             *
+             * @param {{ x: number, y: number, angle: number }} position
+             */
+            const drawPosition = (position) => {
+
+                if (fillPath) {
+                    this.#registerToPath(
+                        fillPath,
                         position.x,
-                        position.y,
-                        position.angle
+                        position.y
                     );
                 }
 
+                this.#drawToNow(
+                    position.x,
+                    position.y,
+                    position.angle
+                );
+
+                hasPositions = true;
+            };
+
+
+            // Completes the filled path after all positions
+            // have been consumed from the generator.
+            const finishFill = () => {
+
+                if (!fillPath || !hasPositions) {
+                    return;
+                }
+
+                fillPath.closePath();
+
+                this.#context.fillStyle = this.#penColor;
+
+                this.#context.fill(fillPath);
+
+                this.#drawClosingLineNow(startX, startY);
+            };
+
+
+            // Synchronous drawing when no duration is supplied.
+            if (time === 0) {
+
+                for (const position of generator) {
+                    drawPosition(position);
+                }
+
+                finishFill();
+
                 return;
             }
+
 
             // Nothing to animate if there are no positions.
             if (totalPositions === 0) {
                 return;
             }
 
+
             // Calculate the interval between consecutive positions.
             const interval = time / totalPositions;
+
 
             // Animated drawing when a duration is supplied.
             return new Promise((resolve, reject) => {
@@ -424,39 +577,50 @@ export class CanvasTurtle {
                                 return;
                             }
 
+                            finishFill();
+
                             resolve();
                             return;
                         }
 
+
                         // Prevent drawing more positions than expected.
                         if (iterations >= totalPositions) {
                             clearInterval(timer);
+
                             reject(new RangeError(
                                 "Generator yielded more positions than expected!"
                             ));
+
                             return;
                         }
 
-                        const { x, y, angle } = result.value;
 
-                        this.#drawToNow(x, y, angle);
+                        drawPosition(result.value);
 
                         iterations++;
+
 
                         // Check whether the generator has finished immediately
                         // after drawing its final expected position.
                         if (iterations === totalPositions) {
+
                             const finalResult = generator.next();
 
                             if (!finalResult.done) {
                                 clearInterval(timer);
+
                                 reject(new RangeError(
                                     "Generator yielded more positions than expected!"
                                 ));
+
                                 return;
                             }
 
                             clearInterval(timer);
+
+                            finishFill();
+
                             resolve();
                         }
 
@@ -470,20 +634,18 @@ export class CanvasTurtle {
     }
 
 
-    /**
-     * @typedef {object} CircleOptions
-     * @property {number} [radius=100]
-     * @property {number} [angle=360]
-     * @property {number} [sections=360]
-     * @property {boolean} [clockwise=true]
-     * @property {number} [time=0] Total drawing duration in milliseconds.
-     */
+    /** @import { 
+     * CanvasCircleOptions,
+     * CanvasRectangleOptions,
+     * CanvasSquareOptions,
+     * CanvasPolygonOptions,
+     * } from "./canvas-turtle.js"; */
 
 
     /**
      * Draws a circle or circular arc.
      *
-     * @param {CircleOptions} [options={}]
+     * @param {CanvasCircleOptions} [options={}]
      * @returns {this}
      */
     circle(options = {}) {
@@ -493,6 +655,7 @@ export class CanvasTurtle {
             sections = 360,
             clockwise = true,
             time = 0,
+            fill = false,
         } = options;
 
         jsuf.validateNonNegativeNum(radius, "radius");
@@ -515,25 +678,16 @@ export class CanvasTurtle {
                 clockwise
             }),
             time,
-            sections
+            sections,
+            fill
         );
     }
 
 
     /**
-     * @typedef {object} RectangleOptions
-     * @property {number} [width=100]
-     * @property {number} [height=50]
-     * @property {number} [sections=100]
-     * @property {boolean} [clockwise=true]
-     * @property {number} [time=0] Total drawing duration in milliseconds.
-     */
-
-
-    /**
-     * Draws a rectangle
-     * 
-     * @param {RectangleOptions} [options={}] 
+     * Draws a rectangle.
+     *
+     * @param {CanvasRectangleOptions} [options={}]
      * @returns {this}
      */
     rectangle(options = {}) {
@@ -542,7 +696,8 @@ export class CanvasTurtle {
             height = 50,
             sections = 100,
             clockwise = true,
-            time = 0
+            time = 0,
+            fill = false
         } = options;
 
         jsuf.validateNonNegativeNum(width, "width");
@@ -559,47 +714,82 @@ export class CanvasTurtle {
                 clockwise
             }),
             time,
-            sections * 4
+            sections * 4,
+            fill
         );
     }
 
 
     /**
-     * @typedef {object} SquareOptions
-     * @property {number} [sideLength=100]
-     * @property {number} [sections=100]
-     * @property {boolean} [clockwise=true]
-     * @property {number} [time=0] Total drawing duration in milliseconds.
-     */
-
-
-    /**
      * Draws a square.
-     * 
-     * @param {SquareOptions} options 
+     *
+     * @param {CanvasSquareOptions} [options={}]
+     * @returns {this}
      */
     square(options = {}) {
         const {
-            sideLength = 100,
+            side = 100,
             sections = 100,
             clockwise = true,
-            time = 0
+            time = 0,
+            fill = false
         } = options;
 
-        jsuf.validateNonNegativeNum(sideLength, "side length");
+        jsuf.validateNonNegativeNum(side, "side length");
         jsuf.validatePositiveInteger(sections, "sections");
         jsuf.validateBoolean(clockwise, "clockwise value");
         jsuf.validateNonNegativeNum(time, "time");
 
         return this.#drawGenerator(
             this.#geometry.rectangle({
-                width: sideLength,
-                height: sideLength,
+                width: side,
+                height: side,
                 sections,
                 clockwise
             }),
             time,
-            sections * 4
+            sections * 4,
+            fill
+        );
+    }
+
+
+    /**
+     * Draws a polygon.
+     * 
+     * @param {CanvasPolygonOptions} options
+     */
+    polygon(options = {}) {
+        const {
+            sideNum = 6,
+            sideLength = 100,
+            sections = 100,
+            clockwise = true,
+            time = 0,
+            fill = false
+        } = options;
+
+        if (!(jsuf.isInteger(sideNum) && sideNum >= 3)) {
+            throw new jsuf.ConstraintError(
+                "Supplied sides number must be an integer greater or equal to 3!"
+            );
+        }
+        jsuf.validateFiniteNum(sideLength, "side length");
+        jsuf.validatePositiveInteger(sections, "sections");
+        jsuf.validateBoolean(clockwise, "clockwise value");
+        jsuf.validateNonNegativeNum(time, "delay time");
+        jsuf.validateBoolean(fill, "fill option");
+
+        return this.#drawGenerator(
+            this.#geometry.polygon({
+                sideNum,
+                sideLength,
+                sections,
+                clockwise
+            }),
+            time,
+            sections * sideNum,
+            fill
         );
     }
 }
