@@ -78,6 +78,6 @@ def draw_galaxy():
     t.dot(26, "#fff3c4")
     turtle.done()
 
+import gd
 import turtle_extension as tx
-
-tx.tls_color()
+import uf

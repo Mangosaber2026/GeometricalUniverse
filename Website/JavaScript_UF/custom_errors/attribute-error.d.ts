@@ -9,5 +9,5 @@
  * }
  */
 export class AttributeError extends Error {
-    constructor(message: unknown)
+    constructor(message: unknown);
 }

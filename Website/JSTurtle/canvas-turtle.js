@@ -39,11 +39,7 @@ export class CanvasTurtle {
             );
         }
 
-        if (!jsuf.isString(penColor)) {
-            throw new TypeError(
-                "Supplied pen color must be a valid color string!"
-            );
-        }
+        jsuf.validateString(penColor, "penColor");
 
         this.#context = context;
         this.#originX = canvasElement.width / 2;
@@ -149,15 +145,87 @@ export class CanvasTurtle {
 
 
     /**
+     * @returns {string}
+     */
+    getPenColor() {
+        return this.#penColor;
+    }
+
+
+    /**
+     * @param {number} coor 
+     * @returns {this}
+     */
+    setX(coor) {
+        jsuf.validateFiniteNum(coor, "x coordinate");
+
+        this.#geometry.setX(coor);
+        this.#xCoor = coor;
+
+        return this;
+    }
+
+
+    /**
+     * @param {number} coor
+     * @returns {this}
+     */
+    setY(coor) {
+        jsuf.validateFiniteNum(coor, "y coordinate");
+
+        this.#geometry.setY(coor);
+        this.#yCoor = coor;
+
+        return this;
+    }
+
+
+    /**
+     * @param {number} coor
+     * @returns {this}
+     */
+    setOriginX(coor) {
+        jsuf.validateFiniteNum(coor, "origin x coordinate");
+
+        this.#originX = coor;
+
+        return this;
+    }
+
+
+    /**
+     * @param {number} coor 
+     * @returns {this}
+     */
+    setOriginY(coor) {
+        jsuf.validateFiniteNum(coor, "origin y coordinate");
+
+        this.#originY = coor;
+
+        return this;
+    }
+
+
+    /**
+     * @param {number} coorX
+     * @param {number} coorY
+     */
+    setPos(coorX, coorY) {
+        jsuf.validateFiniteNum(coorX, "x coordinate");
+        jsuf.validateFiniteNum(coorY, "y coordinate");
+
+        [this.#xCoor, this.#yCoor] = [coorX, coorY];
+
+        return this;
+    }
+
+
+    /**
      * @param {string} color
      * @returns {this}
      */
     setPenColor(color) {
-        if (!jsuf.isString(color)) {
-            throw new TypeError(
-                "Supplied color must be a string!"
-            );
-        }
+        jsuf.validateString(color, "color");
 
         return this.#enqueue(() => {
             this.#penColor = color;
@@ -172,11 +240,7 @@ export class CanvasTurtle {
      * @returns 
      */
     generateColors(turtleCount) {
-        if (!(jsuf.isInteger(turtleCount) && jsuf.isNonNegativeNum(turtleCount))) {
-            throw new TypeError(
-                "Supplies tlsNum must be a non negative integer!"
-            );
-        }
+        jsuf.validateNonNegativeInteger(turtleCount, "turtleCount");
 
         return Array.from(
             { length: turtleCount },
@@ -215,11 +279,7 @@ export class CanvasTurtle {
      * @returns {this}
      */
     right(givenAngle) {
-        if (!Number.isFinite(givenAngle)) {
-            throw new TypeError(
-                "Supplied angle must be a finite number!"
-            );
-        }
+        jsuf.validateFiniteNum(givenAngle, "angle");
 
         return this.#enqueue(() => {
             this.#rightNow(givenAngle);
@@ -232,11 +292,7 @@ export class CanvasTurtle {
      * @returns {this}
      */
     left(givenAngle) {
-        if (!Number.isFinite(givenAngle)) {
-            throw new TypeError(
-                "Supplied angle must be a finite number!"
-            );
-        }
+        jsuf.validateFiniteNum(givenAngle, "angle");
 
         return this.#enqueue(() => {
             this.#leftNow(givenAngle);
@@ -300,11 +356,7 @@ export class CanvasTurtle {
      * @returns {this}
      */
     forward(distance) {
-        if (!Number.isFinite(distance)) {
-            throw new TypeError(
-                "Supplied distance must be a finite number!"
-            );
-        }
+        jsuf.validateFiniteNum(distance, "distance");
 
         return this.#enqueue(() => {
             this.#forwardNow(distance);
@@ -317,13 +369,104 @@ export class CanvasTurtle {
      * @returns {this}
      */
     backward(distance) {
-        if (!Number.isFinite(distance)) {
-            throw new TypeError(
-                "Supplied distance must be a finite number!"
-            );
-        }
+        jsuf.validateFiniteNum(distance, "distance");
 
         return this.forward(-distance);
+    }
+
+
+    /**
+     * Draws coordinates supplied by a geometry generator.
+     *
+     * @param {Generator<{ x: number, y: number, angle: number }, void, unknown>} generator
+     * @param {number} time
+     * @param {number} totalPositions
+     */
+    #drawGenerator(generator, time, totalPositions) {
+        return this.#enqueue(() => {
+
+            // Synchronous drawing when no duration is supplied.
+            if (time === 0) {
+                for (const position of generator) {
+                    this.#drawToNow(
+                        position.x,
+                        position.y,
+                        position.angle
+                    );
+                }
+
+                return;
+            }
+
+            // Nothing to animate if there are no positions.
+            if (totalPositions === 0) {
+                return;
+            }
+
+            // Calculate the interval between consecutive positions.
+            const interval = time / totalPositions;
+
+            // Animated drawing when a duration is supplied.
+            return new Promise((resolve, reject) => {
+                let iterations = 0;
+
+                const timer = setInterval(() => {
+                    try {
+                        const result = generator.next();
+
+                        if (result.done) {
+                            clearInterval(timer);
+
+                            if (iterations !== totalPositions) {
+                                reject(new RangeError(
+                                    "Generator yielded an unexpected number of positions!"
+                                ));
+                                return;
+                            }
+
+                            resolve();
+                            return;
+                        }
+
+                        // Prevent drawing more positions than expected.
+                        if (iterations >= totalPositions) {
+                            clearInterval(timer);
+                            reject(new RangeError(
+                                "Generator yielded more positions than expected!"
+                            ));
+                            return;
+                        }
+
+                        const { x, y, angle } = result.value;
+
+                        this.#drawToNow(x, y, angle);
+
+                        iterations++;
+
+                        // Check whether the generator has finished immediately
+                        // after drawing its final expected position.
+                        if (iterations === totalPositions) {
+                            const finalResult = generator.next();
+
+                            if (!finalResult.done) {
+                                clearInterval(timer);
+                                reject(new RangeError(
+                                    "Generator yielded more positions than expected!"
+                                ));
+                                return;
+                            }
+
+                            clearInterval(timer);
+                            resolve();
+                        }
+
+                    } catch (error) {
+                        clearInterval(timer);
+                        reject(error);
+                    }
+                }, interval);
+            });
+        });
     }
 
 
@@ -352,92 +495,111 @@ export class CanvasTurtle {
             time = 0,
         } = options;
 
-        if (!jsuf.isNonNegativeNum(radius)) {
-            throw new TypeError(
-                "Supplied radius must be a non negative number!"
-            );
-        }
-
-        if (!jsuf.isNonNegativeNum(angle)) {
-            throw new TypeError(
-                "Supplied circle angle must be a non negative number!"
-            );
-        }
+        jsuf.validateNonNegativeNum(radius, "radius");
+        jsuf.validateNonNegativeNum(angle, "angle");
 
         if (!(jsuf.isInteger(sections) && sections >= 3)) {
-            throw new RangeError(
+            throw new jsuf.ConstraintError(
                 "Supplied sections must be an integer greater than or equal to 3!"
             );
         }
 
-        if (!jsuf.isBoolean(clockwise)) {
-            throw new TypeError(
-                "Supplied clockwise value must be a boolean value!"
-            );
-        }
+        jsuf.validateBoolean(clockwise, "clockwise value");
+        jsuf.validateNonNegativeNum(time, "time");
 
-        if (!jsuf.isNonNegativeNum(time)) {
-            throw new TypeError(
-                "Supplied time must be a non negative number!"
-            );
-        }
-
-        const interval = time / sections;
-
-        return this.#enqueue(() => {
-
-            const generator = this.#geometry.circle({
+        return this.#drawGenerator(
+            this.#geometry.circle({
                 radius,
                 angle,
                 sections,
-                clockwise,
-            });
+                clockwise
+            }),
+            time,
+            sections
+        );
+    }
 
-            // Synchronous drawing when no duration is supplied.
-            if (time === 0) {
 
-                for (const position of generator) {
-                    this.#drawToNow(
-                        position.x,
-                        position.y,
-                        position.angle
-                    );
-                }
+    /**
+     * @typedef {object} RectangleOptions
+     * @property {number} [width=100]
+     * @property {number} [height=50]
+     * @property {number} [sections=100]
+     * @property {boolean} [clockwise=true]
+     * @property {number} [time=0] Total drawing duration in milliseconds.
+     */
 
-                return;
-            }
 
-            // Animated drawing when a duration is supplied.
-            return new Promise((resolve, reject) => {
-                let iterations = 0;
+    /**
+     * Draws a rectangle
+     * 
+     * @param {RectangleOptions} [options={}] 
+     * @returns {this}
+     */
+    rectangle(options = {}) {
+        const {
+            width = 100,
+            height = 50,
+            sections = 100,
+            clockwise = true,
+            time = 0
+        } = options;
 
-                const timer = setInterval(() => {
-                    try {
-                        const result = generator.next();
+        jsuf.validateNonNegativeNum(width, "width");
+        jsuf.validateNonNegativeNum(height, "height");
+        jsuf.validatePositiveInteger(sections, "sections");
+        jsuf.validateBoolean(clockwise, "clockwise value");
+        jsuf.validateNonNegativeNum(time, "time");
 
-                        if (result.done) {
-                            clearInterval(timer);
-                            resolve();
-                            return;
-                        }
+        return this.#drawGenerator(
+            this.#geometry.rectangle({
+                width,
+                height,
+                sections,
+                clockwise
+            }),
+            time,
+            sections * 4
+        );
+    }
 
-                        const { x, y, angle } = result.value;
 
-                        this.#drawToNow(x, y, angle);
+    /**
+     * @typedef {object} SquareOptions
+     * @property {number} [sideLength=100]
+     * @property {number} [sections=100]
+     * @property {boolean} [clockwise=true]
+     * @property {number} [time=0] Total drawing duration in milliseconds.
+     */
 
-                        iterations++;
 
-                        if (iterations >= sections) {
-                            clearInterval(timer);
-                            resolve();
-                        }
+    /**
+     * Draws a square.
+     * 
+     * @param {SquareOptions} options 
+     */
+    square(options = {}) {
+        const {
+            sideLength = 100,
+            sections = 100,
+            clockwise = true,
+            time = 0
+        } = options;
 
-                    } catch (error) {
-                        clearInterval(timer);
-                        reject(error);
-                    }
-                }, interval);
-            });
-        });
+        jsuf.validateNonNegativeNum(sideLength, "side length");
+        jsuf.validatePositiveInteger(sections, "sections");
+        jsuf.validateBoolean(clockwise, "clockwise value");
+        jsuf.validateNonNegativeNum(time, "time");
+
+        return this.#drawGenerator(
+            this.#geometry.rectangle({
+                width: sideLength,
+                height: sideLength,
+                sections,
+                clockwise
+            }),
+            time,
+            sections * 4
+        );
     }
 }

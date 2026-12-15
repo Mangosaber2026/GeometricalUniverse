@@ -54,5 +54,9 @@ export default defineConfig({
 
     build: {
         outDir: "dist"
+    },
+
+    resolve: {
+        tsconfigPaths: true
     }
 });

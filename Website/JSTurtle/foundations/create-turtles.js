@@ -1,6 +1,6 @@
 // @ts-check
 
-import { CanvasTurtle } from "../canvas-turtle";
+import { CanvasTurtle } from "../canvas-turtle.js";
 import * as jsuf from "#jsuf";
 
 /**
@@ -23,11 +23,7 @@ export function turtleFactory(canvas, colors, turtleCount) {
         throw new TypeError("Invalid colors!");
     }
 
-    if (!Number.isInteger(turtleCount) || turtleCount < 0) {
-        throw new TypeError(
-            "turtleCount must be a non-negative integer!"
-        );
-    }
+    jsuf.validateNonNegativeInteger(turtleCount, "turtleCount");
 
     if (turtleCount > 0 && colors.length === 0) {
         throw new RangeError(

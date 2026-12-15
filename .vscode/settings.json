@@ -113,5 +113,6 @@
         "**/build/**",
         "**/dist/**",
         "**/__pycache__/**"
-    ]
+    ],
+    "js/ts.tsdk.path": "node_modules\\typescript"
 }

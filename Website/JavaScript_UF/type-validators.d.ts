@@ -101,3 +101,123 @@ export function isElement(value: unknown): boolean;
  * isParentNode(example); // true
  */
 export function isParentNode(parent: unknown): parent is ParentNode;
+
+
+/**
+ * This function validates a value of expected type string.
+ * 
+ * @param value - The value to be validated.
+ * @param name - The name of the value.
+ * 
+ * @example
+ * validateString("234", "value")   // void
+ * validateString(234, "value")     // Throws TypeError 
+ * 
+ * @throws {TypeError} If the supplied value is not a string.
+ */
+export function validateString(value: unknown, name?: string): void;
+
+
+/**
+ * This function validates a value of expected type non negative number.
+ * 
+ * @param value - The value to be validated.
+ * @param name - The name of the value.
+ * 
+ * @example
+ * validateNonNegativeNum(90, "value")    // void
+ * validateNonNegativeNum("90", "value")  // Throws TypeError
+ * 
+ * @throws {TypeError} If the supplied value is not a non negative number.
+ */
+export function validateNonNegativeNum(value: unknown, name?: string): void;
+
+
+/**
+ * This function validates a value of expected type positive number.
+ * 
+ * @param value - The value to be validated.
+ * @param name - The name of the value.
+ * 
+ * @example
+ * validatePositiveNum(1)   // void
+ * validatePositiveNum(-1)  // Throws TypeError
+ * 
+ * @throws {TypeError} If the supplied value is not a positive number.
+ */
+export function validatePositiveNum(value: unknown, name?: string): void;
+
+
+/**
+ * This function validates a value of expected type integer.
+ * 
+ * @param value - The value to be validated.
+ * @param name - The name of the value.
+ * 
+ * @example
+ * validateInteger(987, "value")    // void
+ * validateInteger(987.1, "value")  // Throws TypeError
+ * 
+ * @throws {TypeError} If the supplied value is not an integer.
+ */
+export function validateInteger(value: unknown, name?: string): void;
+
+
+/**
+ * This function validates a value of expected type non negative integer.
+ * 
+ * @param value - The value to be validated.
+ * @param name - The name of the value.
+ * 
+ * @example
+ * validateNonNegativeInteger(234, "value")     // void
+ * validateNonNegativeInteger(-234, "value")    // Throws TypeError
+ * 
+ * @throws {TypeError} If the supplied value is not a non negative integer.
+ */
+export function validateNonNegativeInteger(value: unknown, name?: string): void;
+
+
+/**
+ * This function validates a value of expected type positive integer.
+ * 
+ * @param value - The value to be validated.
+ * @param name - The name of the value.
+ * 
+ * @example
+ * validatePositiveInteger(243, "value")    // void
+ * validatePositiveInteger(-243, "value")   // Throws TypeError
+ * 
+ * @throws {TypeError} If the supplied value is not a positive integer.
+ */
+export function validatePositiveInteger(value: unknown, name?: string): void;
+
+
+/**
+ * This function validates a value of expected type finite number.
+ * 
+ * @param value - The value to be validated.
+ * @param name - The name of the value.
+ * 
+ * @example
+ * validateFiniteNum(234, "value")      // void
+ * validateFiniteNum(Infinity, "value") // Throws TypeError
+ * 
+ * @throws {TypeError} If the supplied value is not a finite number.
+ */
+export function validateFiniteNum(value: unknown, name?: string): void;
+
+
+/**
+ * This function validates a value of expected type boolean.
+ * 
+ * @param value - The value to be validated.
+ * @param name - The name of the value.
+ * 
+ * @example
+ * validateBoolean(true, "value")   // void
+ * validateBoolean("true", "value") // Throws TypeError
+ * 
+ * @throws {TypeError} If the supplied value is not a boolean value.
+ */
+export function validateBoolean(value: unknown, name?: string): void;

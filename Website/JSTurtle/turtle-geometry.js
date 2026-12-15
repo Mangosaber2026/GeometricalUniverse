@@ -15,11 +15,7 @@ export class TurtleGeometry {
      * @returns {this}
      */
     setX(coor) {
-        if (!Number.isFinite(coor)) {
-            throw new TypeError(
-                "Supplied coordinate for x value must be a finite number!"
-            );
-        }
+        jsuf.validateFiniteNum(coor, "x-coordinate");
 
         this.#xCoor = coor;
 
@@ -32,11 +28,7 @@ export class TurtleGeometry {
      * @returns {this}
      */
     setY(coor) {
-        if (!Number.isFinite(coor)) {
-            throw new TypeError(
-                "Supplied coordinate for y value must be a finite number!"
-            );
-        }
+        jsuf.validateFiniteNum(coor, "y-coordinate");
 
         this.#yCoor = coor;
 
@@ -49,11 +41,7 @@ export class TurtleGeometry {
      * @returns {this}
      */
     setAngle(angle) {
-        if (!Number.isFinite(angle)) {
-            throw new TypeError(
-                "Supplied angle value must be a finite number!"
-            );
-        }
+        jsuf.validateFiniteNum(angle, "angle");
 
         this.#angle = angle;
 
@@ -98,11 +86,7 @@ export class TurtleGeometry {
      * @returns {this}
      */
     right(givenAngle) {
-        if (!Number.isFinite(givenAngle)) {
-            throw new TypeError(
-                "Supplied angle must be a finite number!"
-            );
-        }
+        jsuf.validateFiniteNum(givenAngle, "angle");
 
         this.#angle = (
             (this.#angle - givenAngle) % 360.0 + 360.0
@@ -215,11 +199,19 @@ export class TurtleGeometry {
     }
 
 
+    /** @import { 
+     * TurtlePosition, 
+     * CircleOptions,
+     * RectangleOptions,
+     * SquareOptions,
+     * PolygonOptions,
+     * } from "./turtle-geometry.js" */
+
     /**
      * Generates the coordinates of a polygonal circle.
      *
-     * @param {{ radius?: number, angle?: number, sections?: number, clockwise?: boolean }} [options]
-     * @yields {{ x: number, y: number, angle: number }}
+     * @param {CircleOptions} [options={}]
+     * @returns {Generator<TurtlePosition, void, unknown>}
      */
     *circle({
         radius = 100,
@@ -228,50 +220,140 @@ export class TurtleGeometry {
         clockwise = true,
     } = {}) {
 
-        if (!jsuf.isNonNegativeNum(radius) || radius === 0) {
-            throw new TypeError(
-                "Supplied radius must be a positive finite number!"
-            );
-        }
-
-        if (!jsuf.isNonNegativeNum(angle) || angle === 0) {
-            throw new TypeError(
-                "Supplied angle must be a positive finite number!"
-            );
-        }
+        jsuf.validatePositiveInteger(radius, "radius");
+        jsuf.validatePositiveNum(angle, "angle");
 
         if (!Number.isInteger(sections) || sections < 3) {
-            throw new TypeError(
+            throw new jsuf.ConstraintError(
                 "Sections must be an integer of at least 3!"
             );
         }
 
-        if (typeof clockwise !== "boolean") {
-            throw new TypeError(
-                "Clockwise must be a boolean!"
+        jsuf.validateBoolean(clockwise, "clockwise value");
+
+        const sideLength =
+            2 * radius * Math.sin(Math.PI / sections);
+
+        yield* this.polygon({
+            sideNum: sections,
+            sideLength,
+            sections: 1,
+            clockwise,
+        });
+    }
+
+
+    /**
+     * Generates the coordinates of a rectangle.
+     * 
+     * @param {RectangleOptions} options
+     * @returns {Generator<TurtlePosition, void, unknown>}
+     */
+    *rectangle({
+        width = 100,
+        height = 50,
+        sections = 100,
+        clockwise = true
+    } = {}) {
+        
+        jsuf.validateNonNegativeNum(height, "height");
+        jsuf.validatePositiveInteger(sections, "sections");
+        jsuf.validateBoolean(clockwise, "clockwise");
+
+        const widthDistance = width / sections;
+        const heightDistance = height / sections;
+
+        const turnAngle = 90;
+
+        for (let i = 0; i < 2; i++) {
+            for (let i = 0; i < sections; i++) {
+                this.forward(widthDistance);
+
+                yield {
+                    x: this.getX(),
+                    y: this.getY(),
+                    angle: this.getAngle(),
+                };
+            }
+
+            clockwise ? this.right(turnAngle) : this.left(turnAngle);
+
+            for (let i = 0; i < sections; i++) {
+                this.forward(heightDistance);
+
+                yield {
+                    x: this.getX(),
+                    y: this.getY(),
+                    angle: this.getAngle(),
+                };
+            }
+
+            clockwise ? this.right(turnAngle) : this.left(turnAngle);
+        }
+    }
+
+
+    /**
+     * Generates the coordinates of a square.
+     *
+     * @param {SquareOptions} options
+     * @returns {Generator<TurtlePosition, void, unknown>}
+     */
+    *square({
+        side = 100,
+        sections = 100,
+        clockwise = true,
+    } = {}) {
+        yield* this.rectangle({
+            width: side,
+            height: side,
+            sections,
+            clockwise
+        });
+    }
+
+
+    /**
+     * Generates coordinates for a polygon.
+     * 
+     * @param {PolygonOptions} options
+     * @returns {Generator<TurtlePosition, void, unknown>}
+     */
+    *polygon({
+        sideNum = 6,
+        sideLength = 100,
+        sections = 100,
+        clockwise = true
+    } = {}) {
+
+        jsuf.validatePositiveInteger(sideNum);
+        if (!(sideNum >= 3)) {
+            throw new jsuf.ConstraintError(
+                "Supplied sides number must be a positive integer greater or equal to 3!"
             );
         }
+        jsuf.validatePositiveNum(sideLength, "side length");
+        jsuf.validatePositiveInteger(sections, "sections");
+        jsuf.validateBoolean(clockwise, "clockwise value");
 
-        const turnAngle = angle / sections;
+        const totalAngles = 180 * ( sideNum - 2);
+        const interiorAngle = totalAngles / sideNum;
+        const turnAngle = 180 - interiorAngle;
 
-        const forwardDistance =
-            2 * radius * Math.sin(
-                Math.PI * angle / (360 * sections)
-            );
+        const forwardDistance = sideLength / sections;
 
-        for (let i = 0; i < sections; i++) {
+        for (let sideIteration = 0; sideIteration < sideNum; sideIteration++) {
+            for (let distance = 0; distance < sections; distance++) {
+                this.forward(forwardDistance);
 
-            this.forward(forwardDistance);
+                yield {
+                    x: this.getX(),
+                    y: this.getY(),
+                    angle: this.getAngle(),
+                };
+            }
 
-            clockwise
-                ? this.right(turnAngle)
-                : this.left(turnAngle);
-
-            yield {
-                x: this.getX(),
-                y: this.getY(),
-                angle: this.getAngle(),
-            };
+            clockwise ? this.right(turnAngle) : this.left(turnAngle);
         }
     }
 }

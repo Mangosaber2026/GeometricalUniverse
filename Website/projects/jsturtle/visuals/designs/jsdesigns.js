@@ -30,6 +30,21 @@ export class JSDesigns {
 
 
     /**
+     * Stops the current circles6 animation.
+     *
+     * @returns {this}
+     */
+    stopDrawing() {
+        if (this.#interval !== null) {
+            clearInterval(this.#interval);
+            this.#interval = null;
+        }
+
+        return this;
+    }
+
+
+    /**
      * @typedef {object} Circles6Options
      * @property {number} [radius=360]
      * @property {number} [sections=720]
@@ -130,21 +145,6 @@ export class JSDesigns {
         }, stepDelay);
 
         this.#interval = currentInterval;
-
-        return this;
-    }
-
-
-    /**
-     * Stops the current circles6 animation.
-     *
-     * @returns {this}
-     */
-    stopDrawing() {
-        if (this.#interval !== null) {
-            clearInterval(this.#interval);
-            this.#interval = null;
-        }
 
         return this;
     }

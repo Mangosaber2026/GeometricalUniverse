@@ -1,6 +1,12 @@
 {
     "compilerOptions": {
+        "types": ["node"],
+        "module": "ESNext",
+        "moduleResolution": "Bundler",
+        "target": "ESNext",
+
         "allowJs": true,
+        "checkJs": false,
         "noEmit": true,
 
         "paths": {
@@ -10,8 +16,21 @@
         }
     },
 
+    "exclude": [
+        "**/node_modules/**",
+        "**/dist/**",
+        "vite.config.js"
+    ],
+
     "include": [
-        "**/*.js",
-        "**/*.d.ts"
+        "JavaScript_UF/**/*.js",
+
+        "JSTurtle/**/*.js",
+
+        "projects/**/*.js",
+
+        "shared_scripts/**/*.js",
+
+        "utilities_js/**/*.js"
     ]
 }

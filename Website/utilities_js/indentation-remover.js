@@ -1,14 +1,20 @@
 // @ts-check
 
-function removeIndentation(string, amount) {
+
+/**
+ * @param {string} text
+ * @param {number} amount
+ * @returns {string}
+ */
+function removeIndentation(text, amount) {
     
-    return string 
+    return text 
         .split("\n")
         .map(line => line.replace(new RegExp(`^\\s{0,${amount}}`), ""))
         .join("\n")
 }
 
-result = removeIndentation(
+const result = removeIndentation(
     `
                                     <gd-heading-code level="4">
                                         shapes_radius_dict()

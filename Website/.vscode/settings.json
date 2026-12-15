@@ -1,4 +1,6 @@
 {
+    "js/ts.experimental.useTsgo": true,
+
     "editor.semanticHighlighting.enabled": true,
 
     "editor.semanticTokenColorCustomizations": {

@@ -10,6 +10,14 @@ import {
     isBooleanString,
     isElement,
     isParentNode,
+    validateBoolean,
+    validateInteger,
+    validateNonNegativeInteger,
+    validateNonNegativeNum,
+    validatePositiveNum,
+    validateString,
+    validateFiniteNum,
+    validatePositiveInteger,
 } from "./type-validators.js";
 
 import {
@@ -57,7 +65,8 @@ import {
 } from "./html_element_creators/index.js";
 
 import {
-    AttributeError
+    AttributeError,
+    ConstraintError,
 } from "./custom_errors/index.js";
 
 import {
@@ -86,6 +95,14 @@ export {
     isBooleanString,
     isElement,
     isParentNode,
+    validateBoolean,
+    validateInteger,
+    validateNonNegativeInteger,
+    validateNonNegativeNum,
+    validatePositiveNum,
+    validateString,
+    validateFiniteNum,
+    validatePositiveInteger,
 
     getStringAttr,
     getIntegerAttr,
@@ -125,6 +142,7 @@ export {
     createGULiCode,
 
     AttributeError,
+    ConstraintError,
 
     DEVELOPER_EMOTIONS,
 

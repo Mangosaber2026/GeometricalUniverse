@@ -1,0 +1,34 @@
+{
+    "name": "geometricaluniverse-launcher",
+    "displayName": "GeometricalUniverse Launcher",
+    "description": "A VS Code extension for accessing GeometricalUniverse.",
+    "version": "0.0.1",
+    "publisher": "mangosaber2026",
+
+    "engines": {
+        "vscode": "^1.100.0"
+    },
+
+    "main": "./extension.js",
+
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+
+    "contributes": {
+        "commands": [
+            {
+                "command": "geometricalUniverse.openWebsite",
+                "title": "GeometricalUniverse: Open Website"
+            }
+        ]
+    },
+
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/Mangosaber2026/GeometricalUniverse.git",
+        "directory": "VSCode_Extensions/GeometricalUniverse_Launcher"
+    },
+
+    "license": "SEE LICENSE IN LICENSE"
+}
