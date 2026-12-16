@@ -13,8 +13,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: github-pages
@@ -22,15 +20,15 @@ concurrency:
 
 jobs:
 
-  deploy:
+  build:
 
     if: github.ref == 'refs/heads/main'
 
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pages: read
 
     steps:
 
@@ -59,6 +57,25 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./Website/dist
+
+
+  deploy:
+
+    needs: build
+
+    if: github.ref == 'refs/heads/main'
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
 
       - name: Deploy website
         id: deployment
