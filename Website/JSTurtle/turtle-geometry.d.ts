@@ -53,7 +53,7 @@ export interface PolygonOptions {
  * 
  *      angle -> angle in degrees.
  */
-export class TurtleGeometry {
+export class TurtleGeometryEngine {
     
     /**
      * This function sets the internal x coordinate to the supplied one.
@@ -112,7 +112,7 @@ export class TurtleGeometry {
 
 
     /**
-     * This function is a wrapper function for {@linkcode TurtleGeometry.right}.
+     * This function is a wrapper function for {@linkcode TurtleGeometryEngine.right}.
      * 
      * @param givenAngle - The angle in degrees.
      */
@@ -128,7 +128,7 @@ export class TurtleGeometry {
 
 
     /**
-     * This function is a wrapper function for {@linkcode TurtleGeometry.left}.
+     * This function is a wrapper function for {@linkcode TurtleGeometryEngine.left}.
      * 
      * @param givenAngle - The angle in degrees.
      */
@@ -144,7 +144,7 @@ export class TurtleGeometry {
 
 
     /**
-     * This function is a wrapper function for {@linkcode TurtleGeometry.forward}.
+     * This function is a wrapper function for {@linkcode TurtleGeometryEngine.forward}.
      * 
      * @param distance - The distance in pixels.
      */
@@ -152,7 +152,7 @@ export class TurtleGeometry {
 
 
     /**
-     * This function changes the current turtle position by moving backward by the supplied distance using {@linkcode TurtleGeometry.forward | TurtleGeometry.forward(-distance)}.
+     * This function changes the current turtle position by moving backward by the supplied distance using {@linkcode TurtleGeometryEngine.forward | TurtleGeometry.forward(-distance)}.
      * 
      * @param distance - The distance in pixels.
      */
@@ -160,7 +160,7 @@ export class TurtleGeometry {
 
 
     /**
-     * This function is a wrapper function for {@linkcode TurtleGeometry.backward}.
+     * This function is a wrapper function for {@linkcode TurtleGeometryEngine.backward}.
      * 
      * @param distance - The distance in pixels.
      */

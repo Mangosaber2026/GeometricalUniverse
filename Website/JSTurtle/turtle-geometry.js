@@ -3,7 +3,7 @@
 import * as jsuf from "#jsuf";
 
 
-export class TurtleGeometry {
+export class TurtleGeometryEngine {
 
     #angle = 0.0;
     #xCoor = 0.0;

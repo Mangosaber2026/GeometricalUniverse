@@ -1,5 +1,5 @@
 import type { 
-    TurtleGeometry,
+    TurtleGeometryEngine,
     CircleOptions,
     RectangleOptions,
     SquareOptions,
@@ -35,9 +35,18 @@ export interface CanvasPolygonOptions
  * It uses an internal Cartesian plane which has a wrapper to make it compatible with the HTML Canvas' coordinate plane.
  * 
  * This class contains the base shape functions to draw on an HTML canvas by using coordinates generated
- * from {@linkcode TurtleGeometry | the geometrical engine} and then rendering them with the canvas "turtle".
+ * from {@linkcode TurtleGeometryEngine | the geometrical engine} and then rendering them with the canvas "turtle".
  */
 export class CanvasTurtle {
+
+    /**
+     * This function creates a 2D rendering context from the suppied canvas element.
+     * 
+     * @param canvasElement - The canvas element from which the context is to be retrieved from.
+     * @returns Validated 2D rendering context.
+     */
+    createContext2D(canvasElement: HTMLCanvasElement): CanvasRenderingContext2D;
+
 
     constructor(canvasElement: HTMLCanvasElement, penColor?: string);
 
@@ -125,6 +134,7 @@ export class CanvasTurtle {
      * 
      * @param coorX - The Cartesian x coordinate.
      * @param coorY - The Cartesian y coordinate.
+     * @returns - The parent class {@linkcode CanvasTurtle}
      */
     setPos(coorX: number, coorY: number): this;
 
@@ -133,8 +143,34 @@ export class CanvasTurtle {
      * This function sets the turtle's current pen color to the supplied one.
      * 
      * @param color - The turtle's pen color.
+     * @returns - The parent class {@linkcode CanvasTurtle}
      */
     setPenColor(color: string): this;
+
+
+    /**
+     * This function sets the turtle's pen state to either up or down.
+     * 
+     * @param choice - The choice between 'up' and 'down'.
+     * @returns - The parent class {@linkcode CanvasTurtle}
+     */
+    setPenState(choice: string): this;
+
+
+    /**
+     * This function is a wrapper function for {@linkcode CanvasTurtle.setPenState | setPenState()} and sets the turtle's pen state to 'up'.
+     * 
+     * @returns - The parent class {@linkcode CanvasTurtle}
+     */
+    penUp(): this;
+
+
+    /**
+     * This function is a wrapper function for {@linkcode CanvasTurtle.setPenState | setPenState()} and sets the turtle's pen state to 'down'.
+     * 
+     * @returns - The parent class {@linkcode CanvasTurtle}
+     */
+    penDown(): this;
 
 
     /**

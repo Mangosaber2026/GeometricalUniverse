@@ -65,11 +65,7 @@ export class JSDesigns {
             stepDelay = 25,
         } = options;
 
-        if (!jsuf.isNonNegativeNum(radius)) {
-            throw new TypeError(
-                "Supplied radius must be a non negative number!"
-            );
-        }
+        jsuf.validateNonNegativeNum(radius, "radius");
 
         if (!(jsuf.isInteger(sections) && sections >= 3)) {
             throw new RangeError(
@@ -77,23 +73,14 @@ export class JSDesigns {
             );
         }
 
-        if (!jsuf.isNonNegativeNum(stepDelay)) {
-            throw new TypeError(
-                "Supplied step delay must be a non negative number!"
-            );
-        }
+        jsuf.validateNonNegativeNum(stepDelay, "delay step");
 
 
+        // Stops any previous drawings
         this.stopDrawing();
 
 
-        const ctx = this.#canvas.getContext("2d");
-
-        if (!ctx) {
-            throw new TypeError(
-                "2D context could not be retrieved!"
-            );
-        }
+        const ctx = this.#tls.createContext2D(this.#canvas);
 
         ctx.clearRect(
             0,
@@ -157,21 +144,12 @@ export class JSDesigns {
      * @param {number} stepDelay 
      */
     duoSpiral(iterations, stepDelay = 25) {
-        if (!jsuf.isNonNegativeNum(stepDelay)) {
-            throw new TypeError(
-                "Supplied step delay must be a non negative number!"
-            );
-        }
+        jsuf.validatePositiveInteger(iterations, "iterations count");
+        jsuf.validateNonNegativeNum(stepDelay, "delay step");
 
         this.stopDrawing();
 
-        const ctx = this.#canvas.getContext("2d");
-
-        if (!ctx) {
-            throw new TypeError(
-                "2D context could not be retrieved!"
-            );
-        }
+        const ctx = this.#tls.createContext2D(this.#canvas);
 
         ctx.clearRect(
             0,
@@ -200,6 +178,99 @@ export class JSDesigns {
             distance++;
 
             if (distance > iterations) {
+                clearInterval(currentInterval);
+
+                if (this.#interval === currentInterval) {
+                    this.#interval = null;
+                }
+            }
+        }, stepDelay);
+
+        this.#interval = currentInterval;
+
+        return this;
+    }
+
+
+    /**
+     * 
+     * @param {{sideLength?: number, sections?: number, fill?: boolean, stepDelay?: number}} options 
+     */
+    starOfDavid(options = {}) {
+        const {
+            sideLength = 100,
+            sections = 100,
+            fill = false,
+            stepDelay = 10
+        } = options;
+
+        jsuf.validateFiniteNum(sideLength, "side length");
+        jsuf.validatePositiveInteger(sections, "sections value");
+        jsuf.validateBoolean(fill, "fill value");
+        jsuf.validateNonNegativeNum(stepDelay, "delay step");
+
+
+        // Stops any previous drawings
+        this.stopDrawing();
+
+        const turtleCount = 1;
+        const colors = ["green"];
+
+        // Length for each individual section.
+        const forwardLength = sideLength / sections;
+
+
+        // A list of one turtle.
+        const turtles = turtle.turtleFactory(
+            this.#canvas,
+            colors,
+            turtleCount
+        );
+
+
+        /**
+         * This function handles the intervals in the animated process of the shape.
+         * 
+         * @param {turtle.CanvasTurtle} tl 
+         */
+        function* drawStarOfDavid(tl) {
+
+            for (let iteration = 0; iteration < 6; iteration++) {
+                tl.setPenState("up");
+
+                for (let step = 0; step < sections; step++) {
+                    tl.forward(forwardLength);
+                    yield;
+                }
+
+                tl.setPenState("down").right(60);
+
+                for (let triangleSide = 0; triangleSide < 3; triangleSide++) {
+                    for (let step = 0; step < sections; step++) {
+                        tl.forward(forwardLength);
+                        yield;
+                    }
+
+                    tl.right(120);
+                }
+
+                tl.left(60).setPenState("up");
+
+                for (let step = 0; step < sections; step++) {
+                    tl.backward(forwardLength);
+                    yield;
+                }
+
+                tl.setPenState("down").left(60);
+            }
+        }
+
+        const steps = drawStarOfDavid(turtles[0]);
+
+        const currentInterval = setInterval(() => {
+            const { done } = steps.next();
+
+            if (done) {
                 clearInterval(currentInterval);
 
                 if (this.#interval === currentInterval) {

@@ -1,7 +1,7 @@
 // @ts-check
 
 import * as jsuf from "#jsuf";
-import { TurtleGeometry } from "./turtle-geometry.js";
+import { TurtleGeometryEngine } from "./turtle-geometry.js";
 
 /**
  * @typedef {() => void | Promise<void>} TurtleCommand
@@ -21,25 +21,37 @@ export class CanvasTurtle {
     #penColor = "black";
     #penDown = true;
 
-    #geometry = new TurtleGeometry();
+    #geometry = new TurtleGeometryEngine();
 
     /** @type {TurtleCommand[]} */
     #commandQueue = [];
 
     #processingQueue = false;
 
+
+    /**
+     * @param {HTMLCanvasElement} canvasElement
+     * @returns {CanvasRenderingContext2D}
+     */
+    createContext2D(canvasElement) {
+        const context = canvasElement.getContext("2d");
+
+        if (context === null) {
+            throw new Error(
+                "Could not obtain the 2D rendering context!"
+            );
+        }
+
+        return context;
+    }
+
+
     /**
      * @param {HTMLCanvasElement} canvasElement
      * @param {string} penColor
      */
     constructor(canvasElement, penColor = "black") {
-        const context = canvasElement.getContext("2d");
-
-        if (!context) {
-            throw new Error(
-                "Could not obtain the 2D rendering context!"
-            );
-        }
+        const context = this.createContext2D(canvasElement);
 
         jsuf.validateString(penColor, "penColor");
 
@@ -257,8 +269,22 @@ export class CanvasTurtle {
             );
         }
 
-        this.#penDown = text === "up";
+        return this.#enqueue(() => {
+            this.#penDown = text === "down";
+        });
     }
+
+
+    /**
+     * @returns {this}
+     */
+    penUp() { return this.setPenState("up") }
+
+
+    /**
+     * @returns {this}
+     */
+    penDown() { return this.setPenState("down") }
 
 
     /**

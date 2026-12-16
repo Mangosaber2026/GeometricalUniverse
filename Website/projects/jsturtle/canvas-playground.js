@@ -7,11 +7,31 @@ import * as visuals from "#visuals";
 /** @type {HTMLCanvasElement | null} */
 const canvas = document.querySelector("#canvas");
 
-if (!canvas) {
+if (canvas === null) {
     throw new Error("Canvas element not found.");
 }
 
 const designs = new visuals.JSDesigns(canvas);
+const JSTurtle = new turtle.CanvasTurtle(canvas);
+
+
+/**
+ * This function retrieves a button from the HTML page with a button ID.
+ * 
+ * @param {string} name
+ * @param {Document} HTMLDocument
+ */
+function getButton(name, HTMLDocument) {
+    const someButton = HTMLDocument.querySelector(`#${name}`);
+
+    if (!someButton) {
+        throw new TypeError(
+            `Button with the ID ${name} was not found!`
+        );
+    }
+
+    return someButton;
+}
 
 
 /**
@@ -35,19 +55,10 @@ function drawFilledRect(x, y, width, height, color) {
         );
     }
 
-    if (!jsuf.isString(color)) {
-        throw new TypeError(
-            "Supplied color must be a string!"
-        );
-    }
+    jsuf.validateString(color, "color");
 
-    const ctx = canvas?.getContext("2d");
-
-    if (!ctx) {
-        throw new Error(
-            "2D rendering canvas context could not be obtained!"
-        );
-    }
+    // @ts-ignore
+    const ctx = JSTurtle.createContext2D(canvas);
 
     ctx.fillStyle = color;
 
@@ -55,16 +66,10 @@ function drawFilledRect(x, y, width, height, color) {
 }
 
 
-const runCircles6 = document.querySelector("#run-circles6");
+// CIRCLES6 SECTION
+const runCircles6 = getButton("run-circles6", document);
 
-if (!runCircles6) {
-    throw new TypeError(
-        "Button to run circles6 was not found!"
-    );
-}
-
-
-function circles6Showcase() {
+runCircles6.addEventListener("click", () => {
     if (!canvas) {
         throw new TypeError(
             "Canvas could not be found!"
@@ -75,31 +80,27 @@ function circles6Showcase() {
         radius: 100,
         stepDelay: 10
     });
-}
-
-// Only execute when the button is pressed.
-runCircles6.addEventListener("click", circles6Showcase);
+});
 
 
-const runDuoSpiral = document.querySelector("#run-duo-spiral");
+// DUO SPIRAL SECTION
+const runDuoSpiral = getButton("run-duo-spiral", document);
 
-if (!runDuoSpiral) {
-    throw new TypeError(
-        "Button to run duo_spiral was not found!"
-    );
-}
-
-function duoSpiralShowcase() {
-    if (!canvas) {
-        throw new TypeError(
-            "Canvas could not be found!"
-        );
-    }
-
+runDuoSpiral.addEventListener("click", () => {
     designs.duoSpiral(
         500,
         10
     );
-}
+});
 
-runDuoSpiral.addEventListener("click", duoSpiralShowcase);
+
+// STAR OF DAVID SECTION
+const runStarOfDavid = getButton("run-star-of-david", document);
+
+runStarOfDavid.addEventListener("click", () => {
+    designs.starOfDavid({
+        sideLength: 150,
+        sections: 50,
+        stepDelay: 0
+    });
+});
