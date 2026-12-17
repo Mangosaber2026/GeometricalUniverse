@@ -1,0 +1,85 @@
+:root {
+    --summary-color: rgba(228, 121, 0, 0.897);
+    --text-color: rgba(240, 248, 255, 0.842);
+}
+
+body {
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(0, 185, 56, 0.808),
+            transparent 35%
+        ),
+        
+        radial-gradient(
+            circle at 85% 85%,
+            rgba(0, 204, 187, 0.822),
+            transparent 35%
+        ),
+
+        linear-gradient(
+            135deg,
+            rgb(0, 100, 223),
+            rgba(0, 94, 189, 0.827)
+        );
+}
+
+h1 {
+    color: rgb(216, 149, 24);
+    text-decoration: underline;
+}
+
+:is(#engines-id, #designs-options-id) > ul > li {
+    color: rgba(255, 38, 0, 0.87);
+}
+
+details > summary {
+    cursor: pointer;
+    font-size: 20px;
+    margin: 7.5px;
+    color: var(--summary-color);
+    font-weight: bold;
+}
+
+p {
+    font-family: Arial, Helvetica, sans-serif;
+    white-space: normal;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+button {
+    color: var(--text-color);
+    margin: 10px;
+    padding: 5px;
+    border-radius: 8px;
+
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(
+        200deg,
+        rgb(45, 115, 255),
+        rgb(0, 45, 180)
+    );
+    transition: 
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+button:hover {
+    cursor: pointer;
+
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+    transform: translateY(-2px);
+}
+
+button:active {
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+    transform: translateY(1px);
+}
+
+canvas {
+    border: 3px solid rgb(211, 0, 63);
+    display: block;
+    max-width: 100%;
+    height: auto;
+}

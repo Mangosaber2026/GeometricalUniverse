@@ -40,6 +40,15 @@ export class JSDesigns {
             this.#interval = null;
         }
 
+        const ctx = this.#tls.createContext2D(this.#canvas);
+
+        ctx.clearRect(
+            0,
+            0,
+            this.#canvas.width,
+            this.#canvas.height
+        );
+
         return this;
     }
 
@@ -78,16 +87,6 @@ export class JSDesigns {
 
         // Stops any previous drawings
         this.stopDrawing();
-
-
-        const ctx = this.#tls.createContext2D(this.#canvas);
-
-        ctx.clearRect(
-            0,
-            0,
-            this.#canvas.width,
-            this.#canvas.height
-        );
 
 
         const turtleCount = 6;
@@ -149,18 +148,10 @@ export class JSDesigns {
 
         this.stopDrawing();
 
-        const ctx = this.#tls.createContext2D(this.#canvas);
-
-        ctx.clearRect(
-            0,
-            0,
-            this.#canvas.width,
-            this.#canvas.height
-        );
 
         const turtleCount = 2;
 
-        const colors = ["blue", "green"];
+        const colors = ["red", "orange"];
 
         const tlsList = turtle.turtleFactory(
             this.#canvas,
@@ -214,7 +205,7 @@ export class JSDesigns {
         this.stopDrawing();
 
         const turtleCount = 1;
-        const colors = ["green"];
+        const colors = ["cyan"];
 
         // Length for each individual section.
         const forwardLength = sideLength / sections;

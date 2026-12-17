@@ -25,6 +25,7 @@ export const GU_ATTRS = Object.freeze({
     DETAILS_ID: "details-id",
     DETAILS_CLASS: "details-class",
     SUMMARY: "summary",
+    APPEND_CHILD_TO_LIST_ITEM: "append-child-to-list-item",
 
     // GUFigCaption
     CAPTION: "caption",

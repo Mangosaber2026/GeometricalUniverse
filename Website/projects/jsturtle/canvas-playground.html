@@ -6,34 +6,88 @@
     <title>Canvas Exploration</title>
 
     <script type="module" src="./canvas-playground.js"></script>
-    <style>
-
-        canvas {
-            border: 1px solid black;
-            display: block;
-            max-width: 100%;
-            height: auto;
-        }
-
-    </style>
+    <script type="module" src="../../shared_scripts/gd-elements.js"></script>
+    <link rel="stylesheet" href="canvas_playground.css">
+    <link rel="stylesheet" href="../../shared_styles/footer.css">
 </head>
 <body>
 
-    <h1>
-        Canvas Exploration
-    </h1>
+    <gu-header
+        header-id="main-page-id"
+        heading-level=1
+        header-title="Geometrical Designs showcase"
+    >
+        <p data-section="content">
+            This website contains (will contain) all the showcases from all the geometrical drawing functions which have been implemented with Python originally, and then translated to JavaScript.
+        </p>
 
-    <button id="run-circles6" type="button">
-        Run circles6
-    </button>
+        <p data-section="content">
+            To do this, 2 engines were established: TurtleGeometryEngine and CanvasTurtle.
+        </p>
 
-    <button id="run-duo-spiral" type="button">
-        Run duo_spiral
-    </button>
+        <gu-details-summary
+            details-id="engines-id"
+            summary="See engines"
+        >
+            <ul>
 
-    <button id="run-star-of-david" type="button">
-        Run star of David
-    </button>
+                <gu-details-summary
+                    list-item-enabled=true
+                    summary="TurtleGeometryEngine"
+                >
+                    <gu-api-entry
+                        list-item-enabled=false
+                        article-class="engines-class"
+                        description="This class is the mathematical engine of the turtle. It contains an internal Cartesian plane with which it keeps track of the turtle's position and angle. There are also generators for the base shapes: rectangle, square, any regular polygon."
+                        access="new TurtleGeometryEngine()"
+                    ></gu-api-entry>
+                </gu-details-summary>
+
+                <gu-details-summary
+                    list-item-enabled=true
+                    summary="CanvasTurtle"
+                >
+                    <gu-api-entry
+                        list-item-enabled=false
+                        article-class="engines-class"
+                        description="This class is the rendering engine of the turtle. It contains wrapper functions for the mathematical implementations of the functions in TurtleGeometryEngine to extract the coordinates of the turtle and render them. There is also an internal queue for asynchronous functions since all of the composed drawings and designs are asynchronous."
+                        access="new CanvasTurtle(some HTMLcanvas)"
+                    ></gu-api-entry>
+                </gu-details-summary>
+            </ul>
+        </gu-details-summary>
+    </gu-header>
+
+    <gu-details-summary
+        details-id="designs-options-id"
+        summary="Showcase Options"
+    >
+        <ul>
+
+            <gu-details-summary
+                list-item-enabled=true
+                summary="Composed Designs"
+            >
+                <button id="run-circles6" type="button">
+                    Run circles6
+                </button>
+
+                <button id="run-duo-spiral" type="button">
+                    Run duo_spiral
+                </button>
+            </gu-details-summary>
+
+            <gu-details-summary
+                list-item-enabled=true
+                summary="Base Shapes"
+            >
+                <button id="run-star-of-david" type="button">
+                    Run star of David
+                </button>
+            </gu-details-summary>
+
+        </ul>
+    </gu-details-summary>
 
     <canvas
         id="canvas"
@@ -42,6 +96,28 @@
     >
         Your browser does not support a canvas!!!
     </canvas>
+
+    <footer id="website-footer">
+
+        <p>
+            Repository: 
+            <a href="https://github.com/Mangosaber2026/GeometricalUniverse">
+                GeometricalUniverse
+            </a>
+        </p>
+
+        <p>
+            Developer: 
+            <a href="https://github.com/Mangosaber2026">
+                Mangosaber2026
+            </a>
+        </p>
+
+        <p>
+            Status: Under active development and experimentation!
+        </p>
+
+    </footer>
     
 </body>
 </html>
