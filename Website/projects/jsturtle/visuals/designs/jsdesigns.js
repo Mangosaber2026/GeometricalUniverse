@@ -30,7 +30,7 @@ export class JSDesigns {
 
 
     /**
-     * Stops the current circles6 animation.
+     * Stops the current drawing animation.
      *
      * @returns {this}
      */
@@ -184,16 +184,23 @@ export class JSDesigns {
 
 
     /**
-     * 
-     * @param {{sideLength?: number, sections?: number, fill?: boolean, stepDelay?: number}} options 
+     * @typedef {object} DesignsParams
+     * @property {number} [sideLength=100]
+     * @property {number} [sections=100]
+     * @property {boolean} [fill=false]
+     * @property {number} [stepDelay=10]
      */
-    starOfDavid(options = {}) {
-        const {
+
+
+    /**
+     * @param {DesignsParams} options 
+     */
+    starOfDavid({
             sideLength = 100,
             sections = 100,
             fill = false,
             stepDelay = 10
-        } = options;
+        }= {}) {
 
         jsuf.validateFiniteNum(sideLength, "side length");
         jsuf.validatePositiveInteger(sections, "sections value");
@@ -272,6 +279,82 @@ export class JSDesigns {
 
         this.#interval = currentInterval;
 
+        return this;
+    }
+
+
+    /**
+     * @param {DesignsParams} options 
+     */
+    hexaflowerTri({
+            sideLength = 100,
+            sections = 100,
+            fill = false,
+            stepDelay = 10
+        } = {}) {
+
+        jsuf.validatePositiveNum(sideLength, "side length");
+        jsuf.validatePositiveInteger(sections, "sections");
+        jsuf.validateBoolean(fill, "fill option");
+        jsuf.validateNonNegativeNum(stepDelay, "delay step");
+
+        // Stops any previous drawings.
+        this.stopDrawing();
+
+
+        const diagonal = (sideLength * jsuf.sine(120)) / jsuf.sine(30);
+
+        const turtleCount = 1;
+        const colors = ["purple"];
+
+        const turtles = turtle.turtleFactory(
+            this.#canvas,
+            colors,
+            turtleCount
+        );
+
+        const tl = turtles[0];
+
+        let iterations = 0;
+
+        const drawPair = () => {
+            tl.triangle({
+                sideA: diagonal,
+                sideB: sideLength,
+                sideC: sideLength,
+                clockwise: false,
+                sections,
+                time: stepDelay,
+                fill
+            });
+
+            tl.left(30);
+
+            tl.triangle({
+                sideA: sideLength,
+                sideB: sideLength,
+                sideC: diagonal,
+                clockwise: false,
+                sections,
+                time: stepDelay,
+                fill
+            });
+
+            tl.left(30);
+
+            tl.afterQueue(() => {
+                iterations++;
+
+                if (iterations < 6) {
+                    this.#interval = setTimeout(drawPair, stepDelay);
+                } else {
+                    this.#interval = null;
+                }
+            });
+        };
+
+        drawPair();
+        
         return this;
     }
 }

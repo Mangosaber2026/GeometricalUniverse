@@ -16,13 +16,12 @@
         header-id="main-page-id"
         heading-level=1
         header-title="Geometrical Designs showcase"
+        content="This website contains (will contain) all the showcases from all the geometrical drawing functions which have been implemented with Python originally, and then translated to JavaScript."
     >
-        <p data-section="content">
-            This website contains (will contain) all the showcases from all the geometrical drawing functions which have been implemented with Python originally, and then translated to JavaScript.
-        </p>
 
-        <p data-section="content">
-            To do this, 2 engines were established: TurtleGeometryEngine and CanvasTurtle.
+        <p data-section="content" id="engines-names">
+            To do this, 2 engines were established: 
+            <code>TurtleGeometryEngine</code> and <code>CanvasTurtle</code>.
         </p>
 
         <gu-details-summary
@@ -75,6 +74,10 @@
                 <button id="run-duo-spiral" type="button">
                     Run duo_spiral
                 </button>
+
+                <button id="run-hexaflower-tri" type="button">
+                    Run hexaflower_tri
+                </button>
             </gu-details-summary>
 
             <gu-details-summary
@@ -91,7 +94,7 @@
 
     <canvas
         id="canvas"
-        width="900"
+        width="1000"
         height="800"
     >
         Your browser does not support a canvas!!!

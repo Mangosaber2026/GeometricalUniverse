@@ -1,5 +1,7 @@
 import {
     radians,
+    degrees,
+    arcTrigMaxMin,
     cosine,
     sine,
 } from "./trigonometry.js";
@@ -7,6 +9,8 @@ import {
 
 export {
     radians,
+    degrees,
+    arcTrigMaxMin,
     cosine,
     sine,
 }

@@ -1,14 +1,35 @@
+// @ts-check
+
+import { validateFiniteNum } from "../type-validators";
+
+
 /**
  * @param {number} degrees 
  */
 export function radians(degrees) {
-    if (!Number.isFinite(degrees)) {
-        throw new TypeError(
-            "Supplied degrees parameter must be in a number!"
-        );
-    }    
+    validateFiniteNum(degrees, "degrees value"); 
 
     return degrees * (Math.PI / 180);
+}
+
+
+/**
+ * @param {number} radians 
+ */
+export function degrees(radians) {
+    validateFiniteNum(radians, "radians value");
+
+    return radians * (180 / Math.PI);
+}
+
+
+/**
+ * @param {number} value
+ */
+export function arcTrigMaxMin(value) {
+    validateFiniteNum(value, "value");
+
+    return Math.max(-1, Math.min(1, value));
 }
 
 
@@ -16,11 +37,7 @@ export function radians(degrees) {
  * @param {number} degrees 
  */
 export function cosine(degrees) {
-    if (!Number.isFinite(degrees)) {
-        throw new TypeError(
-            "Supplied degrees parameter must be in a number!"
-        );
-    }   
+    validateFiniteNum(degrees, "degrees value");
 
     return Math.cos(radians(degrees));
 }
@@ -30,11 +47,7 @@ export function cosine(degrees) {
  * @param {number} degrees 
  */
 export function sine(degrees) {
-    if (!Number.isFinite(degrees)) {
-        throw new TypeError(
-            "Supplied degrees parameter must be in a number!"
-        );
-    }
+    validateFiniteNum(degrees, "degrees value");
 
     return Math.sin(radians(degrees));
 }

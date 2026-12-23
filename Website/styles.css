@@ -1,9 +1,26 @@
+h1 {
+    color: rgb(27, 161, 0);
+    text-decoration: underline;
+}
+
 p {
     font-family: Arial, Helvetica, sans-serif;
 }
 
 html {
     scroll-behavior: smooth;
+}
+
+body {
+    margin-left: 50px;
+    margin-right: 50px;
+
+    background: 
+        linear-gradient(
+            100deg,
+            rgb(238, 176, 5),
+            rgba(206, 53, 6, 0.856)
+        );
 }
 
 details > summary:hover {
@@ -16,9 +33,10 @@ nav[aria-label="Project categories"] {
 }
 
 nav[aria-label="Project categories"] button {
-    background-color: aqua;
+    background-color: rgb(0, 125, 209);
     border-color: aqua;
     border-radius: 10px;
+    color: rgb(192, 206, 218);
 
     font-size: 15px;
     padding: 4px 5px;
@@ -58,17 +76,29 @@ nav[aria-label="Project categories"] button:active {
 }
 
 .python-heading .language-name {
-    color: blue;
+    color: rgb(0, 110, 255);
     text-decoration: underline blue;
+    -webkit-text-stroke: 1.3px black;
+    paint-order: stroke fill;
 }
 
 .python-heading .section-label {
-    color: #fcec0f;
-    text-decoration: underline #fcec0f;
+    color: rgb(218, 203, 6);
+    text-decoration: underline rgb(218, 203, 6);
+    -webkit-text-stroke: 1.3px black;
+    paint-order: stroke fill;
 }
 
 .typescript-heading {
-    color: rgb(0, 179, 185);
+    color: rgb(0, 140, 255);
+    -webkit-text-stroke: 1.3px black;
+    paint-order: stroke fill;
+}
+
+.typescript-heading span {
+    position: relative;
+    text-decoration: underline rgb(0, 102, 185);
+    display: inline-block;
 }
 
 .typescript-heading .language-logo {
@@ -77,8 +107,8 @@ nav[aria-label="Project categories"] button:active {
 }
 
 .kotlin-heading .language-name {
-    color: orange;
-    text-decoration: underline orange;
+    color: rgb(255, 81, 0);
+    text-decoration: underline rgb(255, 81, 0);
 }
 
 .kotlin-heading .section-label {

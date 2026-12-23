@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <canvas id="c"></canvas>
+    <style>canvas { border: 1px solid}</style>
+    <script>
+        let x = 50, y = 50, dx = 2, dy = 2;
+        const c = document.querySelector("#c");
+        const g = c.getContext("2d");
+        function draw() {
+            g.clearRect(0, 0, 300, 150);
+            g.beginPath();
+            g.arc(x, y, 20, 0, 7);
+            g.fill();
+            x += dx;
+            y += dy;
+            if (x < 20 || x > 280) { dx = -dx }
+            if (y < 20 || y > 130) { dy = -dy }
+            requestAnimationFrame(draw);
+        }
+        draw()
+    </script>
+</body>
+</html>

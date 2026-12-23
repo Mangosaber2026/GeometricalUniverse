@@ -3,8 +3,8 @@ import {
 } from "./canvas-turtle.js";
 
 import {
-    TurtleGeometryEngine,
-} from "./turtle-geometry.js";
+    TurtleEngine,
+} from "./turtle-engine.js";
 
 import {
     turtleFactory,
@@ -14,7 +14,7 @@ import {
 export {
     CanvasTurtle,
 
-    TurtleGeometryEngine as TurtleGeometry,
+    TurtleEngine as TurtleGeometry,
 
     turtleFactory,
 }

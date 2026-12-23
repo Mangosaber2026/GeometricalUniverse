@@ -1,7 +1,260 @@
 // @ts-check
 
 import * as jsuf from "#jsuf";
-import { TurtleGeometryEngine } from "./turtle-geometry.js";
+import { TurtleEngine } from "./turtle-engine.js";
+
+
+/**
+ * Handles the individual rendering operations of a turtle.
+ *
+ * Each instance maintains its own coordinates, orientation,
+ * pen state, colour and optional filling path.
+ */
+class TurtleRenderer {
+
+    /** @type {CanvasRenderingContext2D} */
+    #context;
+
+    #originX;
+    #originY;
+
+    #startX;
+    #startY;
+
+    #penColor;
+
+    /** @type {AdvancedTurtleReturn} */
+    #state;
+
+    /** @type {Path2D | null} */
+    #fillPath = null;
+
+    #hasPositions = false;
+
+
+    /**
+     * Creates an independent turtle renderer.
+     *
+     * @param {CanvasRenderingContext2D} context
+     * @param {number} originX
+     * @param {number} originY
+     * @param {AdvancedTurtleReturn} initialState
+     * @param {string} penColor
+     * @param {boolean} fill
+     */
+    constructor(
+        context,
+        originX,
+        originY,
+        initialState,
+        penColor,
+        fill
+    ) {
+
+        this.#context = context;
+
+        this.#originX = originX;
+        this.#originY = originY;
+
+        this.#startX = initialState.x;
+        this.#startY = initialState.y;
+
+        this.#penColor = penColor;
+
+        this.#state = { ...initialState };
+
+
+        // Initialize an independent filling path.
+        if (fill) {
+
+            this.#fillPath = new Path2D();
+
+            this.#fillPath.moveTo(
+                this.#originX + this.#startX,
+                this.#originY - this.#startY
+            );
+        }
+    }
+
+
+    /**
+     * Retrieves the current state of this renderer.
+     *
+     * @returns {AdvancedTurtleReturn}
+     */
+    getState() {
+        return { ...this.#state };
+    }
+
+
+    /**
+     * Draws a movement to the supplied turtle state.
+     *
+     * The previous pen state determines whether the movement
+     * produces a visible line.
+     *
+     * @param {AdvancedTurtleReturn} nextState
+     * @returns {this}
+     */
+    drawTo(nextState) {
+
+        const previousState = this.#state;
+
+        const previousX = this.#originX + previousState.x;
+        const previousY = this.#originY - previousState.y;
+
+        const nextX = this.#originX + nextState.x;
+        const nextY = this.#originY - nextState.y;
+
+
+        // Register the movement in the filling path.
+        if (this.#fillPath) {
+
+            if (previousState.penDown) {
+                this.#fillPath.lineTo(nextX, nextY);
+            } else {
+                this.#fillPath.moveTo(nextX, nextY);
+            }
+        }
+
+
+        // Draw the movement on the shared Canvas.
+        this.#context.beginPath();
+
+        this.#context.moveTo(previousX, previousY);
+
+        if (previousState.penDown) {
+            this.#context.lineTo(nextX, nextY);
+        } else {
+            this.#context.moveTo(nextX, nextY);
+        }
+
+        this.#context.strokeStyle = this.#penColor;
+
+        this.#context.stroke();
+
+
+        // Store the new turtle state.
+        this.#state = { ...nextState };
+
+        this.#hasPositions = true;
+
+        return this;
+    }
+
+
+    /**
+     * Completes and fills this turtle's individual path.
+     *
+     * @returns {this}
+     */
+    finishFill() {
+
+        if (!this.#fillPath || !this.#hasPositions) {
+            return this;
+        }
+
+
+        // Close and fill the path.
+        this.#fillPath.closePath();
+
+        this.#context.fillStyle = this.#penColor;
+
+        this.#context.fill(this.#fillPath);
+
+
+        // Draw the visible closing line without changing
+        // the turtle's final position.
+        const currentX = this.#originX + this.#state.x;
+        const currentY = this.#originY - this.#state.y;
+
+        this.#context.beginPath();
+
+        this.#context.moveTo(currentX, currentY);
+
+        if (this.#state.penDown) {
+
+            this.#context.lineTo(
+                this.#originX + this.#startX,
+                this.#originY - this.#startY
+            );
+
+        } else {
+
+            this.#context.moveTo(
+                this.#originX + this.#startX,
+                this.#originY - this.#startY
+            );
+        }
+
+        this.#context.strokeStyle = this.#penColor;
+
+        this.#context.stroke();
+
+        return this;
+    }
+}
+
+
+/**
+ * Creates independent turtle renderers.
+ *
+ * @param {CanvasRenderingContext2D} context
+ * @param {string[]} colors
+ * @param {number} turtleCount
+ * @param {number} originX
+ * @param {number} originY
+ * @param {AdvancedTurtleReturn} initialState
+ * @param {boolean} fill
+ * @returns {TurtleRenderer[]}
+ */
+function turtleFactory(
+    context,
+    colors,
+    turtleCount,
+    originX,
+    originY,
+    initialState,
+    fill
+) {
+
+    return Array.from(
+        { length: turtleCount },
+
+        (_, turtleNum) => {
+
+            const penColor = colors[
+                turtleNum % colors.length
+            ];
+
+            return new TurtleRenderer(
+                context,
+                originX,
+                originY,
+                initialState,
+                penColor,
+                fill
+            );
+        }
+    );
+}
+
+
+/** 
+ * @import { 
+ * CanvasCircleOptions,
+ * CanvasRectangleOptions,
+ * CanvasSquareOptions,
+ * CanvasPolygonOptions,
+ * CanvasTriangleOptions,
+ * } from "./canvas-turtle.js";
+ */
+
+/**
+ * @import {
+ * AdvancedTurtleReturn,
+ * } from "./turtle-engine.js";
+ */
 
 /**
  * @typedef {() => void | Promise<void>} TurtleCommand
@@ -21,7 +274,7 @@ export class CanvasTurtle {
     #penColor = "black";
     #penDown = true;
 
-    #geometry = new TurtleGeometryEngine();
+    #geometry = new TurtleEngine();
 
     /** @type {TurtleCommand[]} */
     #commandQueue = [];
@@ -107,6 +360,17 @@ export class CanvasTurtle {
         }
 
         this.#processingQueue = false;
+    }
+
+
+    /**
+     * Executes a callback after all previously queued operations finish.
+     *
+     * @param {TurtleCommand} callback
+     * @returns {this}
+     */
+    afterQueue(callback) {
+        return this.#enqueue(callback);
     }
 
 
@@ -491,7 +755,7 @@ export class CanvasTurtle {
     /**
      * Draws coordinates supplied by a geometry generator.
      *
-     * @param {Generator<{ x: number, y: number, angle: number }, void, unknown>} generator
+     * @param {Generator<{ x: number, y: number, angle: number }, TurtleEngine, unknown>} generator
      * @param {number} time
      * @param {number} totalPositions
      * @param {boolean} [fill=false]
@@ -660,12 +924,329 @@ export class CanvasTurtle {
     }
 
 
-    /** @import { 
-     * CanvasCircleOptions,
-     * CanvasRectangleOptions,
-     * CanvasSquareOptions,
-     * CanvasPolygonOptions,
-     * } from "./canvas-turtle.js"; */
+    /**
+     * Draws coordinates supplied by a geometry generator.
+     *
+     * @template TFrame
+     * @template TReturn
+     *
+     * @param {Generator<TFrame, TReturn, unknown>} generator
+     * @param {(frame: TFrame) => AdvancedTurtleReturn[]} getTurtleStates
+     * @param {number} time
+     * @param {number} totalFrames
+     * @param {boolean} [fill=false]
+     * @param {string | string[]} [colors]
+     *
+     * @returns {this}
+     */
+    #renderGenerator(
+        generator,
+        getTurtleStates,
+        time,
+        totalFrames,
+        fill = false,
+        colors
+    ) {
+
+        jsuf.validateBoolean(fill, "fill");
+
+
+        // Normalize and validate the supplied colours.
+        /** @type {string[] | undefined} */
+        let colorPalette;
+
+        if (colors !== undefined) {
+
+            colorPalette = Array.isArray(colors)
+                ? colors
+                : [colors];
+
+            if (colorPalette.length === 0) {
+                throw new RangeError(
+                    "At least one pen color must be supplied!"
+                );
+            }
+
+            colorPalette.forEach((color, index) => {
+                jsuf.validateString(color, `colors[${index}]`);
+            });
+        }
+
+
+        return this.#enqueue(() => {
+
+            // The renderers are created lazily after receiving
+            // the first frame from the mathematical generator.
+
+            /** @type {TurtleRenderer[] | null} */
+            let renderers = null;
+
+            /** @type {number | null} */
+            let turtleCount = null;
+
+
+            /**
+             * Synchronizes CanvasTurtle's own state with the
+             * primary renderer.
+             */
+            const synchronizePrimaryState = () => {
+
+                if (!renderers || renderers.length === 0) {
+                    return;
+                }
+
+                const primary = renderers[0].getState();
+
+                this.#xCoor = primary.x;
+                this.#yCoor = primary.y;
+                this.#angle = primary.angle;
+                this.#penDown = primary.penDown;
+            };
+
+
+            /**
+             * Receives one frame and distributes its states
+             * to their corresponding rendering instances.
+             *
+             * @param {TFrame} frame
+             */
+            const drawFrame = (frame) => {
+
+                const states = getTurtleStates(frame);
+
+
+                if (states.length === 0) {
+                    throw new RangeError(
+                        "A generated frame must contain at least one turtle state!"
+                    );
+                }
+
+
+                // Create the rendering instances only once.
+                if (renderers === null) {
+
+                    turtleCount = states.length;
+
+
+                    // Determine which colours to use.
+                    const selectedColors = colorPalette
+                        ?? this.generateColors(turtleCount);
+
+
+                    // Capture the initial CanvasTurtle state.
+                    const initialState = {
+                        x: this.#xCoor,
+                        y: this.#yCoor,
+                        angle: this.#angle,
+                        penDown: this.#penDown
+                    };
+
+
+                    // Create one renderer for every mathematical turtle.
+                    renderers = turtleFactory(
+                        this.#context,
+                        selectedColors,
+                        turtleCount,
+                        this.#originX,
+                        this.#originY,
+                        initialState,
+                        fill
+                    );
+                }
+
+
+                // Every subsequent frame must contain the same
+                // number of turtle states.
+                if (states.length !== turtleCount) {
+                    throw new RangeError(
+                        "The number of turtle states changed between generated frames!"
+                    );
+                }
+
+
+                // Distribute each mathematical state to its renderer.
+                for (
+                    let turtleNum = 0;
+                    turtleNum < turtleCount;
+                    turtleNum++
+                ) {
+
+                    renderers[turtleNum].drawTo(
+                        states[turtleNum]
+                    );
+                }
+
+
+                // Keep CanvasTurtle synchronized with turtle 1.
+                synchronizePrimaryState();
+            };
+
+
+            /**
+             * Completes all individual rendering operations.
+             */
+            const finishRendering = () => {
+
+                if (!renderers) {
+                    return;
+                }
+
+                if (fill) {
+
+                    for (const renderer of renderers) {
+                        renderer.finishFill();
+                    }
+                }
+
+                synchronizePrimaryState();
+            };
+
+
+            // -------------------------------------------------
+            // SYNCHRONOUS EXECUTION
+            // -------------------------------------------------
+
+            if (time === 0) {
+
+                let iterations = 0;
+
+                for (const frame of generator) {
+
+                    if (iterations >= totalFrames) {
+                        throw new RangeError(
+                            "Generator yielded more frames than expected!"
+                        );
+                    }
+
+                    drawFrame(frame);
+
+                    iterations++;
+                }
+
+
+                if (iterations !== totalFrames) {
+                    throw new RangeError(
+                        "Generator yielded an unexpected number of frames!"
+                    );
+                }
+
+
+                finishRendering();
+
+                return;
+            }
+
+
+            // -------------------------------------------------
+            // EMPTY GENERATOR
+            // -------------------------------------------------
+
+            if (totalFrames === 0) {
+
+                const result = generator.next();
+
+                if (!result.done) {
+                    throw new RangeError(
+                        "Generator yielded more frames than expected!"
+                    );
+                }
+
+                return;
+            }
+
+
+            // -------------------------------------------------
+            // ANIMATED EXECUTION
+            // -------------------------------------------------
+
+            const interval = time / totalFrames;
+
+
+            return new Promise((resolve, reject) => {
+
+                let iterations = 0;
+
+                const timer = setInterval(() => {
+
+                    try {
+
+                        const result = generator.next();
+
+
+                        if (result.done) {
+
+                            clearInterval(timer);
+
+                            if (iterations !== totalFrames) {
+                                reject(new RangeError(
+                                    "Generator yielded an unexpected number of frames!"
+                                ));
+
+                                return;
+                            }
+
+                            finishRendering();
+
+                            resolve();
+
+                            return;
+                        }
+
+
+                        // Prevent excess frames.
+                        if (iterations >= totalFrames) {
+
+                            clearInterval(timer);
+
+                            reject(new RangeError(
+                                "Generator yielded more frames than expected!"
+                            ));
+
+                            return;
+                        }
+
+
+                        // Distribute the current frame to the renderers.
+                        drawFrame(result.value);
+
+                        iterations++;
+
+
+                        // Check whether the generator has completed.
+                        if (iterations === totalFrames) {
+
+                            const finalResult = generator.next();
+
+                            if (!finalResult.done) {
+
+                                clearInterval(timer);
+
+                                reject(new RangeError(
+                                    "Generator yielded more frames than expected!"
+                                ));
+
+                                return;
+                            }
+
+
+                            clearInterval(timer);
+
+                            finishRendering();
+
+                            resolve();
+                        }
+
+                    } catch (error) {
+
+                        clearInterval(timer);
+
+                        reject(error);
+                    }
+
+                }, interval);
+            });
+        });
+    }
 
 
     /**
@@ -806,6 +1387,7 @@ export class CanvasTurtle {
         jsuf.validateNonNegativeNum(time, "delay time");
         jsuf.validateBoolean(fill, "fill option");
 
+
         return this.#drawGenerator(
             this.#geometry.polygon({
                 sideNum,
@@ -816,6 +1398,103 @@ export class CanvasTurtle {
             time,
             sections * sideNum,
             fill
+        );
+    }
+
+
+    /**
+     * Draws an arbitrary triangle.
+     * 
+     * @param {CanvasTriangleOptions} options 
+     */
+    triangle(options = {}) {
+        const {
+            sideA = 100,
+            sideB = 100,
+            sideC = 100,
+            sections = 100,
+            clockwise = true,
+            time = 0,
+            fill = false
+        } = options;
+
+        jsuf.validatePositiveNum(sideA, "side A length");
+        jsuf.validatePositiveNum(sideB, "side B length");
+        jsuf.validatePositiveNum(sideC, "side C length");
+        jsuf.validatePositiveInteger(sections, "sections");
+        jsuf.validateBoolean(clockwise, "clockwise value");
+        jsuf.validatePositiveNum(time, "time");
+        jsuf.validateBoolean(fill, "fill option");
+
+
+        return this.#drawGenerator(
+            this.#geometry.triangle({
+                sideA,
+                sideB,
+                sideC,
+                sections,
+                clockwise
+            }),
+            time,
+            sections * 3,
+            fill
+        );
+    }
+
+
+    /**
+     * Draws six circles simultaneously.
+     *
+     * @param {{
+     *     radius?: number,
+     *     sections?: number,
+     *     time?: number,
+     *     fill?: boolean,
+     *     colors?: string | string[]
+     * }} [options={}]
+     *
+     * @returns {this}
+     */
+    circles6({
+        radius = 100,
+        sections = 100,
+        time = 10,
+        fill = false,
+        colors
+    } = {}) {
+
+        jsuf.validatePositiveNum(radius, "radius");
+
+        if (!(jsuf.isInteger(sections) && sections >= 3)) {
+            throw new jsuf.ConstraintError(
+                "Sections must be an integer greater than or equal to 3!"
+            );
+        }
+
+        jsuf.validateNonNegativeNum(time, "time");
+        jsuf.validateBoolean(fill, "fill");
+
+
+        return this.#renderGenerator(
+
+            this.#geometry.circles6({
+                radius,
+                sections
+            }),
+
+            frame => [
+                frame.turtle1,
+                frame.turtle2,
+                frame.turtle3,
+                frame.turtle4,
+                frame.turtle5,
+                frame.turtle6
+            ],
+
+            time,
+            sections,
+            fill,
+            colors
         );
     }
 }

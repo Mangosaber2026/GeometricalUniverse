@@ -76,9 +76,11 @@ runCircles6.addEventListener("click", () => {
         );
     }
 
-    designs.circles6({
-        radius: 100,
-        stepDelay: 10
+    JSTurtle.circles6({
+        radius: 120,
+        sections: 120,
+        time: 5000,
+        fill: false
     });
 });
 
@@ -102,5 +104,17 @@ runStarOfDavid.addEventListener("click", () => {
         sideLength: 150,
         sections: 50,
         stepDelay: 0
+    });
+});
+
+
+// HEXAFLOWER TRI SECTION
+const runHexaflowerTri = getButton("run-hexaflower-tri", document);
+
+runHexaflowerTri.addEventListener("click", () => {
+    designs.hexaflowerTri({
+        sideLength: 150,
+        sections: 1,
+        stepDelay: 1
     });
 });

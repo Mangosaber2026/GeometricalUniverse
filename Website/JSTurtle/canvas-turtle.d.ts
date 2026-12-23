@@ -1,10 +1,12 @@
 import type { 
-    TurtleGeometryEngine,
+    TurtleEngine,
     CircleOptions,
     RectangleOptions,
     SquareOptions,
     PolygonOptions,
-} from "./turtle-geometry.js";
+    TriangleOptions,
+    Circles6Options
+} from "./turtle-engine.js";
 
 
 export interface RenderingOptions {
@@ -29,13 +31,24 @@ export interface CanvasPolygonOptions
     extends PolygonOptions, RenderingOptions {}
 
 
+export interface CanvasTriangleOptions
+    extends TriangleOptions, RenderingOptions {}
+
+
+export interface CanvasCircles6Options
+    extends Circles6Options, RenderingOptions {}
+
+
+export type TurtleCommand = () => void | Promise<void>;
+
+
 /**
  * This class is the foundational turtle, especially designed for JavaScript compatibility.
  * 
  * It uses an internal Cartesian plane which has a wrapper to make it compatible with the HTML Canvas' coordinate plane.
  * 
  * This class contains the base shape functions to draw on an HTML canvas by using coordinates generated
- * from {@linkcode TurtleGeometryEngine | the geometrical engine} and then rendering them with the canvas "turtle".
+ * from {@linkcode TurtleEngine | the geometrical engine} and then rendering them with the canvas "turtle".
  */
 export class CanvasTurtle {
 
@@ -49,6 +62,16 @@ export class CanvasTurtle {
 
 
     constructor(canvasElement: HTMLCanvasElement, penColor?: string);
+
+
+    /**
+     * This function registers the supplied callback function to the queue once all previous 
+     * operations have been successfully executed.
+     * 
+     * @param callback - The callback function.
+     * @returns The parent class {@linkcode CanvasTurtle}
+     */
+    afterQueue(callback: TurtleCommand): this;
 
 
     /**
@@ -257,4 +280,22 @@ export class CanvasTurtle {
      * @returns The parent class {@linkcode CanvasTurtle}
      */
     polygon(options: CanvasPolygonOptions): this;
+
+
+    /**
+     * This function draws an animated triangle with the supplied configurations.
+     * 
+     * @param options - The configuration options.
+     * @returns The parent class {@linkcode CanvasTurtle}
+     */
+    triangle(options: CanvasTriangleOptions): this;
+
+
+    /**
+     * This function draws an animated circles6 with the supplied configurations.
+     * 
+     * @param options - The configuration options.
+     * @returns The parent class {@linkcode CanvasTurtle}
+     */
+    circles6(options: CanvasCircles6Options): this;
 }

@@ -18,7 +18,7 @@ t.penup()
 
 type Real = float | int
 
-def glow(h, v=1.0):
+def glow(h: float, v: float =1.0):
     return colorsys.hsv_to_rgb(h % 1, 0.7, v)
 
 def place(x: Real, y: Real):
@@ -77,9 +77,3 @@ def draw_galaxy():
     t.goto(0, 0)
     t.dot(26, "#fff3c4")
     turtle.done()
-
-import gd
-import turtle_extension as tx
-import uf
-
-gd.Shapes.SOD(100, tx.ChainTurtle())

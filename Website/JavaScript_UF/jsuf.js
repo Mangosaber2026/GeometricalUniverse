@@ -79,6 +79,8 @@ import {
 
 import {
     radians,
+    degrees,
+    arcTrigMaxMin,
     cosine,
     sine,
 } from "./math/index.js";
@@ -149,6 +151,8 @@ export {
     querySelectAll,
 
     radians,
+    degrees,
+    arcTrigMaxMin,
     cosine,
     sine,
 }

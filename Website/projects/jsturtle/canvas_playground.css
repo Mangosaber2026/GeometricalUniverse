@@ -1,9 +1,14 @@
 :root {
     --summary-color: rgba(228, 121, 0, 0.897);
     --text-color: rgba(240, 248, 255, 0.842);
+    --line-height: 1.6;
 }
 
 body {
+
+    padding-left: 50px;
+    padding-right: 50px;
+
     background:
         radial-gradient(
             circle at 15% 20%,
@@ -44,8 +49,17 @@ details > summary {
 p {
     font-family: Arial, Helvetica, sans-serif;
     white-space: normal;
-    line-height: 1.6;
+    line-height: var(--line-height);
     color: var(--text-color);
+}
+
+code {
+    line-height: var(--line-height);
+    color: var(--text-color);
+}
+
+#engines-names > code {
+    font-size: large;
 }
 
 button {

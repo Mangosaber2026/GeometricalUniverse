@@ -117,6 +117,67 @@
                     "foreground": "#ff5eb9",
                     "fontStyle": "bold"
                 }
+            },
+
+
+            {
+                "scope": "storage.type.class.python",
+                "settings": {
+                    "foreground": "#eed600",
+                    "fontStyle": "bold"
+                }
+            },
+            {
+                "scope": "storage.type.function.python",
+                "settings": {
+                    "foreground": "#e100ff",
+                    "fontStyle": "bold"
+                }
+            },
+            {
+                "scope": "punctuation.separator.annotation.result.python",
+                "settings": {
+                    "foreground": "#e100ff"
+                }
+            },
+            {
+                "scope": "keyword.control.flow.python",
+                "settings": {
+                    "foreground": "#00ee28"
+                }
+            },
+            {
+                "scope": "keyword.operator.logical.python",
+                "settings": {
+                    "foreground": "#ee003b"
+                }
+            },
+            {
+                "scope": "keyword.operator.arithmetic",
+                "settings": {
+                    "foreground": "#c100d3",
+                    "fontStyle": "italic bold"
+                }
+            },
+            {
+                "scope": "keyword.operator.assignment",
+                "settings": {
+                    "foreground": "#00d440",
+                    "fontStyle": "italic bold"
+                }
+            },
+            {
+                "scope": "keyword.operator.comparison.python",
+                "settings": {
+                    "foreground": "#c100d3",
+                    "fontStyle": "italic bold"
+                }
+            },
+            {
+                "scope": "keyword.",
+                "settings": {
+                    "foreground": "#FF0000"
+                }
             }
         ]
     },
