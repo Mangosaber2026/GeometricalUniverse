@@ -32,7 +32,9 @@ export default defineConfig({
             "#jsuf": JSUF,
             "#jsturtle": JSTURTLE,
             "#visuals": VISUALS,
-        }
+        },
+
+        tsconfigPaths: true
     },
 
     input: {
@@ -54,9 +56,5 @@ export default defineConfig({
 
     build: {
         outDir: "dist"
-    },
-
-    resolve: {
-        tsconfigPaths: true
     }
 });

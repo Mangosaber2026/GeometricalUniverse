@@ -1,4 +1,12 @@
 {
+    "workbench.browser.openLocalhostLinks": true,
+
+    "intellij.projects": [
+        {
+            "type": "gradle",
+            "path": "file:///$PROJECT_DIR$/kotlin/build.gradle.kts"
+        }
+    ],
 
     "editor.semanticHighlighting.enabled": true,
 
@@ -177,6 +185,64 @@
                 "scope": "keyword.",
                 "settings": {
                     "foreground": "#FF0000"
+                }
+            },
+
+
+            {
+                "scope": "source.kotlin keyword",
+                "settings": {
+                    "foreground": "#9900ff",
+                    "fontStyle": "bold"
+                }
+            },
+            {
+                "scope": "source.kotlin entity.name.type",
+                "settings": {
+                    "foreground": "#2d7fdd"
+                }
+            },
+            {
+                "scope": "source.kotlin string",
+                "settings": {
+                    "foreground": "#8fc938"
+                }
+            },
+            {
+                "scope": "source.kotlin constant.numeric",
+                "settings": {
+                    "foreground": "#F78C6C"
+                }
+            },
+            {
+                "scope": "source.kotlin comment",
+                "settings": {
+                    "foreground": "#697098",
+                    "fontStyle": "italic"
+                }
+            },
+            {
+                "scope": "keyword.operator.kotlin",
+                "settings": {
+                    "foreground": "#00c964"
+                }
+            },
+            {
+                "scope": "storage.modifier.kotlin",
+                "settings": {
+                    "foreground": "#ff0077"
+                }
+            },
+            {
+                "scope": "storage.type.kotlin",
+                "settings": {
+                    "foreground": "#ff7b00"
+                }
+            },
+            {
+                "scope": "support.type.kotlin",
+                "settings": {
+                    "foreground": "#ffa600"
                 }
             }
         ]

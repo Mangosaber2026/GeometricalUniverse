@@ -14,7 +14,7 @@ import {
 export {
     CanvasTurtle,
 
-    TurtleEngine as TurtleGeometry,
+    TurtleEngine,
 
     turtleFactory,
 }

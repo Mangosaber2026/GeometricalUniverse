@@ -21,7 +21,7 @@
 
         <p data-section="content" id="engines-names">
             To do this, 2 engines were established: 
-            <code>TurtleGeometryEngine</code> and <code>CanvasTurtle</code>.
+            <code>TurtleEngine</code> and <code>CanvasTurtle</code>.
         </p>
 
         <gu-details-summary
@@ -32,13 +32,13 @@
 
                 <gu-details-summary
                     list-item-enabled=true
-                    summary="TurtleGeometryEngine"
+                    summary="TurtleEngine"
                 >
                     <gu-api-entry
                         list-item-enabled=false
                         article-class="engines-class"
                         description="This class is the mathematical engine of the turtle. It contains an internal Cartesian plane with which it keeps track of the turtle's position and angle. There are also generators for the base shapes: rectangle, square, any regular polygon."
-                        access="new TurtleGeometryEngine()"
+                        access="new TurtleEngine()"
                     ></gu-api-entry>
                 </gu-details-summary>
 
@@ -49,7 +49,7 @@
                     <gu-api-entry
                         list-item-enabled=false
                         article-class="engines-class"
-                        description="This class is the rendering engine of the turtle. It contains wrapper functions for the mathematical implementations of the functions in TurtleGeometryEngine to extract the coordinates of the turtle and render them. There is also an internal queue for asynchronous functions since all of the composed drawings and designs are asynchronous."
+                        description="This class is the rendering engine of the turtle. It contains wrapper functions for the mathematical implementations of the functions in TurtleEngine to extract the coordinates of the turtle and render them. There is also an internal queue for asynchronous functions since all of the composed drawings and designs are asynchronous."
                         access="new CanvasTurtle(some HTMLcanvas)"
                     ></gu-api-entry>
                 </gu-details-summary>

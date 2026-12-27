@@ -177,7 +177,7 @@ export class TurtleEngine {
 
 
     /**
-     * This function changes the current turtle position by moving backward by the supplied distance using {@linkcode TurtleEngine.forward | TurtleGeometry.forward(-distance)}.
+     * This function changes the current turtle position by moving backward by the supplied distance using {@linkcode TurtleEngine.forward | TurtleEngine.forward(-distance)}.
      * 
      * @param distance - The distance in pixels.
      */

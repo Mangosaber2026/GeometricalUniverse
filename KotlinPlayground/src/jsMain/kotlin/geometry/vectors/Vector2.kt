@@ -39,6 +39,13 @@ data class Vector2(
             y = y * scalar
         )
     }
+    
+    operator fun div(scalar: Double): Vector2 {
+        return Vector2(
+            x = x / scalar,
+            y = y / scalar
+        )
+    }
 }
 
 

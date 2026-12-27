@@ -52,7 +52,7 @@ class Wheel:
     #* 📝 ========== Configurations for the actual wheel ==========
     mass: Real = 1      #? Unit: kilograms (kg)
 
-    radius: Real = 1      #? Unit: Unit: meters (m)
+    radius: Real = 1      #? Unit: meters (m)
 
     #* 📝 Starting point of rotation.
     center_x: Real = 0      #? Unit: meters (m)
