@@ -4,7 +4,7 @@ import {
     isString,
     isElement,
     isBooleanString,
-} from "../type-validators";
+} from "../type-validators.js";
 
 import { AttributeError } from "../custom_errors/index.js";
 

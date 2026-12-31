@@ -94,7 +94,9 @@
                 "scope": [
                     "comment.line.double-slash.js",
 
-                    "comment.line.double-slash.ts"
+                    "comment.line.double-slash.ts",
+
+                    "comment.line.double-slash.kotlin"
                 ],
                 "settings": {
                     "foreground": "#00df64"
@@ -104,7 +106,9 @@
                 "scope": [
                     "comment.block.documentation.js",
 
-                    "comment.block.documentation.ts"
+                    "comment.block.documentation.ts",
+
+                    "comment.block.documentation.kotlin"
                 ],
                 "settings": {
                     "foreground": "#b63da0",

@@ -1,6 +1,6 @@
 // @ts-check
 
-import { getStringAttr } from "./get-string-attr";
+import { getStringAttr } from "./get-string-attr.js";
 
 
 /**

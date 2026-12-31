@@ -1,8 +1,7 @@
 package geometricaluniverse.mathematics.numericalextensions
 
-import kotlin.math.PI
-import kotlin.math.cos
-import kotlin.math.sin
+import geometricaluniverse.validators.validateFiniteDouble
+import kotlin.math.*
 
 /**
  * This function returns the square of this number.
@@ -24,9 +23,26 @@ fun Double.toDegrees(): Double =
     this * 180 / PI
     
     
+/** 
+ * This function calculates the sine value of a degrees angle.
+ */
 fun Double.sinDegrees(): Double =
-    sin(toRadians())
+    validateFiniteDouble(this)
+        .toRadians()
+        .let { sin(it).coerceIn(-1.0, 1.0) }
     
     
+/** 
+ * This function calculates the cosine value of a degrees angle.
+ */
 fun Double.cosDegrees(): Double =
-    cos(toRadians())
+    validateFiniteDouble(this)
+        .toRadians()
+        .let { cos(it).coerceIn(-1.0, 1.0) }
+    
+    
+/** 
+ * This function calculates the degress value of the asine of the supplied value.
+ */
+fun Double.asinDegrees(): Double = 
+    asin(this.coerceIn(-1.0, 1.0)).toDegrees()

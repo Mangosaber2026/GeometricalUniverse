@@ -1,5 +1,6 @@
 package geometricaluniverse.mathematics
 
+import geometricaluniverse.mathematics.numericalextensions.squared
 import kotlin.js.JsExport
 import kotlin.js.JsName
 import kotlin.js.ExperimentalJsExport
@@ -22,16 +23,7 @@ class Vector2D (
     val x: Double,
     val y: Double
 ) {
-    fun validateVector(vector: Any?): Vector2D = 
-        when (vector) {
-            is Vector2D -> vector
-            
-            else -> throw IllegalArgumentException(
-                "Supplied item must be an instance of Vector2D!"
-            )
-        }
-    
-    
+
     /** 
      * This function adds another [Vector2D] to [this vector][Vector2D].
      * 
@@ -113,7 +105,7 @@ class Vector2D (
     /** 
      * This function returns the squared magnitude of [this vector][Vector2D] using [magnitude()][magnitude].
      */
-    fun magnitudeSquared(): Double = magnitude() * magnitude()
+    fun magnitudeSquared(): Double = x.squared() + y.squared()
 }
 
 

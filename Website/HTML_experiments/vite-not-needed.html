@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Some random experiment</title>
+    <script type="importmap">
+        {
+            "imports": {
+                "#jsuf": "../JavaScript_UF/jsuf.js",
+                "#jsturtle": "../JSTurtle/js-turtle.js",
+                "#visuals": "../projects/jsturtle/visuals/index.js"
+            }
+        }
+    </script>
+    <script type="module" src="../shared_scripts/gd-elements.js"></script>
+    <script type="module">
+        import * as jsuf from "#jsuf";
+
+        console.log("JSUF successfully imported:", jsuf);
+    </script>
+</head>
+<body>
+    
+    <gu-header
+        header-title="Vite is not required to run this page!"
+        content="Finally, vite can be not only deprecated, but also simplified to alias files to make things easier."
+    ></gu-header>
+
+</body>
+</html>

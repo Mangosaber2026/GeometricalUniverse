@@ -1,5 +1,6 @@
 import kotlinx.browser.document
 import geometricaluniverse.mathematics.Vector2D
+import geometricaluniverse.storage.installCacheTestButton
 
 
 fun createParagraph(text: String) = 
@@ -59,4 +60,6 @@ fun main() {
     )
     
     for (element in elements) document.body?.appendChild(element)
+    
+    installCacheTestButton()
 }

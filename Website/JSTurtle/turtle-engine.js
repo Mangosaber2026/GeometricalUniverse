@@ -119,11 +119,7 @@ export class TurtleEngine {
      * @returns {this}
      */
     left(givenAngle) {
-        if(!Number.isFinite(givenAngle)) {
-            throw new TypeError(
-                "Supplied angle must be a finite number!"
-            );
-        }
+        jsuf.validateFiniteNum(givenAngle, "angle");
 
         this.#angle = (
             (this.#angle + givenAngle) % 360.0 + 360.0
@@ -393,8 +389,9 @@ export class TurtleEngine {
         if (
             !((sideA + sideB) > sideC) || 
             !((sideB + sideC > sideA)) || 
-            !((sideC + sideA) > sideB)) {
-                throw new Error(`
+            !((sideC + sideA) > sideB)
+        ) {
+                throw new jsuf.ConstraintError(`
                         Supplied values for the sides must satisfy the triangle inequality:
                         a + b > c; a + c > b; b + c > a
                         for the shape to be a triangle!

@@ -1,6 +1,6 @@
 // @ts-check
 
-import { validateFiniteNum } from "../type-validators";
+import { validateFiniteNum } from "../type-validators.js";
 
 
 /**

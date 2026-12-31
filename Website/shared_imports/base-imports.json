@@ -1,0 +1,8 @@
+
+{
+    "imports": {
+        "#jsuf": "../../JavaScript_UF/jsuf.js",
+        "#jsturtle": "../../JSTurtle/js-turtle.js",
+        "#visuals": "../../projects/jsturtle/visuals/index.js"
+    }
+}

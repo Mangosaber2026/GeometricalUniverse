@@ -11,15 +11,20 @@ inline fun <reified T> validateType(
             "Supplied value must be of type ${T::class.simpleName ?: "Unknown"}"
         )
     }
-    
-    
-fun validatePositiveDouble(value: Any?): Double =
-    validateType<Double>(value).also { number ->
+
+
+fun validateFiniteDouble(value: Any?): Double = 
+    validateType<Double>(value).also { number -> 
 
         require(number.isFinite()) {
             "Supplied value must be finite!"
         }
-
+    }
+    
+    
+fun validatePositiveDouble(value: Any?): Double =
+    validateFiniteDouble(value).also { number -> 
+    
         require(number > 0.0) {
             "Supplied value must be greater than 0!"
         }
