@@ -2,6 +2,7 @@
 
 import * as jsuf from "#jsuf";
 import * as turtle from "#jsturtle";
+import * as ktgu from "../../../../kotlin/build/js/packages/GeometricalUniverse/kotlin/GeometricalUniverse.mjs";
 
 export class JSDesigns {
 
@@ -317,28 +318,32 @@ export class JSDesigns {
 
         let iterations = 0;
 
+        const firstTriangleOptions = new ktgu.CanvasTriangleOptions(
+            diagonal,
+            sideLength,
+            sideLength,
+            sections,
+            false,
+            stepDelay,
+            fill
+        )
+
+        const secondTriangleOptions = new ktgu.CanvasTriangleOptions(
+            sideLength,
+            sideLength,
+            diagonal,
+            sections,
+            false,
+            stepDelay,
+            fill
+        )
+
         const drawPair = () => {
-            tl.triangle({
-                sideA: diagonal,
-                sideB: sideLength,
-                sideC: sideLength,
-                clockwise: false,
-                sections,
-                time: stepDelay,
-                fill
-            });
+            tl.triangle(firstTriangleOptions);
 
             tl.left(30);
 
-            tl.triangle({
-                sideA: sideLength,
-                sideB: sideLength,
-                sideC: diagonal,
-                clockwise: false,
-                sections,
-                time: stepDelay,
-                fill
-            });
+            tl.triangle(secondTriangleOptions);
 
             tl.left(30);
 

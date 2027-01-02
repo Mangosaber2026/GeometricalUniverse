@@ -1,12 +1,12 @@
 import type { 
-    TurtleEngine,
+    KTTurtleEngine,
     CircleOptions,
     RectangleOptions,
     SquareOptions,
     PolygonOptions,
     TriangleOptions,
     Circles6Options
-} from "./turtle-engine.js";
+} from "../kotlin/build/js/packages/GeometricalUniverse/kotlin/GeometricalUniverse.mjs";
 
 
 export interface RenderingOptions {
@@ -48,7 +48,7 @@ export type TurtleCommand = () => void | Promise<void>;
  * It uses an internal Cartesian plane which has a wrapper to make it compatible with the HTML Canvas' coordinate plane.
  * 
  * This class contains the base shape functions to draw on an HTML canvas by using coordinates generated
- * from {@linkcode TurtleEngine | the geometrical engine} and then rendering them with the canvas "turtle".
+ * from {@linkcode KTTurtleEngine | the geometrical engine} and then rendering them with the canvas "turtle".
  */
 export class CanvasTurtle {
 

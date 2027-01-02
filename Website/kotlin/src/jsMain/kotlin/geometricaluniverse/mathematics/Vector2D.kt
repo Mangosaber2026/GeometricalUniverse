@@ -38,6 +38,12 @@ class Vector2D (
         )
     
 
+    /** 
+     * This function adds another [Vector2D] to [this vector][Vector2D].
+     * 
+     * @param other The [vector][Vector2D] to add.
+     * @return A new [Vector2D] containing the resulting coordinates.
+     */
     @JsName("plus")
     fun plusFromJs(other: Any?): Vector2D =
         this + validateType<Vector2D>(other)
@@ -56,7 +62,13 @@ class Vector2D (
             y - other.y
         )
     
-    
+        
+    /** 
+     * This function subtracts a [Vector2D] from [this vector][Vector2D].
+     * 
+     * @param other The [vector][Vector2D] to be subtracted.
+     * @return A new [vector][Vector2D] with the resulting coordinates.
+     */
     @JsName("minus")
     fun minusFromJs(other: Any?): Vector2D =
         this - validateType<Vector2D>(other)
@@ -74,6 +86,13 @@ class Vector2D (
         x * other.x + y * other.y
 
 
+    /** 
+     * This function calculates the dot product of [this vector][Vector2D] 
+     * and another [vector][Vector2D]
+     * 
+     * @param other The vector to be multiplied with.
+     * @return The dot product: a number.
+     */
     @JsName("dot")
     fun dotVectorFromJs(other: Any?): Double =
         this * validateType<Vector2D>(other)
@@ -90,6 +109,12 @@ class Vector2D (
         Vector2D(x * other.toDouble(), y * other.toDouble())
 
         
+    /** 
+     * This function scales [this vector][Vector2D] with by a given value.
+     * 
+     * @param other The value to be used for scaling.
+     * @return A new scaled [vector][Vector2D].
+     */
     @JsName("scale")
     fun scaleVectorFromJs(other: Any?): Vector2D =
         this * validateType<Number>(other)
@@ -109,5 +134,11 @@ class Vector2D (
 }
 
 
+/** 
+ * This function scales [this vector][Vector2D] with by a given value.
+ * 
+ * @param other The value to be used for scaling.
+ * @return A new scaled [vector][Vector2D].
+ */
 operator fun Number.times(other: Vector2D): Vector2D =
-    other * this
+    this * other

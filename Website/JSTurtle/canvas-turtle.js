@@ -1,7 +1,11 @@
 // @ts-check
 
 import * as jsuf from "#jsuf";
-import { TurtleEngine } from "./turtle-engine.js";
+import { KTTurtleEngine } from
+    "../kotlin/build/js/packages/GeometricalUniverse/kotlin/GeometricalUniverse.mjs";
+
+import * as ktgu from 
+    "../kotlin/build/js/packages/GeometricalUniverse/kotlin/GeometricalUniverse.mjs";
 
 
 /**
@@ -274,7 +278,7 @@ export class CanvasTurtle {
     #penColor = "black";
     #penDown = true;
 
-    #geometry = new TurtleEngine();
+    #geometry = new ktgu.KTTurtleEngine;
 
     /** @type {TurtleCommand[]} */
     #commandQueue = [];
@@ -755,7 +759,7 @@ export class CanvasTurtle {
     /**
      * Draws coordinates supplied by a geometry generator.
      *
-     * @param {Generator<{ x: number, y: number, angle: number }, TurtleEngine, unknown>} generator
+     * @param {Generator<{ x: number, y: number, angle: number }, KTTurtleEngine, unknown>} generator
      * @param {number} time
      * @param {number} totalPositions
      * @param {boolean} [fill=false]
@@ -1255,7 +1259,7 @@ export class CanvasTurtle {
      * @param {CanvasCircleOptions} [options={}]
      * @returns {this}
      */
-    circle(options = {}) {
+    circle(options = new ktgu.CanvasCircleOptions) {
         const {
             radius = 100,
             angle = 360,
@@ -1277,13 +1281,15 @@ export class CanvasTurtle {
         jsuf.validateBoolean(clockwise, "clockwise value");
         jsuf.validateNonNegativeNum(time, "time");
 
+        const geometryOptions = new ktgu.CircleOptions(
+            radius,
+            angle,
+            sections,
+            clockwise
+        )
+
         return this.#drawGenerator(
-            this.#geometry.circle({
-                radius,
-                angle,
-                sections,
-                clockwise
-            }),
+            this.#geometry.circle(geometryOptions),
             time,
             sections,
             fill
@@ -1297,7 +1303,7 @@ export class CanvasTurtle {
      * @param {CanvasRectangleOptions} [options={}]
      * @returns {this}
      */
-    rectangle(options = {}) {
+    rectangle(options = new ktgu.CanvasRectangleOptions) {
         const {
             width = 100,
             height = 50,
@@ -1313,13 +1319,15 @@ export class CanvasTurtle {
         jsuf.validateBoolean(clockwise, "clockwise value");
         jsuf.validateNonNegativeNum(time, "time");
 
+        const geometryOptions = new ktgu.RectangleOptions(
+            width,
+            height,
+            sections,
+            clockwise
+        )
+
         return this.#drawGenerator(
-            this.#geometry.rectangle({
-                width,
-                height,
-                sections,
-                clockwise
-            }),
+            this.#geometry.rectangle(geometryOptions),
             time,
             sections * 4,
             fill
@@ -1333,7 +1341,7 @@ export class CanvasTurtle {
      * @param {CanvasSquareOptions} [options={}]
      * @returns {this}
      */
-    square(options = {}) {
+    square(options = new ktgu.CanvasSquareOptions) {
         const {
             side = 100,
             sections = 100,
@@ -1347,13 +1355,15 @@ export class CanvasTurtle {
         jsuf.validateBoolean(clockwise, "clockwise value");
         jsuf.validateNonNegativeNum(time, "time");
 
+        const geometryOptions = new ktgu.RectangleOptions(
+            side,
+            side,
+            sections,
+            clockwise
+        )
+
         return this.#drawGenerator(
-            this.#geometry.rectangle({
-                width: side,
-                height: side,
-                sections,
-                clockwise
-            }),
+            this.#geometry.rectangle(geometryOptions),
             time,
             sections * 4,
             fill
@@ -1366,10 +1376,10 @@ export class CanvasTurtle {
      * 
      * @param {CanvasPolygonOptions} options
      */
-    polygon(options = {}) {
+    polygon(options = new ktgu.CanvasPolygonOptions) {
         const {
             sideNum = 6,
-            sideLength = 100,
+            length = 100,
             sections = 100,
             clockwise = true,
             time = 0,
@@ -1381,20 +1391,22 @@ export class CanvasTurtle {
                 "Supplied sides number must be an integer greater or equal to 3!"
             );
         }
-        jsuf.validateFiniteNum(sideLength, "side length");
+        jsuf.validateFiniteNum(length, "side length");
         jsuf.validatePositiveInteger(sections, "sections");
         jsuf.validateBoolean(clockwise, "clockwise value");
         jsuf.validateNonNegativeNum(time, "delay time");
         jsuf.validateBoolean(fill, "fill option");
 
+        const geometryOptions = new ktgu.PolygonOptions(
+            sideNum,
+            length,
+            sections,
+            clockwise
+        )
+
 
         return this.#drawGenerator(
-            this.#geometry.polygon({
-                sideNum,
-                sideLength,
-                sections,
-                clockwise
-            }),
+            this.#geometry.polygon(geometryOptions),
             time,
             sections * sideNum,
             fill
@@ -1407,7 +1419,7 @@ export class CanvasTurtle {
      * 
      * @param {CanvasTriangleOptions} options 
      */
-    triangle(options = {}) {
+    triangle(options = new ktgu.CanvasTriangleOptions) {
         const {
             sideA = 100,
             sideB = 100,
@@ -1426,15 +1438,16 @@ export class CanvasTurtle {
         jsuf.validatePositiveNum(time, "time");
         jsuf.validateBoolean(fill, "fill option");
 
+        const geometryOptions = new ktgu.TriangleOptions(
+            sideA,
+            sideB,
+            sideC,
+            sections,
+            clockwise
+        )
 
         return this.#drawGenerator(
-            this.#geometry.triangle({
-                sideA,
-                sideB,
-                sideC,
-                sections,
-                clockwise
-            }),
+            this.#geometry.triangle(geometryOptions),
             time,
             sections * 3,
             fill
@@ -1448,6 +1461,7 @@ export class CanvasTurtle {
      * @param {{
      *     radius?: number,
      *     sections?: number,
+     *     clockwise?: boolean,
      *     time?: number,
      *     fill?: boolean,
      *     colors?: string | string[]
@@ -1458,6 +1472,7 @@ export class CanvasTurtle {
     circles6({
         radius = 100,
         sections = 100,
+        clockwise = true,
         time = 10,
         fill = false,
         colors
@@ -1470,17 +1485,20 @@ export class CanvasTurtle {
                 "Sections must be an integer greater than or equal to 3!"
             );
         }
-
+        
+        jsuf.validateBoolean(clockwise)
         jsuf.validateNonNegativeNum(time, "time");
         jsuf.validateBoolean(fill, "fill");
 
+        const geometryOptions = new ktgu.Circles6Options(
+            radius,
+            sections,
+            clockwise
+        )
 
         return this.#renderGenerator(
 
-            this.#geometry.circles6({
-                radius,
-                sections
-            }),
+            this.#geometry.circles6(geometryOptions),
 
             frame => [
                 frame.turtle1,

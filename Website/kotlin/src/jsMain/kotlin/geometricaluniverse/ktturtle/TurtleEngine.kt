@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalJsExport::class)
+
 package geometricaluniverse.ktturtle
 
 import geometricaluniverse.custom_errors.ConstraintError
@@ -7,6 +9,9 @@ import geometricaluniverse.mathematics.numericalextensions.*
 import geometricaluniverse.validators.*
 
 import kotlin.math.*
+import kotlin.js.JsExport
+import kotlin.js.JsName
+import kotlin.js.ExperimentalJsExport
     
     
 const val FULL_ROTATION: Double = 360.0
@@ -29,6 +34,8 @@ const val FULL_ROTATION: Double = 360.0
  * 
  *      angle -> angle in degrees.
  */
+@JsExport
+@JsName("KTTurtleEngine")
 class TurtleEngine {
     var angle: Double = 0.0
         set(givenAngle) {
@@ -51,15 +58,54 @@ class TurtleEngine {
         set(value) {
             field = validateType<Boolean>(value)
         }
+        
+        
+    /** 
+     * This sets the current x coordinate to the desired one.
+     * 
+     * @param coor > The x coordinate. 
+     */
+    fun setX(coor: Double): TurtleEngine {
+        this.xCoor = coor
+        
+        return this
+    }
     
     
+    /** 
+     * This sets the current y coordinate to the desired one.
+     * 
+     * @param coor > The y coordinate. 
+     */
+    fun setY(coor: Double): TurtleEngine {
+        this.yCoor = coor
+        
+        return this
+    }
+    
+    
+    /** 
+     * This function returns the current angle.
+     */
+    fun getAngle(): Double = this.angle
+
+    
+    /** 
+     * This function returns the current position of the turtle in a list.
+     */
+    fun getPos(): Array<Double> = arrayOf(this.xCoor, this.yCoor)
+    
+    
+    /** 
+     * This function returns a string with 'down' if the pen is down, otherwise 'up'.
+     */
     fun getPenState(): String = if (this.penDown) "down" else "up"
     
     
     /** 
      * This function changes the current angle by turning right by the supplied angle.
      * 
-     * @param givenAngle The angle in degrees.
+     * @param givenAngle > The angle in degrees.
      */
     fun right(givenAngle: Double): TurtleEngine {
         val newAngle = validateFiniteDouble(givenAngle)
@@ -72,7 +118,7 @@ class TurtleEngine {
     /** 
      * This function is a wrapper function for [right].
      * 
-     * @param givenAngle The angle in degrees.
+     * @param givenAngle > The angle in degrees.
      */
     fun rt(givenAngle: Double): TurtleEngine = this.right(givenAngle)
     
@@ -80,7 +126,7 @@ class TurtleEngine {
     /** 
      * This function changes the current angle by turning left by the supplied angle.
      * 
-     * @param givenAngle The angle in degrees.
+     * @param givenAngle > The angle in degrees.
      */
     fun left(givenAngle: Double): TurtleEngine = this.right(
         - validateFiniteDouble(givenAngle)
@@ -89,7 +135,7 @@ class TurtleEngine {
     /** 
      * This function is a wrapper function for [left].
      * 
-     * @param givenAngle The angle in degrees.
+     * @param givenAngle > The angle in degrees.
      */
     fun lt(givenAngle: Double): TurtleEngine = this.left(givenAngle)
     
@@ -109,18 +155,66 @@ class TurtleEngine {
         return this
     }
     
+    /** 
+     * This function is a wrapper function for [forward].
+     * 
+     * @param distance > The distance of travel.
+     */
     fun fd(distance: Double): TurtleEngine = this.forward(distance)
     
     
+    /** 
+     * This function changes the current turtle position by moving backward by the supplied distance.
+     * 
+     * @param distance > The distance of travel.
+     */
     fun backward(distance: Double): TurtleEngine = this.forward(
         - validateFiniteDouble(distance)
     )
 
+    /** 
+     * This function is a wrapper function for [backward].
+     * 
+     * @param distance > The distance of travel.
+     */
     fun bk(distance: Double): TurtleEngine = this.backward(distance)
     
     
-    fun polygon(options: PolygonOptions = PolygonOptions()): Sequence<TurtlePosition> = sequence { 
-        
+    internal fun <T> sequenceToJsGenerator(
+        sequenceFactory: () -> Sequence<T>
+    ): dynamic {
+
+        val iterator = sequenceFactory().iterator()
+
+        val hasNext: () -> Boolean = {
+            iterator.hasNext()
+        }
+
+        val next: () -> T = {
+            iterator.next()
+        }
+
+        return js("""
+            (function* () {
+                while (hasNext()) {
+                    yield next();
+                }
+            })()
+        """)
+    }
+    
+    
+    /** 
+     * This function generates coordinates for an arbitrary polygon with the supplied number of sides.
+     * 
+     * The execution starts with the first side and the heading is preserved, meaning in the end the turtle returns to the same heading as before.
+     * 
+     * @param options > The configuration options.
+     */
+    @JsExport.Ignore
+    fun polygon(
+        options: PolygonOptions = PolygonOptions()
+    ): Sequence<TurtlePosition> = sequence { 
         
         val sideNum = validateType<Int>(options.sideNum).also { sideCount -> 
             if (sideCount < 3) {
@@ -157,9 +251,124 @@ class TurtleEngine {
             }
         }
     }.constrainOnce()
-
+    
+    
+    /** 
+     * @see [polygon]
+     */
+    @JsName("polygon")
+    fun jsPolygon(
+        options: PolygonOptions = PolygonOptions()
+    ): dynamic =
+        this.sequenceToJsGenerator {
+            this.polygon(options)
+        }
         
-    fun circle(options: CircleOptions = CircleOptions()): Sequence<TurtlePosition> {
+        
+    /** 
+     * This function generates coordinates for a rectangle with the supplied width and height.
+     * 
+     * The execution starts with the width followed by a turn to the right or left depending on the clockwise configuration, continuing with height. 
+     * 
+     * @param options > The configuration options.
+     */
+    @JsExport.Ignore
+    fun rectangle(
+        options: RectangleOptions = RectangleOptions()
+    ): Sequence<TurtlePosition> = sequence {
+         
+        val width = validatePositiveDouble(options.width)
+        val height = validatePositiveDouble(options.height)
+        val sections = validateIntCount(options.sections, 1)
+        val clockwise = validateType<Boolean>(options.clockwise)
+        
+        val widthDistance = width / sections
+        val heightDistance = height / sections
+        
+        val turnAngle = 90.0
+        
+        repeat(2) {
+            repeat(sections) {
+                this@TurtleEngine.forward(widthDistance)
+                
+                yield(TurtlePosition(
+                    x = this@TurtleEngine.xCoor,
+                    y = this@TurtleEngine.yCoor,
+                    angle = this@TurtleEngine.angle,
+                    penDown = this@TurtleEngine.penDown
+                ))
+            }
+            
+            if (clockwise) this@TurtleEngine.right(turnAngle) else this@TurtleEngine.left(turnAngle)
+            
+            repeat(sections) {
+                this@TurtleEngine.forward(heightDistance)
+                
+                yield(TurtlePosition(
+                    x = this@TurtleEngine.xCoor,
+                    y = this@TurtleEngine.yCoor,
+                    angle = this@TurtleEngine.angle,
+                    penDown = this@TurtleEngine.penDown
+                ))
+            }
+            
+            if (clockwise) this@TurtleEngine.right(turnAngle) else this@TurtleEngine.left(turnAngle)
+        }
+    }.constrainOnce()
+    
+    /** 
+     * @see [rectangle]
+     */
+    @JsName("rectangle")
+    fun jsRectangle(
+        options: RectangleOptions = RectangleOptions()
+    ): dynamic = 
+        this.sequenceToJsGenerator { 
+            this.rectangle(options)
+        }
+        
+        
+    /** 
+     * This function generates coordinates for a square using [rectangle], where the supplied side is passed as the width and height of the rectangle.
+     * 
+     * @options > The configuration options.
+     */
+    @JsExport.Ignore
+    fun square(
+        options: SquareOptions = SquareOptions()
+    ): Sequence<TurtlePosition> {
+        val side = validatePositiveDouble(options.side)
+        val sections = validateIntCount(options.sections, 1)
+        val clockwise = validateType<Boolean>(options.clockwise)
+        
+        return this.rectangle(RectangleOptions(
+            width = side,
+            height = side,
+            sections = sections,
+            clockwise = clockwise
+        ))
+    }
+
+    /** 
+     * @see [square]
+     */
+    fun jsSquare(
+        options: SquareOptions = SquareOptions()
+    ): dynamic = 
+        this.sequenceToJsGenerator { 
+            this.square(options)
+        }
+
+    
+    /** 
+     * This function generates coordinates for an approximated polygonal circle with the number of sides being the configured sections.
+     * 
+     * @options > The configuration options. 
+     */
+    @JsExport.Ignore    
+    fun circle(
+        options: CircleOptions = CircleOptions()
+    ): Sequence<TurtlePosition> {
         
         val radius = validateFiniteDouble(options.radius)
         val angle = validateFiniteDouble(options.angle)
@@ -183,8 +392,28 @@ class TurtleEngine {
         )
     }
     
+    /** 
+     * @see [circle]
+     */
+    @JsName("circle")
+    fun jsCircle(
+        options: CircleOptions = CircleOptions()
+    ): dynamic = 
+        this.sequenceToJsGenerator { 
+            this.circle(options)
+        }
     
-    fun triangle(options: TriangleOptions = TriangleOptions()) = sequence { 
+    
+    /** 
+     * This function generates coordinates for an arbitrary triangle with the supplied side lengths, 
+     * the path is started with sideA and ends with sideC, the first turn is made once sideA has finished, meaning initial heading is preserved when generating coordinates for sideA.
+     * 
+     * @param > The configuration options.
+     */
+    @JsExport.Ignore
+    fun triangle(
+        options: TriangleOptions = TriangleOptions()
+    ): Sequence<TurtlePosition> = sequence { 
         val sideA = validatePositiveDouble(options.sideA)
         val sideB = validatePositiveDouble(options.sideB)
         val sideC = validatePositiveDouble(options.sideC)
@@ -211,15 +440,15 @@ class TurtleEngine {
         // Angles starting from the first turn after completing side A.
         val cosineA = (sideASquare + sideBSquare - sideCSquare) / (2 * sideA * sideB)
         
-        val angleA = 180 - cosineA.asinDegrees()
+        val angleA = 180 - cosineA.acosDegrees()
         
         val cosineB = (sideBSquare + sideCSquare - sideASquare) / (2 * sideB * sideC)
         
-        val angleB = 180 - cosineB.asinDegrees()
+        val angleB = 180 - cosineB.acosDegrees()
         
         val cosineC = (sideCSquare + sideASquare - sideBSquare) / (2 * sideC * sideA)
         
-        val angleC = 180 - cosineC.asinDegrees()
+        val angleC = 180 - cosineC.acosDegrees()
         
         val angles = listOf(angleA, angleB, angleC)
         
@@ -238,7 +467,8 @@ class TurtleEngine {
                     TurtlePosition(
                         x = this@TurtleEngine.xCoor,
                         y = this@TurtleEngine.yCoor,
-                        angle = this@TurtleEngine.angle
+                        angle = this@TurtleEngine.angle,
+                        penDown = this@TurtleEngine.penDown
                     )
                 )
             }
@@ -251,16 +481,28 @@ class TurtleEngine {
         }
     }.constrainOnce()
     
+    /** 
+     * @see [triangle]
+     */
+    @JsName("triangle")
+    fun jsTriangle(
+        options: TriangleOptions = TriangleOptions()
+    ): dynamic = 
+        this.sequenceToJsGenerator { 
+            this.triangle(options)
+        }
+    
     
     /** 
      * This function generates coordinates for 6 circles being drawn simultaneously clockwise or anticlockwise.
      * 
-     * @param options The configuration options.
+     * @param options > The configuration options.
      * @return A new yield with [Circles6Frame] containing the 6 turtles with their next calculated position.
      */
+    @JsExport.Ignore
     fun circles6(
         options: Circles6Options = Circles6Options()
-        ): Sequence<Circles6Frame> = sequence { 
+    ): Sequence<Circles6Frame> = sequence { 
         
         val radius = validatePositiveDouble(options.radius)
         val sections = validateIntCount(options.sections, 1)
@@ -310,4 +552,16 @@ class TurtleEngine {
             )
         }
     }.constrainOnce()
+    
+    /** 
+     * @see [circles6]
+     */
+    @JsName("circles6")
+    fun jsCircles6(
+        options: Circles6Options = Circles6Options()
+    ): dynamic = 
+        this.sequenceToJsGenerator { 
+            this.circles6(options)
+        }
 }
+

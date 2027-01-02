@@ -46,3 +46,7 @@ fun Double.cosDegrees(): Double =
  */
 fun Double.asinDegrees(): Double = 
     asin(this.coerceIn(-1.0, 1.0)).toDegrees()
+    
+    
+fun Double.acosDegrees(): Double =
+    acos(this.coerceIn(-1.0, 1.0)).toDegrees()

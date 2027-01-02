@@ -17,5 +17,17 @@ kotlin {
         browser()
 
         binaries.executable()
+
+        useEsModules()
+        
+        generateTypeScriptDefinitions()
+
+        compilations.all {
+            compileTaskProvider.configure {
+                compilerOptions {
+                    freeCompilerArgs.add("-Xexport-kdoc")
+                }
+            }
+        }
     }
 }
